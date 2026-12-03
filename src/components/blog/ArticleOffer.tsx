@@ -95,7 +95,7 @@ export const OfferBanner = ({ offer, line, title, eyebrow, headingLevel = "h2" }
               <span className="block w-8 h-px bg-accent" aria-hidden />
               {eyebrow ?? (course ? "המדריך המעשי לרכישת דירה" : "ליווי משקיעים 1:1")}
             </p>
-            <Heading className="text-2xl md:text-[2.125rem] font-black leading-[1.15] tracking-[-0.02em] mb-4">
+            <Heading className="text-2xl md:text-[2.125rem] leading-[1.15] mb-4">
               {title ?? (course ? "רוצים ללמוד לעשות את זה נכון?" : "מעדיפים שמישהו יעבור את הדרך איתכם?")}
             </Heading>
             <p className="text-base md:text-lg leading-relaxed text-[hsl(var(--ink-foreground)/0.75)]">{line}</p>

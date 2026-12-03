@@ -113,7 +113,7 @@ const ContactForm = ({
         >
           <CheckCircle className="w-16 h-16 text-accent" />
         </motion.div>
-        <p className="text-foreground text-xl font-bold">תודה רבה!</p>
+        <p className="font-serif text-foreground text-xl font-bold">תודה רבה!</p>
         <p className="text-muted-foreground">ניצור איתך קשר בהקדם</p>
       </motion.div>
     );

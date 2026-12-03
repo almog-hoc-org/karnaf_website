@@ -71,7 +71,7 @@ const cellWrap = (node: HastLike | undefined) =>
 
 /** Section headings (the article's "##", FAQ, sources): an amber rule, then the title. */
 export const SECTION_HEADING_CLASS =
-  "mb-6 text-[1.625rem] md:text-[2rem] font-extrabold leading-[1.2] tracking-[-0.02em] text-primary focus:outline-none before:mb-5 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-accent before:content-['']";
+  "mb-6 text-[1.625rem] md:text-[2rem] leading-[1.2] text-primary focus:outline-none before:mb-5 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-accent before:content-['']";
 
 const components: Components = {
   // A stray "#" heading inside a section is typeset as a section heading
@@ -79,7 +79,7 @@ const components: Components = {
   h1: ({ node: _n, ...props }) => <h2 className={`mt-14 ${SECTION_HEADING_CLASS}`} {...props} />,
   h3: ({ node: _n, ...props }) => (
     <h3
-      className="mt-11 mb-3 text-[1.25rem] md:text-[1.375rem] font-bold leading-snug tracking-[-0.01em] text-primary"
+      className="mt-11 mb-3 text-[1.25rem] md:text-[1.375rem] font-bold leading-snug text-primary"
       {...props}
     />
   ),

@@ -190,7 +190,7 @@ const PurchaseTaxPage = () => (
 
     <section className="py-section-md bg-card border-y border-border" aria-labelledby="brackets">
       <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-        <h2 id="brackets" className="text-display-sm font-black text-foreground mb-8">
+        <h2 id="brackets" className="text-display-sm text-foreground mb-8">
           מדרגות מס רכישה 2026
         </h2>
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">

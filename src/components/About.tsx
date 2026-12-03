@@ -17,7 +17,7 @@ const CountStat = ({ value, label }: { value: number; label: string }) => {
   const { ref, value: shown } = useCountUp(value);
   return (
     <div>
-      <div className="text-display-md text-accent tabular-nums leading-none mb-1">
+      <div className="text-display-md font-sans font-black text-accent tabular-nums leading-none mb-1">
         <span ref={ref}>{shown}</span>+
       </div>
       <div className="text-eyebrow text-muted-foreground">{label}</div>

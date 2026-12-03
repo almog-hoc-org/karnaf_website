@@ -42,7 +42,7 @@ const MistakeCards = () => {
             <p className="text-eyebrow text-accent font-bold mb-4">
               פער של 3% במחיר
             </p>
-            <p className="text-display-md text-foreground tabular-nums leading-none mb-4">
+            <p className="text-display-md font-sans font-black text-foreground tabular-nums leading-none mb-4">
               <span className="whitespace-nowrap">
                 <span ref={overpay.ref}>{overpay.value.toLocaleString("he-IL")}</span>
                 <span className="text-accent"> ₪</span>
@@ -61,7 +61,7 @@ const MistakeCards = () => {
             <p className="text-eyebrow text-accent font-bold mb-4">
               תמהיל משכנתא שגוי
             </p>
-            <p className="text-lg font-bold text-foreground leading-snug mb-4">
+            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
               אותו סכום, אותו בנק, תמהיל אחר — וההפרש לאורך חיי ההלוואה נמדד
               בעשרות אלפי שקלים.
             </p>
@@ -77,7 +77,7 @@ const MistakeCards = () => {
             <p className="text-eyebrow text-accent font-bold mb-4">
               פוטנציאל פינוי בינוי
             </p>
-            <p className="text-lg font-bold text-foreground leading-snug mb-4">
+            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
               דירה בבניין עם פרויקט התחדשות מתקדם שווה מאות אלפי שקלים יותר —
               ומי שלא יודע לבדוק את הסטטוס, קונה (או מוכר) במחיר הלא נכון.
             </p>
@@ -92,7 +92,7 @@ const MistakeCards = () => {
             <p className="text-eyebrow text-accent font-bold mb-4">
               מבצע 20/80 של קבלן
             </p>
-            <p className="text-lg font-bold text-foreground leading-snug mb-4">
+            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
               מחיר המחירון נשאר — ההנחה מסתתרת במימון. מי שלא יודע לחשב, משווה
               מחירים שאי אפשר להשוות.
             </p>

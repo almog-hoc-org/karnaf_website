@@ -139,7 +139,7 @@ const ContactPage = () => {
                   <Reveal delay={i * 0.05} y={14}>
                     <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-3 md:gap-10 items-center py-6 md:py-7">
                       <div>
-                        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug tracking-[-0.015em] mb-1">
+                        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug mb-1">
                           {r.title}
                         </h2>
                         <p className="text-muted-foreground leading-relaxed">

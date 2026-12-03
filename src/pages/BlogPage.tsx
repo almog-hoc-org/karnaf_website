@@ -148,7 +148,7 @@ const BlogPage = () => {
       <section aria-labelledby="all-articles-title" className="pb-section-md">
         <div className="mx-auto max-w-6xl px-5 md:px-6">
           <div className="flex flex-col gap-5 border-t border-primary/15 pt-8 md:pt-10 lg:flex-row lg:items-center lg:justify-between">
-            <h2 id="all-articles-title" className="text-display-sm font-black text-primary">
+            <h2 id="all-articles-title" className="text-display-sm text-primary">
               {filter === "all" ? "כל המאמרים" : CATEGORY_LABELS[filter]}
             </h2>
             {categories.length > 1 && (

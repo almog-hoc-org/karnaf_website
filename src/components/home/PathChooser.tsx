@@ -92,7 +92,7 @@ export const PathChooser = () => {
                     עצמאי · דיגיטלי
                   </span>
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black text-white leading-tight mb-3 tracking-[-0.02em]">
+                <h3 className="text-2xl md:text-3xl text-white leading-tight mb-3">
                   המדריך המעשי לרכישת דירה — הקורס הדיגיטלי
                 </h3>
                 <p
@@ -117,7 +117,7 @@ export const PathChooser = () => {
                 {/* The price, up front — a cold visitor should not have to
                     click through to learn it costs less than a lawyer's hour. */}
                 <div className="flex items-baseline gap-3 mb-6 mt-auto" dir="rtl">
-                  <span className="text-display-sm text-white leading-none tabular-nums">
+                  <span className="text-display-sm font-sans font-black text-white leading-none tabular-nums">
                     ₪{COURSE_PRICE.toLocaleString("he-IL")}
                   </span>
                   <span className="text-sm" style={{ color: "hsl(36 33% 95% / 0.65)" }}>
@@ -153,7 +153,7 @@ export const PathChooser = () => {
                     אישי · 1:1
                   </span>
                 </div>
-                <h3 className="text-2xl md:text-3xl font-black text-foreground leading-tight mb-3 tracking-[-0.02em]">
+                <h3 className="text-2xl md:text-3xl text-foreground leading-tight mb-3">
                   ליווי משקיעים פרימיום
                 </h3>
                 <p className="text-base text-muted-foreground leading-relaxed mb-6">

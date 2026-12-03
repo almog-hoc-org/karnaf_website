@@ -95,7 +95,7 @@ const PricingCard = () => {
         {/* One clean price. The anchor is the mistake, not an old tag. */}
         <div className="mb-8">
           <div className="flex items-baseline justify-center" dir="rtl">
-            <span className="text-display-lg text-accent tabular-nums leading-none">
+            <span className="text-display-lg font-sans font-black text-accent tabular-nums leading-none">
               ₪{COURSE_PRICE.toLocaleString("he-IL")}
             </span>
           </div>

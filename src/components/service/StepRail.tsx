@@ -54,8 +54,8 @@ const Step = ({ step, dark }: { step: RailStep; dark: boolean }) => {
       </span>
       <div className="pb-2 pt-1.5">
         <h3
-          className={`text-xl md:text-2xl font-bold mb-2 tracking-[-0.015em] leading-snug ${
-            dark ? "text-white" : "text-foreground"
+          className={`text-xl md:text-2xl font-bold mb-2 leading-snug ${
+            dark ?"text-white" :"text-foreground"
           }`}
         >
           {step.title}
