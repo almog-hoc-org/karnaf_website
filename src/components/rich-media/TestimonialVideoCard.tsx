@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Play, Star, Quote } from "lucide-react";
+import { Play, Quote } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import type { Testimonial } from "@/data/testimonials";
 import VideoPlayer from "./VideoPlayer";
@@ -39,22 +39,13 @@ const TestimonialVideoCard = ({ testimonial, index = 0 }: TestimonialVideoCardPr
           aria-hidden
         />
 
-        <div className="relative flex items-center justify-between mb-4">
-          <div
-            className="flex items-center gap-1"
-            role="img"
-            aria-label={`דירוג ${testimonial.rating} מתוך 5`}
-          >
-            {Array.from({ length: testimonial.rating }).map((_, i) => (
-              <Star key={i} size={14} aria-hidden className="fill-accent text-accent" />
-            ))}
-          </div>
-          {testimonial.metric && (
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-accent/10 text-accent whitespace-nowrap">
-              {testimonial.metric}
-            </span>
-          )}
-        </div>
+        {/* The concrete outcome leads, in the customer's own terms — no
+            star row: nobody gave us a score, so we don't show one. */}
+        {testimonial.metric && (
+          <p className="relative font-serif text-xl font-bold text-foreground leading-snug mb-3">
+            {testimonial.metric}
+          </p>
+        )}
 
         <blockquote className="relative text-foreground text-sm leading-relaxed mb-6 flex-1">
           ״{testimonial.quote}״

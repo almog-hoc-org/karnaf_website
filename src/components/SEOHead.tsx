@@ -4,7 +4,7 @@ import { PARTS_LABEL, CHAPTERS_LABEL } from "@/data/courseStats";
 import { COURSE_ACCESS_LABEL } from "@/lib/constants";
 
 const SITE_URL = "https://www.karnafnadlan.com";
-const SITE_NAME = "קרנף נדל\"ן";
+const SITE_NAME = "קרנף נדל״ן";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface SEOHeadProps {
@@ -101,13 +101,13 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   "@id": `${SITE_URL}/#organization`,
-  name: "קרנף נדל\"ן",
+  name: "קרנף נדל״ן",
   alternateName: ["Karnaf Real Estate", "Karnaf Nadlan"],
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.png`,
   image: DEFAULT_IMAGE,
   description:
-    "חברת ידע והשקעות נדל״ן בישראל. הקורס הדיגיטלי \"המדריך המעשי לרכישת דירה\" לרכישה חכמה, וליווי משקיעים פרימיום 1:1 עד חתימה על נכס.",
+    "חברת ידע והשקעות נדל״ן בישראל. הקורס הדיגיטלי ״המדריך המעשי לרכישת דירה״ לרכישה חכמה, וליווי משקיעים פרימיום 1:1 עד חתימה על נכס.",
   foundingDate: "2017",
   slogan: "מספרים, לא תחושות.",
   founders: [
@@ -338,20 +338,19 @@ export function articleSchema({
   };
 }
 
-/** Build a Review schema from a testimonial. */
+/** Build a Review schema from a testimonial. No rating: customers gave
+    us their words, not a score, and we don't publish a number nobody gave. */
 export function reviewSchema({
   itemName,
   itemUrl,
   reviewerName,
   reviewBody,
-  rating,
   datePublished,
 }: {
   itemName: string;
   itemUrl: string;
   reviewerName: string;
   reviewBody: string;
-  rating: number;
   datePublished?: string;
 }) {
   return {
@@ -361,11 +360,6 @@ export function reviewSchema({
       "@type": "Course",
       name: itemName,
       url: itemUrl,
-    },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: String(rating),
-      bestRating: "5",
     },
     author: { "@type": "Person", name: reviewerName },
     reviewBody,
