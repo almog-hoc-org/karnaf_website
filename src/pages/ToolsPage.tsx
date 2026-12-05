@@ -1,25 +1,57 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Calculator, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import PageHero from "@/layouts/PageHero";
 import { Reveal } from "@/components/v2/Reveal";
 import { OfferBanner } from "@/components/blog/ArticleOffer";
 import SEOHead, { organizationSchema, breadcrumbSchema, collectionSchema } from "@/components/SEOHead";
 import { TOOLS, type ToolEntry } from "@/data/tools";
+import { TOOL_PREVIEWS, type ToolPreview } from "@/lib/calc/toolPreviews";
+import { Range } from "@/components/tools/Range";
+import { formatILS, formatPercent } from "@/lib/format";
 
 const PATH = "/tools";
 const TITLE = "מחשבונים וכלים לרוכשי דירה";
 const DESCRIPTION =
   "מחשבון מס רכישה 2026, כמה עולה לקנות דירה, כמה דירה אפשר להרשות לעצמכם, מבצע 20/80, לקנות או לשכור — כלים חינמיים, עם מקור ותאריך לכל מספר.";
 
+const percent = (n: number) => formatPercent(n, 1);
+
+/**
+ * A worked example in place of an icon: what this calculator answers, on
+ * its own opening case. Numbers come from lib/calc/toolPreviews — the same
+ * functions the calculator runs.
+ */
+const Example = ({ preview }: { preview: ToolPreview }) => (
+  <p className="mb-5 rounded-2xl bg-secondary/60 px-4 py-3 text-sm leading-relaxed text-foreground/80">
+    <span className="font-semibold text-muted-foreground">לדוגמה: </span>
+    {preview.given.map((part, i) =>
+      typeof part === "number" ? (
+        <bdi key={i} dir="ltr" className="tabular-nums">
+          {formatILS(part)}
+        </bdi>
+      ) : (
+        <span key={i}> {part} </span>
+      ),
+    )}
+    <span className="mt-1 block text-foreground">
+      {preview.label}{" "}
+      <strong className="text-base font-black tabular-nums">
+        {preview.unit === "percent" && "כ-"}
+        <Range low={preview.low} high={preview.high} format={preview.unit === "ils" ? formatILS : percent} />
+      </strong>
+      {preview.suffix && ` ${preview.suffix}`}
+    </span>
+  </p>
+);
+
 const ToolCard = ({ tool }: { tool: ToolEntry }) => {
+  const preview = TOOL_PREVIEWS[tool.slug];
   const body = (
     <>
-      <span className="inline-flex w-11 h-11 rounded-full bg-accent/10 items-center justify-center text-accent mb-5" aria-hidden>
-        <Calculator size={20} />
-      </span>
       {tool.external && <p className="text-xs font-bold text-accent mb-1.5">קרנף אנליסט</p>}
-      <h2 className="text-xl text-foreground leading-snug mb-2">{tool.title}</h2>
+      <h2 className="text-xl md:text-2xl text-foreground leading-snug mb-2">{tool.title}</h2>
       <p className="text-[0.9375rem] text-muted-foreground leading-relaxed mb-5">{tool.description}</p>
+      {preview && <Example preview={preview} />}
       <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary">
         {tool.external ? (
           <>
