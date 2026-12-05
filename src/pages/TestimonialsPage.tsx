@@ -37,14 +37,12 @@ const courseReviews = courseStories.map((t) =>
     itemUrl: `${SITE}/course`,
     reviewerName: t.name,
     reviewBody: t.quote,
-    rating: t.rating,
   })
 );
 const premiumReviews = premiumStories.map((t) => ({
   "@context": "https://schema.org",
   "@type": "Review",
   itemReviewed: { "@type": "Service", name: "ליווי משקיעים 1:1 — קרנף נדל״ן", url: `${SITE}/premium` },
-  reviewRating: { "@type": "Rating", ratingValue: String(t.rating), bestRating: "5" },
   author: { "@type": "Person", name: t.name },
   reviewBody: t.quote,
 }));

@@ -6,6 +6,7 @@ import ProofSection from "@/components/home/ProofSection";
 import { PathChooser } from "@/components/home/PathChooser";
 import About from "@/components/About";
 import BigCTA from "@/components/BigCTA";
+import DealLedger from "@/components/home/DealLedger";
 import Footer from "@/components/Footer";
 import SEOHead, { organizationSchema, websiteSchema } from "@/components/SEOHead";
 
@@ -37,6 +38,7 @@ const Index = () => {
         <DealStory />
         <PathChooser />
         <ProofSection />
+        <DealLedger />
         <About />
         <BigCTA />
         <Footer />

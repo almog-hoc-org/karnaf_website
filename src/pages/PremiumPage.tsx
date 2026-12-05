@@ -12,6 +12,7 @@ import { ExpandOnScroll, SplitReveal } from "@/components/v2/scroll";
 import { Kicker } from "@/components/service/Kicker";
 import { StepRail, type RailStep } from "@/components/service/StepRail";
 import DealRead from "@/components/premium/DealRead";
+import DealLedger from "@/components/home/DealLedger";
 import { useToast } from "@/hooks/use-toast";
 import { submitWebsiteLead } from "@/lib/leadSubmission";
 import { isValidIsraeliPhone, PHONE_ERROR_MESSAGE } from "@/lib/validation";
@@ -684,6 +685,9 @@ const PremiumPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Signed deals — renders nothing until data/deals.ts has real ones */}
+      <DealLedger />
 
       {/* The door again — it opens to full width as it rises */}
       <div className="bg-background">
