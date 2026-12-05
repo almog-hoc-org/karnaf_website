@@ -201,7 +201,7 @@ const CoursePopup = () => {
                 הקורס הדיגיטלי לרכישת דירה
               </span>
 
-              <h2 className="mt-4 text-2xl md:text-3xl font-black text-foreground leading-tight tracking-[-0.02em]">
+              <h2 className="mt-4 text-2xl md:text-3xl text-foreground leading-tight">
                 רוצים לראות איך זה נראה{" "}
                 <span className="text-accent">מבפנים?</span>
               </h2>

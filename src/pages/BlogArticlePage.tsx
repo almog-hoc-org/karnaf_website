@@ -145,7 +145,7 @@ const BlogArticlePage = () => {
               </ol>
             </nav>
 
-            <h1 className="rise-in text-[2rem] font-black leading-[1.12] tracking-[-0.03em] text-primary sm:text-[2.5rem] md:text-[3.25rem] md:leading-[1.08]">
+            <h1 className="rise-in text-[2rem] leading-[1.12] text-primary sm:text-[2.5rem] md:text-[3.25rem] md:leading-[1.08]">
               {article.title}
             </h1>
             <p
@@ -291,7 +291,7 @@ const BlogArticlePage = () => {
         >
           <div className="mx-auto max-w-6xl px-5 md:px-6">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <h2 id="related-title" className="text-display-sm font-black text-primary">
+              <h2 id="related-title" className="text-display-sm text-primary">
                 להמשך קריאה
               </h2>
               <Link

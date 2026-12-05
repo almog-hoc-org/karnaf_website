@@ -203,7 +203,7 @@ const InvestorForm = () => {
         role="status"
       >
         <CheckCircle className="w-14 h-14 text-accent" aria-hidden />
-        <p className="text-white text-xl font-bold">קיבלנו — תודה!</p>
+        <p className="font-serif text-white text-xl font-bold">קיבלנו — תודה!</p>
         <p className="text-white/70">נחזור אליכם לתיאום שיחת היכרות — ללא התחייבות.</p>
       </motion.div>
     );
@@ -497,7 +497,7 @@ const PremiumPage = () => {
                     {trap.num}
                   </span>
                   <div>
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug tracking-[-0.015em]">
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
                       {trap.title}
                     </h3>
                     <p className="text-muted-foreground leading-[1.85]">{trap.body}</p>

@@ -9,7 +9,7 @@ export const ArticleTakeaways = ({ items }: { items: string[] }) => (
     aria-labelledby="takeaways-title"
     className="rounded-2xl border border-border bg-card p-6 shadow-depth-1 md:p-8"
   >
-    <h2 id="takeaways-title" className="flex items-center gap-2.5 text-base font-black text-primary">
+    <h2 id="takeaways-title" className="flex items-center gap-2.5 text-base text-primary">
       <span
         className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent text-accent-foreground"
         aria-hidden

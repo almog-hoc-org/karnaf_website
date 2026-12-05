@@ -33,8 +33,8 @@ Pure `#000` and `#fff` are forbidden. Cream is `36 33% 95%` (warm tint). White c
 ## Typography
 
 - **Two voices, both self-hosted** (no Google Fonts `<link>`):
-  - **Display — Frank Ruhl Libre Variable** (`@fontsource-variable/frank-ruhl-libre`, Hebrew cut preloaded). `text-display-md/lg/xl` set in it automatically (a `@layer components` rule in `index.css`); `font-serif` for smaller editorial moments (card titles, pull quotes). Weight 700.
-  - **Text & UI — Rubik Variable**: body, labels, buttons, numbers, calculators. `text-display-sm` stays Rubik. Weight 900 only for big numbers.
+  - **Headings — Frank Ruhl Libre Variable** (`@fontsource-variable/frank-ruhl-libre`, Hebrew cut preloaded). Every `h1`–`h4` and every `text-display-*` size, always weight 700 — one base rule in `index.css`. No per-heading weight, family or negative tracking. Heading-like statements in a `<p>` (a card's one-line claim, a pull quote): `font-serif font-bold`.
+  - **Text, UI & numbers — Rubik Variable**: body, labels, buttons, forms, calculators. Big numbers (prices, stats) are Rubik 900 with `tabular-nums`, even at display size (`font-sans font-black`).
 - **Body weight:** 400-500.
 - **Eyebrow (`text-eyebrow`):** 13px / 700 / 0.02em — Hebrew has no capitals: never `uppercase` or wide tracking. And no kicker above a heading unless it carries information (a part number); the heading speaks for itself.
 - **Hierarchy ratio:** ≥1.4 between scale steps. Display-xl is 6rem max, body is 1rem; not flat.

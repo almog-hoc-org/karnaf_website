@@ -358,7 +358,7 @@ const AccessibilityWidget = () => {
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div>
-    <h3 className="text-sm font-semibold text-muted-foreground mb-2">{title}</h3>
+    <h3 className="text-sm text-muted-foreground mb-2">{title}</h3>
     <div className="space-y-2">{children}</div>
   </div>
 );

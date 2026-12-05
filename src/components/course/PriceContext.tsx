@@ -71,7 +71,7 @@ const PriceContext = () => {
       </Reveal>
 
       <Reveal delay={0.2}>
-        <p className="text-xl md:text-2xl font-bold text-foreground leading-snug max-w-2xl mx-auto tracking-[-0.015em]">
+        <p className="font-serif text-xl md:text-2xl font-bold text-foreground leading-snug max-w-2xl mx-auto">
           בעסקה של 2 מיליון&nbsp;₪, ההכנה הזאת עולה{" "}
           <span className="text-accent">0.05%</span> מהמחיר.
           <br className="hidden md:block" />

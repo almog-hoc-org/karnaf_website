@@ -44,7 +44,7 @@ const PartCard = ({ part }: { part: (typeof courseParts)[number] }) => (
       {pad(part.id)}
     </span>
     <p className="mt-auto text-eyebrow font-bold">חלק {part.id}</p>
-    <h3 className="text-2xl lg:text-[1.7rem] font-black leading-tight tracking-[-0.02em] mt-1">{part.title}</h3>
+    <h3 className="text-2xl lg:text-[1.7rem] leading-tight mt-1">{part.title}</h3>
     <p className="text-sm mt-2 leading-snug">{part.subtitle}</p>
     <p className="text-sm font-bold mt-4">{part.modules.length} פרקים ←</p>
   </div>
@@ -58,7 +58,7 @@ const ChapterCard = ({ stop }: { stop: Extract<Stop, { kind: "chapter" }> }) => 
       </span>
       <span className="text-[11px] text-white/45 font-semibold">חלק {stop.partId}</span>
     </div>
-    <h4 className="mt-4 text-xl lg:text-[1.35rem] font-black text-white leading-snug tracking-[-0.01em]">
+    <h4 className="mt-4 text-xl lg:text-[1.35rem] text-white leading-snug">
       {stop.title}
     </h4>
     {stop.lessons.length > 0 && (

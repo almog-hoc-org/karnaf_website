@@ -419,8 +419,8 @@ const PremiumLandingPage = () => {
           </Link>
 
           <h1
-            className={`rise-in mx-auto mt-8 max-w-[24rem] text-balance text-[2.15rem] font-bold leading-[1.16] tracking-[-0.01em] sm:max-w-none sm:text-[2.6rem] lg:mt-5 lg:text-[2.2rem] [@media(min-width:1024px)_and_(max-height:820px)]:mt-3 [@media(min-width:1024px)_and_(max-height:820px)]:text-[1.9rem] ${ink}`}
-            style={{ "--d": "0.08s" } as React.CSSProperties}
+            className={`rise-in mx-auto mt-8 max-w-[24rem] text-balance text-[2.15rem] font-bold leading-[1.16] sm:max-w-none sm:text-[2.6rem] lg:mt-5 lg:text-[2.2rem] [@media(min-width:1024px)_and_(max-height:820px)]:mt-3 [@media(min-width:1024px)_and_(max-height:820px)]:text-[1.9rem] ${ink}`}
+            style={{"--d":"0.08s" } as React.CSSProperties}
           >
             מלווה משקיעים אישי, לצדכם עד החתימה
           </h1>
@@ -453,7 +453,7 @@ const PremiumLandingPage = () => {
               animate={{ opacity: 1, transform: "translate3d(0, 0, 0)" }}
               transition={{ duration: 0.6, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
             />
-            <h2 id="form-title" className={`text-[1.35rem] font-semibold leading-snug lg:mb-4 lg:text-[1.25rem] ${ink}`}>
+            <h2 id="form-title" className={`text-[1.35rem] leading-snug lg:mb-4 lg:text-[1.25rem] ${ink}`}>
               השאירו פרטים לשיחת היכרות
             </h2>
             <p className={`mx-auto mb-7 mt-2 max-w-[24rem] text-pretty text-[0.98rem] leading-relaxed lg:hidden ${muted}`}>

@@ -46,7 +46,7 @@ const WebinarCapture = ({
           <CalendarClock size={14} />
           וובינר קרוב · בחינם
         </span>
-        <h3 className={`text-xl md:text-2xl font-black leading-tight tracking-[-0.02em] mb-2 ${titleColor}`}>
+        <h3 className={`text-xl md:text-2xl leading-tight mb-2 ${titleColor}`}>
           {title}
         </h3>
         <p className={`text-sm md:text-base leading-relaxed ${bodyColor}`}>{body}</p>

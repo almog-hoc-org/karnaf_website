@@ -74,8 +74,8 @@ export const ArticleCard = ({
       <div className="flex min-w-0 flex-1 flex-col">
         <CategoryTag category={article.category} className={c ? "sm:mt-5" : "mt-5"} />
         <Heading
-          className={`font-extrabold tracking-[-0.015em] text-primary ${
-            c ? "mt-1.5 text-[1.0625rem] leading-snug sm:mt-2.5 sm:text-[1.3125rem] sm:leading-[1.3]" : "mt-2.5 text-[1.3125rem] leading-[1.3]"
+          className={`text-primary ${
+            c ?"mt-1.5 text-[1.0625rem] leading-snug sm:mt-2.5 sm:text-[1.3125rem] sm:leading-[1.3]" :"mt-2.5 text-[1.3125rem] leading-[1.3]"
           }`}
         >
           <Link
@@ -117,7 +117,7 @@ export const LeadStory = ({ article }: { article: ArticleSummary }) => (
       </div>
       <h2
         id="lead-story-title"
-        className="mt-5 text-[1.875rem] font-black leading-[1.12] tracking-[-0.025em] text-primary md:text-[2.375rem] lg:text-[2.5rem]"
+        className="mt-5 text-[1.875rem] leading-[1.12] text-primary md:text-[2.375rem] lg:text-[2.5rem]"
       >
         <Link
           to={`/blog/${article.slug}`}

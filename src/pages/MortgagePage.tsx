@@ -254,7 +254,7 @@ const MortgagePage = () => {
                   <span className="block font-mono text-sm font-bold text-accent tabular-nums mb-3">
                     {s.num}
                   </span>
-                  <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug tracking-[-0.015em]">
+                  <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
                     {s.title}
                   </h3>
                   <p className="text-muted-foreground leading-[1.85]">{s.body}</p>

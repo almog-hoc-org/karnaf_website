@@ -18,7 +18,7 @@ const ToolCard = ({ tool }: { tool: ToolEntry }) => {
         <Calculator size={20} />
       </span>
       {tool.external && <p className="text-xs font-bold text-accent mb-1.5">קרנף אנליסט</p>}
-      <h2 className="text-xl font-black text-foreground leading-snug mb-2">{tool.title}</h2>
+      <h2 className="text-xl text-foreground leading-snug mb-2">{tool.title}</h2>
       <p className="text-[0.9375rem] text-muted-foreground leading-relaxed mb-5">{tool.description}</p>
       <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary">
         {tool.external ? (
