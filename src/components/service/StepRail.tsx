@@ -46,7 +46,7 @@ const Step = ({ step, dark }: { step: RailStep; dark: boolean }) => {
           style={{ opacity: still ? 1 : lit }}
         />
         <motion.span
-          className="relative flex w-full h-full items-center justify-center font-mono text-sm font-bold tabular-nums"
+          className="relative flex w-full h-full items-center justify-center text-sm font-bold tabular-nums"
           style={{ color: still ? NAVY : ink }}
         >
           {step.num}

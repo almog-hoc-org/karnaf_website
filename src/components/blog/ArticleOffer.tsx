@@ -42,7 +42,7 @@ export const ArticleInlineOffer = ({ article }: { article: Pick<Article, "offer"
         </span>
         <div className="min-w-0">
           <p className="mb-1.5 text-sm font-bold text-muted-foreground">
-            {course ? "מהכתבה לתוכנית" : "מהכתבה לליווי אישי"}
+            {course ? "מהכתבה לקורס" : "מהכתבה לליווי אישי"}
           </p>
           <p className="text-[1.0625rem] md:text-lg font-bold leading-relaxed text-primary">
             {offerLineFor(article)}
@@ -81,14 +81,6 @@ export const OfferBanner = ({ offer, line, title, eyebrow, headingLevel = "h2" }
   return (
     <Reveal blur={0}>
       <div className="relative overflow-hidden rounded-editorial bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))] p-7 md:p-12 grain-texture">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden
-          style={{
-            background:
-              "radial-gradient(55% 80% at 88% 0%, hsl(var(--accent) / 0.22) 0%, transparent 70%)",
-          }}
-        />
         <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
           <div className="max-w-2xl">
             <p className="mb-4 inline-flex items-center gap-3 text-sm font-bold text-accent">

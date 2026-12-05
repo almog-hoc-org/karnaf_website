@@ -18,12 +18,12 @@ export interface ConcernCopy {
 
 const NOAM = {
   quote: "״רכשתי דירה מתחת למחיר השוק בזכות מה שלמדתי בתוכנית.״",
-  author: "— נועם ד., בוגר התוכנית",
+  author: "— נועם ד., בוגר הקורס",
 };
 
 const ROTEM = {
   quote: "״הסרטונים קצרים וממוקדים, וכל שלב מוסבר צעד אחר צעד.״",
-  author: "— רותם ש., בוגרת התוכנית",
+  author: "— רותם ש., בוגרת הקורס",
 };
 
 export const CONCERN_COPY: Record<QuizConcern, ConcernCopy> = {
@@ -43,7 +43,7 @@ export const CONCERN_COPY: Record<QuizConcern, ConcernCopy> = {
   },
   "where-to-start": {
     pricingLine:
-      "אמרתם שאתם לא יודעים מאיפה להתחיל — התוכנית בנויה כרצף אחד, בסדר שבו הדברים קורים במציאות.",
+      "אמרתם שאתם לא יודעים מאיפה להתחיל — הקורס בנוי כרצף אחד, בסדר שבו הדברים קורים במציאות.",
     testimonial: ROTEM,
     closingLine:
       "אתם לא צריכים לדעת הכל היום. אתם צריכים את הסדר הנכון — והוא מתחיל בשיעור הראשון.",

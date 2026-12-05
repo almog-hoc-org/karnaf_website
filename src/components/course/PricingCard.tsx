@@ -68,19 +68,11 @@ const PricingCard = () => {
       ref={ref}
       className="bg-background border border-border rounded-3xl p-8 md:p-12 relative overflow-hidden max-w-2xl mx-auto shadow-depth-3"
     >
-      <div
-        className="absolute top-0 right-0 w-40 h-40 pointer-events-none -z-0"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(50% 50% at 100% 0%, hsl(24 80% 52% / 0.15) 0%, transparent 70%)",
-        }}
-      />
       <div className="absolute top-0 inset-x-0 h-1 bg-accent" />
       <div className="text-center relative z-10">
         <GraduationCap size={36} className="text-accent mx-auto mb-4" />
         <h3 className="text-display-sm md:text-display-md text-foreground mb-2">
-          המדריך המעשי לרכישת דירה — כל התוכנית
+          המדריך המעשי לרכישת דירה: הקורס המלא
         </h3>
         {personalized ? (
           <p className="text-foreground font-bold mb-8 max-w-md mx-auto leading-relaxed">
@@ -124,7 +116,7 @@ const PricingCard = () => {
               : "״רכשתי דירה מתחת למחיר השוק בזכות מה שלמדתי בתוכנית.״"}
           </blockquote>
           <figcaption className="text-xs font-bold text-muted-foreground mt-2">
-            {personalized ? personalized.testimonial.author : "— נועם ד., בוגר התוכנית"}
+            {personalized ? personalized.testimonial.author : "— נועם ד., בוגר הקורס"}
           </figcaption>
         </figure>
 
@@ -153,7 +145,7 @@ const PricingCard = () => {
           </Button>
         </a>
         <p className="text-xs text-muted-foreground mb-2">
-          תשלום מאובטח · מעבר לדף הסליקה של התוכנית
+          תשלום מאובטח · מעבר לדף הסליקה של הקורס
         </p>
 
         <div>

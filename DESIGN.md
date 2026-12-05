@@ -94,7 +94,7 @@ GSAP intentionally absent — too heavy for a static-rendered marketing site, fr
 | Component | Use |
 |-----------|-----|
 | `<Reveal>` | fade-up on scroll enter |
-| `<Section>` / `<SectionDark>` | size-token container, optional accent glow |
+| `<Section>` / `<SectionDark>` | size-token container; the dark one is flat ink with grain, no glow |
 | `<StickyCTA>` | bottom-fixed mobile CTA, publishes `--sticky-cta-h` |
 | `<RoiCalculator>` | equity-based ROI math for first-time buyers |
 | `<TransactionLifecycle>` | timeline of process steps |

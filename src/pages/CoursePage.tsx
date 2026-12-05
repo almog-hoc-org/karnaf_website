@@ -208,7 +208,7 @@ const CoursePage = () => {
                   size="lg"
                   className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto active:scale-[0.98]"
                 >
-                  קחו אותי לתוכנית
+                  קחו אותי לקורס
                   <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                 </Button>
               </a>
@@ -239,11 +239,11 @@ const CoursePage = () => {
             <p
               className="text-center mb-8 leading-relaxed text-muted-foreground"
             >
-              שתי דקות על התוכנית: מה יש בפנים, איך היא בנויה ולמי היא מתאימה.
+              שתי דקות על הקורס: מה יש בפנים, איך הוא בנוי ולמי הוא מתאים.
             </p>
           </Reveal>
           <Reveal delay={0.08}>
-            <VimeoEmbed videoId={COURSE_VIDEO_ID} title="המדריך המעשי לרכישת דירה — הסבר על התוכנית" />
+            <VimeoEmbed videoId={COURSE_VIDEO_ID} title="המדריך המעשי לרכישת דירה — הסבר על הקורס" />
           </Reveal>
         </div>
       </section>
@@ -339,12 +339,6 @@ const CoursePage = () => {
       <SectionDark size="md" glow="bottom">
         <div ref={storyRef} className="container mx-auto px-6 max-w-3xl text-center">
           <Reveal>
-            <p
-              className="text-eyebrow mb-4"
-              style={{ color: "hsl(36 33% 95% / 0.6)" }}
-            >
-              למה קרנף בכלל קיים
-            </p>
             <h2 className="text-display-md md:text-display-lg text-white mb-6">
               את הניסיון הזה צברנו בשטח — עסקה אחרי&nbsp;עסקה.
             </h2>
@@ -436,7 +430,7 @@ const CoursePage = () => {
           </Reveal>
           <Reveal delay={0.06}>
             <p className="text-body-lg text-muted-foreground mb-10 leading-relaxed text-center max-w-xl mx-auto">
-              בוגרי התוכנית, במילים שלהם.
+              בוגרי הקורס, במילים שלהם.
             </p>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -466,7 +460,7 @@ const CoursePage = () => {
         <div className="container mx-auto px-6 max-w-4xl">
           <Reveal>
             <h2 className="text-display-md md:text-display-lg text-foreground mb-4 text-center">
-              התוכנית מתאימה לכם עכשיו?
+              הקורס מתאים לכם עכשיו?
             </h2>
           </Reveal>
           <Reveal delay={0.08}>

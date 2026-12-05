@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import teamPhoto from "@/assets/team/itamar-almog-about.webp";
 import { Reveal } from "@/components/v2/Reveal";
 import { ParallaxImage, SplitReveal } from "@/components/v2/scroll";
-import { useCountUp } from "@/hooks/use-count-up";
 import {
   TOTAL_CLIENTS,
   TOTAL_CLIENTS_LABEL,
@@ -12,13 +11,12 @@ import {
   YEARS_EXPERIENCE_LABEL,
 } from "@/data/companyStats";
 
-/** A proof number that counts up once it's on screen (final value in the SSG HTML). */
+/** A proof number, stated plainly — no count-up. */
 const CountStat = ({ value, label }: { value: number; label: string }) => {
-  const { ref, value: shown } = useCountUp(value);
   return (
     <div>
       <div className="text-display-md font-sans font-black text-accent tabular-nums leading-none mb-1">
-        <span ref={ref}>{shown}</span>+
+        {value}+
       </div>
       <div className="text-eyebrow text-muted-foreground">{label}</div>
     </div>

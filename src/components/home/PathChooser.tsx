@@ -55,9 +55,6 @@ export const PathChooser = () => {
       <div className="container mx-auto px-5 md:px-6 max-w-6xl">
         <Reveal>
           <div className="text-center mb-12 lg:mb-16">
-            <p className="text-eyebrow text-muted-foreground mb-4">
-              שני מסלולים · מטרה אחת
-            </p>
             <SplitReveal
               text="איך תרצו להגיע לדירה?"
               className="text-display-md md:text-display-lg text-foreground mb-4"
@@ -76,14 +73,6 @@ export const PathChooser = () => {
               className="surface-dark relative h-full rounded-3xl p-8 lg:p-10 flex flex-col overflow-hidden shadow-depth-3 transition-transform duration-300 hover:-translate-y-1"
               style={{ backgroundColor: "hsl(217 50% 8%)" }}
             >
-              <div
-                className="absolute inset-0 pointer-events-none"
-                aria-hidden
-                style={{
-                  background:
-                    "radial-gradient(80% 60% at 85% 0%, hsl(24 80% 52% / 0.22) 0%, transparent 70%)",
-                }}
-              />
               <div className="absolute top-0 inset-x-0 h-1 bg-accent" />
               <div className="relative flex flex-col h-full">
                 <div className="flex items-center justify-between mb-6">

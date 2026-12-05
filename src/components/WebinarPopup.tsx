@@ -130,14 +130,6 @@ const WebinarPopup = () => {
               className="surface-dark relative flex items-center justify-center pt-8 pb-5 overflow-hidden"
               style={{ backgroundColor: "hsl(217 50% 8%)" }}
             >
-              <div
-                className="absolute inset-0 pointer-events-none opacity-70"
-                aria-hidden
-                style={{
-                  background:
-                    "radial-gradient(70% 100% at 50% 0%, hsl(24 80% 52% / 0.28) 0%, transparent 70%)",
-                }}
-              />
               <img
                 src={mascot}
                 alt=""

@@ -1,7 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useScroll } from "framer-motion";
 import { useScrubbed } from "@/components/v2/scroll";
-import { useCountUp } from "@/hooks/use-count-up";
 import { useStillMotion } from "@/hooks/use-still-motion";
 
 /* Each card rises from its own depth as the grid scrolls up — the four
@@ -26,7 +25,6 @@ const Arrive = ({ i, progress, still, children }: { i: number; progress: ReturnT
  * lands against these figures a few screens later.
  */
 const MistakeCards = () => {
-  const overpay = useCountUp(60000);
   const still = useStillMotion();
   const gridRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: gridRef, offset: ["start end", "start 0.3"] });
@@ -44,7 +42,7 @@ const MistakeCards = () => {
             </p>
             <p className="text-display-md font-sans font-black text-foreground tabular-nums leading-none mb-4">
               <span className="whitespace-nowrap">
-                <span ref={overpay.ref}>{overpay.value.toLocaleString("he-IL")}</span>
+                {(60000).toLocaleString("he-IL")}
                 <span className="text-accent"> ₪</span>
               </span>
             </p>

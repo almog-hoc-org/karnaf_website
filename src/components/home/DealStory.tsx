@@ -484,7 +484,7 @@ const Beat = ({ i, still, finalCta }: { i: number; still: boolean; finalCta?: Re
       transition={{ duration: still ? 0 : 0.5, ease }}
     >
       <div aria-hidden>
-      <div className="font-mono text-accent text-xs md:text-sm font-bold tabular-nums mb-2 md:mb-3 tracking-[0.2em]">
+      <div className="text-accent text-xs md:text-sm font-bold tabular-nums mb-2 md:mb-3">
         0{i + 1} · {beat.stage}
       </div>
       <h3 className="text-[1.6rem] leading-[1.15] md:text-display-md text-white mb-2 md:mb-4 font-serif font-bold">
