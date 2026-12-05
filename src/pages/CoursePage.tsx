@@ -212,16 +212,16 @@ const CoursePage = () => {
                   <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                 </Button>
               </a>
-              <a
-                href="#program"
-                className="mt-4 inline-flex items-center gap-2 font-semibold text-foreground/85 hover:text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground min-h-[44px]"
-              >
-                קודם לראות מה יש בפנים — לסילבוס המלא
-                <span aria-hidden>←</span>
-              </a>
-              <p className="text-sm mt-2 text-muted-foreground">
+              <p className="text-sm mt-4 text-muted-foreground">
                 <span className="tabular-nums">{COURSE_PRICE.toLocaleString("he-IL")}&nbsp;₪</span> {COURSE_INSTALLMENTS_LABEL} · {TOTAL_PARTS} חלקים, {TOTAL_CHAPTERS} פרקים · גישה מלאה ל-{COURSE_ACCESS_LABEL}
               </p>
+              <a
+                href="#program"
+                className="mt-2 mx-auto flex w-fit items-center gap-2 font-semibold text-foreground/85 hover:text-foreground underline underline-offset-4 decoration-border hover:decoration-foreground min-h-[44px]"
+              >
+                קודם לראות מה יש בפנים: לסילבוס המלא
+                <span aria-hidden>←</span>
+              </a>
             </div>
           </div>
         </div>
