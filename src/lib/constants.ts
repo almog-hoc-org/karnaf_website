@@ -24,6 +24,8 @@ export const WHATSAPP_BUSINESS_NUMBER: string =
     never "התוכנית", "הדרך לדירה" or other variants. */
 export const COURSE_NAME = "המדריך המעשי לרכישת דירה";
 export const COURSE_SHORT_NAME = "הקורס הדיגיטלי";
+/** "To the course": ל + ה contracts in Hebrew, so never write `ל${COURSE_SHORT_NAME}`. */
+export const TO_COURSE_LABEL = "לקורס הדיגיטלי";
 
 export const COURSE_PRICE = 950;
 /** Access period, months — matches the Schooler course setting (547 days). */

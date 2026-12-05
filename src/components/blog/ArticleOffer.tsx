@@ -3,7 +3,7 @@ import { ArrowLeft, GraduationCap, Users } from "lucide-react";
 import { Reveal } from "@/components/v2/Reveal";
 import { COURSE_PRICE_LABEL, offerLineFor } from "./articleUtils";
 import type { Article } from "@/data/blog/types";
-import { COURSE_ACCESS_LABEL, COURSE_SHORT_NAME } from "@/lib/constants";
+import { COURSE_ACCESS_LABEL, COURSE_SHORT_NAME, TO_COURSE_LABEL } from "@/lib/constants";
 
 /**
  * One commercial offer per article, declared by the article itself
@@ -52,7 +52,7 @@ export const ArticleInlineOffer = ({ article }: { article: Pick<Article, "offer"
               to={DESTINATION[article.offer]}
               className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              {course ? `ל${COURSE_SHORT_NAME} · ${COURSE_PRICE_LABEL}` : "לשיחת היכרות — חינם"}
+              {course ? `${TO_COURSE_LABEL} · ${COURSE_PRICE_LABEL}` : "לשיחת היכרות · חינם"}
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
             </Link>
             <span className="text-sm text-muted-foreground">
@@ -111,9 +111,9 @@ export const OfferBanner = ({ offer, line, title, eyebrow, headingLevel = "h2" }
             )}
             <Link
               to={DESTINATION[offer]}
-              className="group inline-flex min-h-[52px] items-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 font-bold text-accent-foreground shadow-glow-accent transition-colors hover:bg-accent/90"
+              className="group inline-flex min-h-[52px] items-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 font-bold text-accent-foreground shadow-glow-accent transition-colors hover:bg-accent-hover"
             >
-              {course ? "לתוכנית המלאה" : "לשיחת היכרות — חינם"}
+              {course ? "לקורס המלא" : "לשיחת היכרות · חינם"}
               <ArrowLeft size={17} className="transition-transform group-hover:-translate-x-1" aria-hidden />
             </Link>
           </div>

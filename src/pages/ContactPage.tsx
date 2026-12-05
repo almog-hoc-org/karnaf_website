@@ -93,7 +93,7 @@ const ContactPage = () => {
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors shadow-glow-accent"
+                className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors shadow-glow-accent"
               >
                 <MessageCircle size={20} aria-hidden />
                 כתבו לנו בוואטסאפ
@@ -185,7 +185,7 @@ const ContactPage = () => {
           <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-12 lg:gap-16 items-start">
             <div>
               <SplitReveal
-                text="השאירו פרטים — נחזור אליכם."
+                text="השאירו פרטים ונחזור אליכם."
                 highlight={["נחזור", "אליכם."]}
                 className="text-display-sm md:text-display-md font-bold text-foreground mb-3"
               />

@@ -72,7 +72,7 @@ export const StickyCTA = ({
       </div>
 
       <div
-        className="pointer-events-auto"
+        className="surface-dark pointer-events-auto"
         style={{
           backgroundColor: "hsl(217 50% 8% / 0.92)",
           color: "hsl(36 33% 95%)",
@@ -103,7 +103,7 @@ export const StickyCTA = ({
               WhatsApp
             </a>
             <Link to={ctaHref} className="inline-block">
-              <button className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm md:text-base px-5 md:px-7 min-h-[44px] py-2.5 md:py-3 rounded-full hover:bg-accent/90 transition-colors active:scale-[0.98]">
+              <button className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm md:text-base px-5 md:px-7 min-h-[44px] py-2.5 md:py-3 rounded-full hover:bg-accent-hover transition-colors active:scale-[0.98]">
                 {ctaLabel}
                 <span aria-hidden>←</span>
               </button>

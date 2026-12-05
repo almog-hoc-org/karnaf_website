@@ -56,14 +56,14 @@ const ChapterCard = ({ stop }: { stop: Extract<Stop, { kind: "chapter" }> }) => 
       <span className="font-mono text-accent font-bold tabular-nums tracking-[0.15em] text-sm">
         פרק {pad(stop.num)}
       </span>
-      <span className="text-[11px] text-white/45 font-semibold">חלק {stop.partId}</span>
+      <span className="text-xs text-white/70 font-semibold">חלק {stop.partId}</span>
     </div>
     <h4 className="mt-4 text-xl lg:text-[1.35rem] text-white leading-snug">
       {stop.title}
     </h4>
     {stop.lessons.length > 0 && (
       <div className="mt-6 pt-5 border-t border-white/10">
-        <p className="text-[11px] text-white/50 font-semibold mb-3">בין השיעורים:</p>
+        <p className="text-xs text-white/70 font-semibold mb-3">בין השיעורים:</p>
         <ul className="space-y-2.5">
           {stop.lessons.map((l) => (
             <li key={l} className="flex items-start gap-2.5 text-sm text-white/85 leading-snug">
@@ -182,14 +182,14 @@ const SyllabusRoute = () => {
           <div className="flex items-end justify-between gap-4 mb-3">
             <p className="text-sm text-white/70" aria-live="off">
               <span className="font-bold text-white">{currentPart.title}</span>
-              <span className="text-white/40"> · </span>
+              <span className="text-white/70"> · </span>
               <span className="font-mono tabular-nums text-accent font-bold">
                 פרק {pad(current.num)}
               </span>
               <span className="text-white/60 font-mono tabular-nums"> / {TOTAL_CHAPTERS}</span>
             </p>
-            <p className="text-xs text-white/45 lg:hidden">החליקו לצד ←</p>
-            <p className="text-xs text-white/45 hidden lg:block">{live ? "גללו — המסלול זז איתכם" : "גללו לצד ←"}</p>
+            <p className="text-xs text-white/70 lg:hidden">החליקו לצד ←</p>
+            <p className="text-xs text-white/70 hidden lg:block">{live ? "גללו — המסלול זז איתכם" : "גללו לצד ←"}</p>
           </div>
           <div className="relative h-1 rounded-full bg-white/10 overflow-hidden">
             <motion.div
@@ -198,7 +198,7 @@ const SyllabusRoute = () => {
             />
           </div>
           {/* Part boundaries, proportional to their chapter counts */}
-          <div className="flex mt-2 text-[11px] text-white/45 font-semibold">
+          <div className="flex mt-2 text-xs text-white/70 font-semibold">
             {courseParts.map((p) => (
               <span key={p.id} style={{ flexGrow: p.modules.length }} className="truncate">
                 {p.title}

@@ -72,11 +72,16 @@
 
     /* Orange as TEXT (text-accent). --accent is a fill colour: as text on
        cream it reaches only 2.8:1. On light surfaces text-accent is
-       --accent-deep (3.8:1, WCAG AA for large text) and small text
-       --accent-ink (5.4:1, AA); dark surfaces switch both back to the
-       bright accent (see .bg-primary… in @layer base). */
-    --accent-text: var(--accent-deep);
+       --accent-ink (5.4:1, AA at any size); headings and display sizes
+       take the brighter --accent-deep (3.8:1, AA for large text only).
+       Dark surfaces switch both back to the bright accent (see
+       .bg-primary… at the end of this file). */
+    --accent-text: var(--accent-ink);
+    --accent-text-lg: var(--accent-deep);
     --accent-text-sm: var(--accent-ink);
+    /* Hover fill for accent buttons: a touch lighter, so the navy label
+       keeps AA (bg-accent/90 let the page show through and dipped under). */
+    --accent-hover: 24 86% 58%;
     --accent-soft: 24 80% 52% / 0.12;
     --accent-glow: 24 80% 60%;
 
@@ -577,18 +582,23 @@
 .bg-card,
 .bg-secondary,
 .bg-white {
-  --accent-text: var(--accent-deep);
+  --accent-text: var(--accent-ink);
+  --accent-text-lg: var(--accent-deep);
   --accent-text-sm: var(--accent-ink);
 }
 .bg-primary,
 .bg-foreground,
 [class*="bg-[hsl(var(--ink))]"],
+[class*="bg-[hsl(217_"],
 .surface-dark {
   --accent-text: var(--accent);
+  --accent-text-lg: var(--accent);
   --accent-text-sm: var(--accent);
 }
-.text-accent:is(.text-xs, .text-sm, .text-eyebrow, .text-\[0\.8125rem\]) {
-  color: hsl(var(--accent-text-sm));
+:is(h1, h2, h3, h4, .text-display-sm, .text-display-md, .text-display-lg, .text-display-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl)
+  .text-accent,
+.text-accent:is(h1, h2, h3, h4, .text-display-sm, .text-display-md, .text-display-lg, .text-display-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
+  color: hsl(var(--accent-text-lg));
 }
 
 /* Two voices, one rule. Every heading (h1–h4) and every display size sets

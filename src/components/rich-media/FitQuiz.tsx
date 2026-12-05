@@ -333,8 +333,8 @@ const FitQuiz = () => {
                       gaBeginCheckout("quiz");
                     }}
                   >
-                    <Button className="group w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-bold gap-2 rounded-full px-8 py-6 text-base active:scale-[0.98] transition-transform">
-                      מתחילים עכשיו — גישה מיידית
+                    <Button className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 py-6 text-base active:scale-[0.98] transition-transform">
+                      מתחילים עכשיו · גישה מיידית
                       <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                     </Button>
                   </a>

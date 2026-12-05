@@ -49,6 +49,7 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+          hover: "hsl(var(--accent-hover))",
           deep: "hsl(var(--accent-deep))",
         },
         popover: {
@@ -93,8 +94,8 @@ export default {
         'card-warm': '0 12px 32px -12px hsl(24 60% 30% / 0.18), 0 2px 6px -1px hsl(24 60% 30% / 0.08)',
         'glow-sm': '0 0 10px hsl(var(--primary) / 0.3)',
         'glow-md': '0 0 20px hsl(var(--primary) / 0.4)',
-        'glow-primary': '0 12px 40px hsl(var(--primary) / 0.35)',
-        'glow-accent': '0 8px 32px hsl(var(--accent) / 0.3)',
+        'glow-primary': '0 14px 32px -12px hsl(217 50% 8% / 0.45)',
+        'glow-accent': '0 12px 28px -12px hsl(217 50% 8% / 0.4)',
         'glow-cream': '0 12px 40px hsl(36 33% 70% / 0.4)',
       },
       borderRadius: {

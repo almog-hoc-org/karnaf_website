@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/v2/Reveal";
 import { SplitReveal, StackCards } from "@/components/v2/scroll";
 import { testimonials, type Testimonial } from "@/data/testimonials";
-import { COURSE_SHORT_NAME } from "@/lib/constants";
+import { COURSE_SHORT_NAME, TO_COURSE_LABEL } from "@/lib/constants";
 
 /**
  * Homepage proof section — "show, don't tell" (PRODUCT.md design principle 1).
@@ -100,8 +100,8 @@ const ProofSection = () => (
       <Reveal delay={0.1}>
         <div className="text-center mt-12 flex flex-col items-center gap-4">
           <Link to="/course" className="inline-block">
-            <Button className="group bg-accent hover:bg-accent/90 text-accent-foreground gap-2 rounded-full px-8 py-6 font-bold text-base">
-              ל{COURSE_SHORT_NAME}
+            <Button className="group bg-accent hover:bg-accent-hover text-accent-foreground gap-2 rounded-full px-8 py-6 font-bold text-base">
+              {TO_COURSE_LABEL}
               <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
             </Button>
           </Link>

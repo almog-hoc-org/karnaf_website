@@ -45,7 +45,7 @@ const ContactForm = ({
   source = "website",
   serviceOptions = DEFAULT_SERVICE_OPTIONS,
   fixedService = "",
-  submitLabel = "בואו נדבר — בלי התחייבות",
+  submitLabel = "בואו נדבר, בלי התחייבות",
   layout = "stack",
   dark = false,
 }: ContactFormProps) => {
@@ -182,7 +182,7 @@ const ContactForm = ({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className={`bg-accent hover:bg-accent/90 text-accent-foreground font-bold gap-2 rounded-full ${
+        className={`bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full ${
           row ? "h-12 px-6 whitespace-nowrap" : "w-full h-14 text-lg"
         }`}
       >

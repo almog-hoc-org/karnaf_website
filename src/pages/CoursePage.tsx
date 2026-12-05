@@ -117,7 +117,7 @@ const CheckoutCta = ({
       >
         <Button
           size="lg"
-          className="group bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all w-full sm:w-auto active:scale-[0.98]"
+          className="group bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all w-full sm:w-auto active:scale-[0.98]"
         >
           {label}
           <span
@@ -206,7 +206,7 @@ const CoursePage = () => {
               >
                 <Button
                   size="lg"
-                  className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto active:scale-[0.98]"
+                  className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto active:scale-[0.98]"
                 >
                   קחו אותי לתוכנית
                   <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
@@ -234,7 +234,7 @@ const CoursePage = () => {
         <div className="container mx-auto px-6 max-w-4xl">
           <Reveal>
             <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-3">
-              רגע לפני שממשיכים — צפו בזה
+              רגע לפני שממשיכים, צפו בזה
             </h2>
             <p
               className="text-center mb-8 leading-relaxed text-muted-foreground"

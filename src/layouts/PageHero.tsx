@@ -168,7 +168,7 @@ const PageHero = ({
 
   return (
     <section
-      className={`relative overflow-hidden ${
+      className={`relative overflow-hidden ${dark ? "surface-dark " : ""}${
         photo
           ? "min-h-[60svh] flex items-end pt-32 pb-16 md:pt-40 md:pb-24"
           : ink

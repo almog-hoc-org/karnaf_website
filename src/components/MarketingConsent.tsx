@@ -33,7 +33,7 @@ const MarketingConsent = ({ checked, onChange, dark = false, className = "" }: M
           {MARKETING_CONSENT_TEXT}
         </span>
       </label>
-      <p id={noteId} className={`text-xs leading-relaxed ps-8 ${dark ? "text-white/55" : "text-muted-foreground"}`}>
+      <p id={noteId} className={`text-xs leading-relaxed ps-8 ${dark ? "text-white/70" : "text-muted-foreground"}`}>
         {MARKETING_CONSENT_NOTE}{" "}
         <Link
           to="/privacy"

@@ -269,7 +269,7 @@ const TotalCostCalculator = () => {
       </ResultPanel>
 
       {price > 0 && (
-        <div className="mt-3 rounded-2xl border border-accent/40 bg-accent/5 p-5">
+        <div className="mt-3 rounded-2xl bg-accent/10 p-5">
           <p className="text-sm font-semibold text-foreground">
             {withMortgage ? "הון עצמי שתצטרכו, לפחות" : "סך הכול מזומן לעסקה"}
           </p>

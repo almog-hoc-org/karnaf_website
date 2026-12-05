@@ -73,7 +73,7 @@ export const PathChooser = () => {
           {/* Door A — the self-serve digital course */}
           <motion.div style={still ? settled : { x: xA, y: rise, rotate: rA, opacity: fade }}>
             <article
-              className="relative h-full rounded-3xl p-8 lg:p-10 flex flex-col overflow-hidden shadow-depth-3 transition-transform duration-300 hover:-translate-y-1"
+              className="surface-dark relative h-full rounded-3xl p-8 lg:p-10 flex flex-col overflow-hidden shadow-depth-3 transition-transform duration-300 hover:-translate-y-1"
               style={{ backgroundColor: "hsl(217 50% 8%)" }}
             >
               <div
@@ -127,7 +127,7 @@ export const PathChooser = () => {
                 <Link to="/course" className="block">
                   <Button
                     size="lg"
-                    className="group w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all"
+                    className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all"
                   >
                     לפרטים ולרכישה
                     <span
@@ -182,7 +182,7 @@ export const PathChooser = () => {
                     variant="outline"
                     className="group w-full border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all"
                   >
-                    לתיאום שיחת היכרות — חינם
+                    לתיאום שיחת היכרות · חינם
                     <ArrowLeft
                       size={16}
                       className="transition-transform group-hover:-translate-x-1"
