@@ -276,7 +276,7 @@ const InvestorForm = () => {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold h-14 text-lg gap-2 rounded-full"
+        className="w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold h-14 text-lg gap-2 rounded-full"
       >
         {isSubmitting ? (
           <span className="w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" aria-label="שולח" />
@@ -426,7 +426,7 @@ const PremiumPage = () => {
             <a href="#contact" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
+                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
               >
                 לתיאום שיחת היכרות
                 <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
@@ -636,7 +636,7 @@ const PremiumPage = () => {
                   אין עמלות מיזמים ואין אינטרס בעסקה מסוימת, רק בעסקה הנכונה לכם.
                 </p>
                 <a href="#contact-end" className="inline-block w-full">
-                  <Button className="group w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full h-14 text-base gap-2">
+                  <Button className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full h-14 text-base gap-2">
                     לתיאום שיחת היכרות
                     <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                   </Button>

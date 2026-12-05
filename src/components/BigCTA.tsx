@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { COURSE_PRICE } from "@/lib/constants";
+import { COURSE_PRICE, TO_COURSE_LABEL } from "@/lib/constants";
 import { SectionDark } from "@/components/v2/Section";
 import { Reveal } from "@/components/v2/Reveal";
 import { ExpandOnScroll, SplitReveal } from "@/components/v2/scroll";
@@ -37,9 +37,9 @@ const BigCTA = () => {
                 <Link to="/course" className="inline-block w-full sm:w-auto">
                   <Button
                     size="lg"
-                    className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all shadow-glow-accent"
+                    className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all shadow-glow-accent"
                   >
-                    לקורס הדיגיטלי — ₪{COURSE_PRICE.toLocaleString("he-IL")}
+                    {TO_COURSE_LABEL} · ₪{COURSE_PRICE.toLocaleString("he-IL")}
                     <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                   </Button>
                 </Link>

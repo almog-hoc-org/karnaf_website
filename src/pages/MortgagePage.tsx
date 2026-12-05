@@ -160,7 +160,7 @@ const MortgagePage = () => {
             <a href="#contact" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
+                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
               >
                 לבדיקת המשכנתא שלי
                 <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />

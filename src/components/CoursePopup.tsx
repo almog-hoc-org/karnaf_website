@@ -172,7 +172,7 @@ const CoursePopup = () => {
 
             {/* Dark header band with mascot */}
             <div
-              className="relative flex items-center justify-center pt-8 pb-5 overflow-hidden"
+              className="surface-dark relative flex items-center justify-center pt-8 pb-5 overflow-hidden"
               style={{ backgroundColor: "hsl(217 50% 8%)" }}
             >
               <div
@@ -217,7 +217,7 @@ const CoursePopup = () => {
               <Link
                 to="/course"
                 onClick={accept}
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg h-14 px-5 whitespace-nowrap shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
+                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg h-14 px-5 whitespace-nowrap shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
               >
                 לצפייה בסילבוס המלא
                 <ArrowLeft

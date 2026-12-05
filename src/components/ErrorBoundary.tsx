@@ -34,7 +34,7 @@ class ErrorBoundary extends Component<Props, State> {
             </p>
             <Button
               onClick={() => window.location.reload()}
-              className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold"
+              className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold"
             >
               רענון הדף
             </Button>

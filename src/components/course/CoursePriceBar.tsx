@@ -89,7 +89,7 @@ const CoursePriceBar = () => {
       aria-hidden={!visible}
     >
       <div
-        className="border-t"
+        className="surface-dark border-t"
         style={{
           backgroundColor: "hsl(217 50% 8% / 0.92)",
           borderColor: "hsl(36 33% 95% / 0.12)",
@@ -129,7 +129,7 @@ const CoursePriceBar = () => {
               trackInitiateCheckout("sticky_bar");
               gaBeginCheckout("sticky_bar");
             }}
-            className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-sm md:text-base px-6 py-2.5 rounded-full transition-colors whitespace-nowrap active:scale-[0.98]"
+            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-sm md:text-base px-6 py-2.5 rounded-full transition-colors whitespace-nowrap active:scale-[0.98]"
           >
             לרכישה מאובטחת ←
           </a>

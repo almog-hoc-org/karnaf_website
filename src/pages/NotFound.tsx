@@ -75,7 +75,7 @@ const NotFound = () => {
 
           <div className="rise-in flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6" style={{ "--d": "0.2s" } as React.CSSProperties}>
             <Link to="/" className="inline-block w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-bold gap-2 rounded-full px-8 h-12">
+              <Button className="w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 h-12">
                 <Home size={18} aria-hidden />
                 לדף הבית
               </Button>

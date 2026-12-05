@@ -33,7 +33,7 @@ export const SectionDark = ({
 }: SectionProps) => (
   <section
     id={id}
-    className={`relative overflow-hidden ${padBy[size]} ${className}`}
+    className={`surface-dark relative overflow-hidden ${padBy[size]} ${className}`}
     style={{
       backgroundColor: "hsl(217 50% 8%)",
       color: "hsl(36 33% 95%)",

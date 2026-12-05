@@ -145,7 +145,7 @@ const BlogArticlePage = () => {
               </ol>
             </nav>
 
-            <h1 className="rise-in text-[2rem] leading-[1.12] text-primary sm:text-[2.5rem] md:text-[3.25rem] md:leading-[1.08]">
+            <h1 className="rise-in text-[2rem] leading-[1.2] text-primary sm:text-[2.5rem] md:text-[3.25rem] md:leading-[1.15]">
               {article.title}
             </h1>
             <p
@@ -208,7 +208,7 @@ const BlogArticlePage = () => {
                       href={article.cover.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      className="inline-flex min-h-[44px] items-center leading-relaxed underline-offset-4 transition-colors hover:text-foreground hover:underline"
                     >
                       {credit}
                       <span className="sr-only"> (מקור התמונה, נפתח בחלון חדש)</span>

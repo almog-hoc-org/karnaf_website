@@ -108,7 +108,7 @@ const PrimaryAction = ({ a }: { a: Action }) => {
   const content = (
     <Button
       size="lg"
-      className="group w-full sm:w-auto bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-full px-8 py-6 gap-2 text-base"
+      className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full px-8 py-6 gap-2 text-base"
     >
       {a.kind === "whatsapp" && <MessageCircle size={18} aria-hidden />}
       {a.kind === "webinar" && <CalendarClock size={18} aria-hidden />}

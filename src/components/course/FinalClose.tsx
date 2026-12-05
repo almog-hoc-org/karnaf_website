@@ -67,9 +67,9 @@ const FinalClose = () => {
           >
             <Button
               size="lg"
-              className="group inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto"
+              className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto"
             >
-              מתחילים הערב — ₪{COURSE_PRICE.toLocaleString("he-IL")}, גישה מיידית
+              מתחילים הערב · ₪{COURSE_PRICE.toLocaleString("he-IL")}, גישה מיידית
               <span
                 aria-hidden
                 className="inline-block transition-transform group-hover:-translate-x-1"

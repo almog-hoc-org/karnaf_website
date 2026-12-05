@@ -30,3 +30,10 @@ describe("headings", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("copy built from constants", () => {
+  it('never glues ל onto a name that starts with ה ("להקורס")', () => {
+    const offenders = tsxFiles(SRC).filter((file) => /ל\$?\{COURSE_(SHORT_)?NAME\}|להקורס/.test(readFileSync(file, "utf8")));
+    expect(offenders.map((f) => relative(SRC, f))).toEqual([]);
+  });
+});

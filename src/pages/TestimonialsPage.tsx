@@ -177,9 +177,9 @@ const TestimonialsPage = () => {
               <Link to="/course" className="inline-block w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base px-8 py-6 rounded-full transition-colors"
+                  className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full transition-colors"
                 >
-                  להכיר את הקורס — <span dir="ltr" className="tabular-nums">{priceLabel}</span>
+                  להכיר את הקורס · <span dir="ltr" className="tabular-nums">{priceLabel}</span>
                   <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                 </Button>
               </Link>
@@ -245,9 +245,9 @@ const TestimonialsPage = () => {
                   <Link to="/course" className="inline-block w-full sm:w-auto">
                     <Button
                       size="lg"
-                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-colors shadow-glow-accent"
+                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-colors shadow-glow-accent"
                     >
-                      להכיר את הקורס — <span dir="ltr" className="tabular-nums">{priceLabel}</span>
+                      להכיר את הקורס · <span dir="ltr" className="tabular-nums">{priceLabel}</span>
                       <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                     </Button>
                   </Link>

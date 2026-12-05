@@ -127,7 +127,7 @@ const WebinarPopup = () => {
 
             {/* Dark header band with mascot */}
             <div
-              className="relative flex items-center justify-center pt-8 pb-5 overflow-hidden"
+              className="surface-dark relative flex items-center justify-center pt-8 pb-5 overflow-hidden"
               style={{ backgroundColor: "hsl(217 50% 8%)" }}
             >
               <div
@@ -171,7 +171,7 @@ const WebinarPopup = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={dismiss}
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold text-lg h-14 px-6 shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
+                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-lg h-14 px-6 shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
               >
                 להרשמה לוובינר
                 <ArrowLeft

@@ -289,7 +289,7 @@ const Navigation = () => {
           <div className="hidden lg:block">
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               <Button
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold gap-2 rounded-full px-8 py-2.5"
+                className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 py-2.5"
               >
                 <MessageCircle size={16} />
                 בואו נדבר
@@ -411,7 +411,7 @@ const Navigation = () => {
                 className="pt-4"
               >
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold gap-2 rounded-full px-10 py-3 text-lg">
+                  <Button className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-10 py-3 text-lg">
                     <MessageCircle size={18} />
                     בואו נדבר
                   </Button>
