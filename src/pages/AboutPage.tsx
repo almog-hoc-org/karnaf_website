@@ -170,7 +170,7 @@ const AboutPage = () => {
             {principles.map((p, i) => (
               <li key={p.num}>
                 <Reveal delay={i * 0.08} className="h-full border-t border-primary/15 pt-6 pb-10 md:pb-0">
-                  <span className="block font-mono text-sm font-bold text-accent tabular-nums mb-3">
+                  <span className="block text-sm font-bold text-accent tabular-nums mb-3">
                     {p.num}
                   </span>
                   <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
@@ -188,9 +188,6 @@ const AboutPage = () => {
       <section className="py-section-lg bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-4xl">
           <div className="mb-12 lg:mb-16">
-            <Reveal>
-              <Kicker className="mb-5">הסיפור</Kicker>
-            </Reveal>
             <SplitReveal
               text="מפליפ ראשון לשני מסלולים."
               highlight={["מסלולים."]}
@@ -205,9 +202,6 @@ const AboutPage = () => {
       <section className="py-section-lg bg-secondary/50 border-y border-border/60">
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
           <div className="mb-12 lg:mb-14">
-            <Reveal>
-              <Kicker className="mb-5">מי אנחנו</Kicker>
-            </Reveal>
             <SplitReveal
               text="שני שותפים, שיטה אחת."
               highlight={["שיטה", "אחת."]}
@@ -256,11 +250,6 @@ const AboutPage = () => {
         <ExpandOnScroll inset={3} radius={32}>
           <SectionDark size="md" glow="bottom">
             <div className="container mx-auto px-5 md:px-6 max-w-3xl text-center">
-              <Reveal>
-                <Kicker dark align="center" className="mb-6">
-                  הצעד הבא
-                </Kicker>
-              </Reveal>
               <SplitReveal
                 text="השיטה שלנו. בקצב שלכם."
                 highlight={["בקצב", "שלכם."]}

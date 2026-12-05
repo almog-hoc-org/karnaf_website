@@ -81,7 +81,7 @@ const FinalClose = () => {
         </Reveal>
         <Reveal delay={0.24}>
           <p className="text-sm mt-4" style={{ color: "hsl(36 33% 95% / 0.55)" }}>
-            תשלום מאובטח · מיד אחרי התשלום — כל התוכנית פתוחה
+            תשלום מאובטח · מיד אחרי התשלום — כל הקורס פתוח
           </p>
         </Reveal>
       </div>

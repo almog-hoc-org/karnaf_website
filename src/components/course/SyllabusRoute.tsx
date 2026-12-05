@@ -53,7 +53,7 @@ const PartCard = ({ part }: { part: (typeof courseParts)[number] }) => (
 const ChapterCard = ({ stop }: { stop: Extract<Stop, { kind: "chapter" }> }) => (
   <article data-chapter={stop.num} className="snap-start shrink-0 w-[78vw] sm:w-[19rem] lg:w-[20rem] min-h-[19rem] lg:min-h-[21rem] rounded-3xl border border-white/15 bg-white/[0.045] p-6 lg:p-7 flex flex-col">
     <div className="flex items-baseline justify-between">
-      <span className="font-mono text-accent font-bold tabular-nums tracking-[0.15em] text-sm">
+      <span className="text-accent font-bold tabular-nums text-sm">
         פרק {pad(stop.num)}
       </span>
       <span className="text-xs text-white/70 font-semibold">חלק {stop.partId}</span>
@@ -183,10 +183,10 @@ const SyllabusRoute = () => {
             <p className="text-sm text-white/70" aria-live="off">
               <span className="font-bold text-white">{currentPart.title}</span>
               <span className="text-white/70"> · </span>
-              <span className="font-mono tabular-nums text-accent font-bold">
+              <span className="tabular-nums text-accent font-bold">
                 פרק {pad(current.num)}
               </span>
-              <span className="text-white/60 font-mono tabular-nums"> / {TOTAL_CHAPTERS}</span>
+              <span className="text-white/60 tabular-nums"> / {TOTAL_CHAPTERS}</span>
             </p>
             <p className="text-xs text-white/70 lg:hidden">החליקו לצד ←</p>
             <p className="text-xs text-white/70 hidden lg:block">{live ? "גללו — המסלול זז איתכם" : "גללו לצד ←"}</p>

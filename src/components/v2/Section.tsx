@@ -13,23 +13,13 @@ const padBy = {
   lg: "py-section-lg",
 };
 
-const glowGradients: Record<NonNullable<SectionProps["glow"]>, string> = {
-  "top-end":
-    "radial-gradient(60% 80% at 80% 20%, hsl(24 80% 52% / 0.12) 0%, transparent 70%)",
-  bottom:
-    "radial-gradient(60% 80% at 50% 100%, hsl(24 80% 52% / 0.18) 0%, transparent 70%)",
-  center:
-    "radial-gradient(60% 60% at 50% 50%, hsl(24 80% 52% / 0.10) 0%, transparent 70%)",
-  none: "",
-};
-
-/** Cinematic dark "ink" section with grain + optional accent radial glow */
+/** A dark "ink" island: flat ink with grain. `glow` is accepted for
+    existing call sites and ignored — no coloured glows (DESIGN.md). */
 export const SectionDark = ({
   children,
   className = "",
   id,
   size = "lg",
-  glow = "top-end",
 }: SectionProps) => (
   <section
     id={id}
@@ -39,13 +29,6 @@ export const SectionDark = ({
       color: "hsl(36 33% 95%)",
     }}
   >
-    {glow !== "none" && (
-      <div
-        className="absolute inset-0 pointer-events-none opacity-60"
-        aria-hidden
-        style={{ background: glowGradients[glow] }}
-      />
-    )}
     <div className="absolute inset-0 grain-texture pointer-events-none" />
     <div className="relative">{children}</div>
   </section>

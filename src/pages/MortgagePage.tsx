@@ -202,9 +202,6 @@ const MortgagePage = () => {
         <div className="container mx-auto px-5 md:px-6 max-w-6xl">
           <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-10 lg:gap-16 items-center">
             <div>
-              <Reveal>
-                <Kicker className="mb-5">כמה שווה חצי אחוז</Kicker>
-              </Reveal>
               <SplitReveal
                 text="חצי אחוז נשמע קטן. על 25 שנה הוא לא."
                 highlight={["הוא", "לא."]}
@@ -235,9 +232,6 @@ const MortgagePage = () => {
       <section className="py-section-md bg-secondary/50 border-y border-border/60">
         <div className="container mx-auto px-5 md:px-6 max-w-6xl">
           <div className="max-w-3xl mb-10 lg:mb-14">
-            <Reveal>
-              <Kicker className="mb-5">משכנתא ב-2026</Kicker>
-            </Reveal>
             <SplitReveal
               text="הריבית זזה. התמהיל צריך לזוז איתה."
               highlight={["לזוז", "איתה."]}
@@ -251,7 +245,7 @@ const MortgagePage = () => {
                   delay={i * 0.08}
                   className="h-full border-t border-primary/15 pt-6 pb-8 md:pb-0"
                 >
-                  <span className="block font-mono text-sm font-bold text-accent tabular-nums mb-3">
+                  <span className="block text-sm font-bold text-accent tabular-nums mb-3">
                     {s.num}
                   </span>
                   <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
@@ -269,11 +263,6 @@ const MortgagePage = () => {
       <SectionDark size="lg" glow="top-end">
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
           <div className="max-w-3xl mb-12 lg:mb-16">
-            <Reveal>
-              <Kicker dark className="mb-5">
-                איך זה עובד
-              </Kicker>
-            </Reveal>
             <SplitReveal
               text="מהאבחון ועד הכסף בחשבון."
               highlight={["בחשבון."]}
@@ -351,11 +340,6 @@ const MortgagePage = () => {
             <div className="container mx-auto px-5 md:px-6 max-w-5xl">
               <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
                 <div>
-                  <Reveal>
-                    <Kicker dark className="mb-5">
-                      שיחת היכרות
-                    </Kicker>
-                  </Reveal>
                   <SplitReveal
                     text="נבדוק יחד כמה אפשר לחסוך לכם."
                     highlight={["לחסוך"]}

@@ -30,9 +30,6 @@ const PriceContext = () => {
   return (
     <div className="max-w-3xl mx-auto text-center mb-10">
       <Reveal>
-        <p className="text-eyebrow text-muted-foreground mb-4">
-          רגע של פרופורציה
-        </p>
         <h2 className="text-display-md md:text-display-lg text-foreground mb-4">
           כמה עולה מקצוענות בעסקת&nbsp;נדל״ן?
         </h2>
@@ -65,7 +62,7 @@ const PriceContext = () => {
       <Reveal delay={0.14}>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10">
           ונאמר את זה בבירור: אנחנו בעד אנשי המקצוע האלה, וכל אחד מהם שווה את
-          שכרו. התוכנית לא מחליפה אף אחד מהם — היא דואגת שתגיעו אליהם מוכנים,
+          שכרו. הקורס לא מחליף אף אחד מהם — הוא דואג שתגיעו אליהם מוכנים,
           תשאלו את השאלות הנכונות, ותשלמו רק על מה שבאמת נדרש.
         </p>
       </Reveal>
