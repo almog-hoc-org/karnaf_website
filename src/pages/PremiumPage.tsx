@@ -299,13 +299,11 @@ const InvestorForm = () => {
 /** The capture block — once right after the market read, once at the close. */
 const LeadCapture = ({
   id,
-  kicker,
   title,
   accent,
   body,
 }: {
   id: string;
-  kicker: string;
   title: string;
   accent: string[];
   body: string;
@@ -314,11 +312,6 @@ const LeadCapture = ({
     <div className="container mx-auto px-5 md:px-6">
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-5xl mx-auto">
         <div>
-          <Reveal>
-            <Kicker dark className="mb-5">
-              {kicker}
-            </Kicker>
-          </Reveal>
           <SplitReveal
             text={title}
             highlight={accent}
@@ -470,9 +463,6 @@ const PremiumPage = () => {
       <section className="py-section-lg bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-6xl">
           <div className="max-w-3xl mb-12 lg:mb-16">
-            <Reveal>
-              <Kicker className="mb-5">השוק של 2026</Kicker>
-            </Reveal>
             <SplitReveal
               text="הכוח עבר לקונים. רק צריך לדעת להשתמש בו."
               highlight={["לקונים."]}
@@ -494,7 +484,7 @@ const PremiumPage = () => {
                   delay={(i % 2) * 0.08}
                   className="h-full border-t border-primary/15 pt-6 pb-10 grid grid-cols-[3rem_minmax(0,1fr)] gap-4"
                 >
-                  <span className="font-mono text-sm font-bold text-accent tabular-nums pt-1">
+                  <span className="text-sm font-bold text-accent tabular-nums pt-1">
                     {trap.num}
                   </span>
                   <div>
@@ -513,7 +503,6 @@ const PremiumPage = () => {
       {/* The door — right after the problem, not seven sections later */}
       <LeadCapture
         id="contact"
-        kicker="הצעד הראשון"
         title="בואו נבדוק אם הליווי מתאים לכם."
         accent={["מתאים", "לכם."]}
         body="השאירו שם וטלפון, ואנליסט מהצוות יחזור אליכם לשיחת היכרות קצרה. נבין איפה אתם עומדים — הון עצמי, יעד, לוח זמנים — ונגיד לכם בכנות אם ואיך נוכל לעזור."
@@ -526,11 +515,6 @@ const PremiumPage = () => {
       <SectionDark size="lg" glow="top-end">
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
           <div className="max-w-3xl mb-12 lg:mb-16">
-            <Reveal>
-              <Kicker dark className="mb-5">
-                איך זה עובד
-              </Kicker>
-            </Reveal>
             <SplitReveal
               text="מהשיחה הראשונה ועד החתימה."
               highlight={["החתימה."]}
@@ -551,9 +535,6 @@ const PremiumPage = () => {
       <section className="py-section-lg bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-6xl">
           <div className="max-w-3xl mb-10 lg:mb-14">
-            <Reveal>
-              <Kicker className="mb-5">לקוחות הליווי, במילים שלהם</Kicker>
-            </Reveal>
             <SplitReveal
               text="הם הגיעו לבד. יצאו עם דירה."
               highlight={["עם", "דירה."]}
@@ -599,7 +580,6 @@ const PremiumPage = () => {
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
             <Reveal>
-              <Kicker className="mb-5">לפני שממלאים טופס</Kicker>
               <h2 className="text-display-sm md:text-display-md text-foreground mb-6">למי הליווי מתאים</h2>
               <ul className="space-y-4 mb-9">
                 {fitFor.map((item) => (
@@ -694,7 +674,6 @@ const PremiumPage = () => {
         <ExpandOnScroll inset={3} radius={32}>
           <LeadCapture
             id="contact-end"
-            kicker="שיחת היכרות"
             title="העסקה הבאה — עם מישהו בצד שלכם."
             accent={["בצד", "שלכם."]}
             body="שיחה קצרה, בלי עלות ובלי התחייבות. תספרו לנו מה אתם מחפשים — ונגיד לכם ישר אם הליווי נכון לכם עכשיו, ומה הצעד הבא."

@@ -16,7 +16,7 @@ export interface ServiceOption {
 }
 
 const DEFAULT_SERVICE_OPTIONS: ServiceOption[] = [
-  { value: "derech", label: 'תוכנית "המדריך המעשי לרכישת דירה"' },
+  { value: "derech", label: 'הקורס ״המדריך המעשי לרכישת דירה״' },
   { value: "webinar", label: "וובינר" },
 ];
 

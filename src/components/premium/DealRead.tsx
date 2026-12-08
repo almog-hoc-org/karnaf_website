@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, type MotionValue } from "framer-motion";
 import { CircleCheck, FolderOpen, PenLine, TriangleAlert } from "lucide-react";
-import { Kicker } from "@/components/service/Kicker";
 import { Reveal } from "@/components/v2/Reveal";
 import { SplitReveal, useScrubbed } from "@/components/v2/scroll";
 import { useStillMotion } from "@/hooks/use-still-motion";
@@ -111,9 +110,6 @@ const DealRead = () => {
       <div className="container mx-auto px-5 md:px-6 max-w-6xl">
         <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-start">
           <div className="lg:sticky lg:top-28">
-            <Reveal>
-              <Kicker className="mb-5">ככה נראה ניתוח עסקה</Kicker>
-            </Reveal>
             <SplitReveal
               text="לא ״נראה לי שווה״. חמש שאלות, לפני שחותמים."
               highlight={["חמש", "שאלות,"]}

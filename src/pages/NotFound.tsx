@@ -21,13 +21,6 @@ const NotFound = () => {
       </Head>
 
       <section className="relative overflow-hidden bg-background pt-28 pb-section-md md:pt-36">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          aria-hidden
-          style={{
-            background: "radial-gradient(55% 50% at 50% 20%, hsl(24 80% 52% / 0.10) 0%, transparent 70%)",
-          }}
-        />
 
         <div className="relative container mx-auto px-5 md:px-6 max-w-3xl">
           <div className="text-center rise-in">
@@ -38,7 +31,7 @@ const NotFound = () => {
               height={180}
               className="h-[150px] md:h-[180px] w-auto object-contain mx-auto mb-4 drop-shadow-[0_24px_48px_hsl(217_42%_15%/0.18)]"
             />
-            <p className="font-mono text-display-lg text-accent leading-none mb-5 tabular-nums" aria-hidden>
+            <p className="text-display-lg font-sans font-black text-accent leading-none mb-5 tabular-nums" aria-hidden>
               404
             </p>
             <h1 className="text-display-md md:text-display-lg text-foreground mb-4">

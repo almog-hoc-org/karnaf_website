@@ -221,7 +221,7 @@ export const localBusinessSchema = {
   "@id": `${SITE_URL}/#localbusiness`,
   name: SITE_NAME,
   description:
-    "סטודיו ליווי רוכשי דירות והכשרות נדל״ן בישראל. ליווי אישי + תוכנית דיגיטלית.",
+    "סטודיו ליווי רוכשי דירות והכשרות נדל״ן בישראל. ליווי אישי + קורס דיגיטלי.",
   url: SITE_URL,
   image: DEFAULT_IMAGE,
   telephone: "+972-55-996-6175",

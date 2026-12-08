@@ -12,8 +12,7 @@ import SEOHead, { organizationSchema, websiteSchema } from "@/components/SEOHead
 
 /**
  * Homepage — a course-first decision page, told as a scroll story:
- * the promise (Hero: don't overpay; the course window flattens as you
- * scroll) → the syllabus drifting past (TopicMarquee) → the thesis, lit
+ * the promise (Hero: don't overpay, with a live cost check beside it) → the syllabus drifting past (TopicMarquee) → the thesis, lit
  * word by word (Manifesto) → the thesis played out on one apartment
  * (DealStory: a pinned stage where the scroll drives the deal — asking
  * price, market check, three numbers, signature) → the choice
