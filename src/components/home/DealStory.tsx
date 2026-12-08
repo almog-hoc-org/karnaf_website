@@ -581,7 +581,7 @@ const DealStory = ({
     <section className="relative bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))]" aria-labelledby="deal-story-title">
       <div className="absolute inset-0 grain-texture pointer-events-none" aria-hidden />
 
-      <div className="relative container mx-auto px-5 md:px-6 max-w-6xl pt-section-lg pb-6">
+      <div className="relative container mx-auto px-5 md:px-6 max-w-6xl pt-section-md pb-0">
         <div className="max-w-3xl">
           <Eyebrow className="mb-6">{eyebrow}</Eyebrow>
           <span id="deal-story-title" className="sr-only">

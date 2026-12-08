@@ -213,7 +213,7 @@ const CoursePage = () => {
                 </Button>
               </a>
               <p className="text-sm mt-4 text-muted-foreground">
-                <span className="tabular-nums">{COURSE_PRICE.toLocaleString("he-IL")}&nbsp;₪</span> {COURSE_INSTALLMENTS_LABEL} · {TOTAL_PARTS} חלקים, {TOTAL_CHAPTERS} פרקים · גישה מלאה ל-{COURSE_ACCESS_LABEL}
+                <bdi dir="ltr" className="tabular-nums">₪{COURSE_PRICE.toLocaleString("en-US")}</bdi> {COURSE_INSTALLMENTS_LABEL} · {TOTAL_PARTS} חלקים, {TOTAL_CHAPTERS} פרקים · גישה מלאה ל-{COURSE_ACCESS_LABEL}
               </p>
               <a
                 href="#program"

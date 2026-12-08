@@ -91,7 +91,7 @@ const CoursePriceBar = () => {
       <div
         className="surface-dark border-t"
         style={{
-          backgroundColor: "hsl(217 50% 8% / 0.92)",
+          backgroundColor: "hsl(217 50% 8% / 0.97)",
           borderColor: "hsl(36 33% 95% / 0.12)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",

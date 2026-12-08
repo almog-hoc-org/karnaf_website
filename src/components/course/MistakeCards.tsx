@@ -42,8 +42,9 @@ const MistakeCards = () => {
             </p>
             <p className="text-display-md font-sans font-black text-foreground tabular-nums leading-none mb-4">
               <span className="whitespace-nowrap">
-                {(60000).toLocaleString("he-IL")}
-                <span className="text-accent"> ₪</span>
+                <bdi dir="ltr">
+                  <span className="text-accent">₪</span>60,000
+                </bdi>
               </span>
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">

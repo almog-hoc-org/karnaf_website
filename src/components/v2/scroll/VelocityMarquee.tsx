@@ -31,7 +31,8 @@ const wrap = (min: number, max: number, v: number) => {
  * scroll: scrolling fast pushes it faster, scrolling up reverses it. The
  * track holds two identical copies and wraps at -50%, so the seam never
  * shows. Geometry runs LTR (predictable percentages); each item keeps
- * RTL text. Holds still — as a plain wrapped row — under reduced motion.
+ * RTL text. Under reduced motion it holds still as one row the reader can
+ * swipe sideways — never a wrapped wall of text.
  */
 export const VelocityMarquee = ({
   items,
@@ -76,10 +77,16 @@ export const VelocityMarquee = ({
 
   if (still) {
     return (
-      <div className={`flex flex-wrap justify-center gap-x-2 gap-y-3 ${className}`}>
+      <div
+        className={`flex items-center overflow-x-auto px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
+        tabIndex={0}
+        role="region"
+        aria-label="רשימה נגללת"
+      >
         {items.map((item) => (
-          <span key={item} className={itemClassName}>
-            {item}
+          <span key={item} className="flex shrink-0 items-center">
+            <span className={`whitespace-nowrap ${itemClassName}`}>{item}</span>
+            {separator}
           </span>
         ))}
       </div>

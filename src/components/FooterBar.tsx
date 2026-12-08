@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { WEBINAR_URL } from "@/lib/constants";
 
 const FooterBar = () => (
-  <footer className="py-8 border-t border-border">
+  <footer className="pt-8 pb-24 md:pb-20 border-t border-border">
     <div className="container mx-auto px-6">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <Link
