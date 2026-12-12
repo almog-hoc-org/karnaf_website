@@ -61,7 +61,7 @@ const StoryCard = ({ t, i }: { t: Testimonial; i: number }) => {
         >
           {trackLabel(t.service)}
         </span>
-        <div className="text-accent font-black text-3xl md:text-5xl tabular-nums leading-[1.05] tracking-[-0.02em]">
+        <div className="font-serif font-bold text-accent text-3xl md:text-5xl leading-[1.1]">
           {t.metric}
         </div>
         <figcaption className={`mt-auto pt-6 md:pt-10 border-t ${s.rule}`}>

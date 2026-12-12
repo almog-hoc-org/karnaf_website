@@ -68,7 +68,7 @@ const PageHero = ({
   accentWords = [],
   aside,
   footnote,
-  containerClassName = "",
+  containerClassName = "max-w-6xl",
   titleSize = "xl",
 }: PageHeroProps) => {
   const photo = !!backgroundImage;

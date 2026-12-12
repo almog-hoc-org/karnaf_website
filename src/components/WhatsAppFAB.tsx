@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { useShellPathname } from "@/hooks/use-shell-pathname";
 import { useWhatsAppLink } from "@/hooks/use-whatsapp-link";
 import { useBottomBarHeight } from "@/hooks/use-bottom-bar";
 import { MessageCircle } from "lucide-react";
@@ -18,9 +17,8 @@ import { MessageCircle } from "lucide-react";
  */
 const WhatsAppFAB = () => {
   const href = useWhatsAppLink("general");
-  const pathname = useShellPathname();
   const barHeight = useBottomBarHeight();
-  const hidden = pathname.startsWith("/course") && barHeight > 0;
+  const hidden = barHeight > 0;
   // The 2s delay is for the first arrival only — stepping back in after the
   // price bar leaves should be immediate.
   const arrived = useRef(false);
@@ -40,7 +38,7 @@ const WhatsAppFAB = () => {
     }}
     whileHover={{ scale: 1.1 }}
     whileTap={{ scale: 0.95 }}
-    className="fixed z-50 flex items-center gap-2 bg-[hsl(var(--whatsapp-ink))] hover:bg-[hsl(var(--whatsapp-ink-hover))] text-white font-bold px-5 py-3 rounded-full shadow-depth-2 transition-[bottom,right] duration-500 ease-out"
+    className="fixed z-50 flex items-center gap-2 bg-[hsl(var(--whatsapp-ink))] hover:bg-[hsl(var(--whatsapp-ink-hover))] text-white font-bold p-3 sm:px-5 rounded-full shadow-depth-2 transition-[bottom,right] duration-500 ease-out"
     style={{
       bottom: 'calc(max(1.5rem, env(safe-area-inset-bottom, 0px)) + var(--sticky-cta-h, 0px))',
       right: 'max(1.5rem, env(safe-area-inset-right, 0px))',
