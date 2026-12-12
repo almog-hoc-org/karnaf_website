@@ -28,7 +28,7 @@ const AccessibilityStatement = ({ onClose }: Props) => (
       <div className="sticky top-0 bg-card z-10 flex items-center justify-between p-5 border-b border-border">
         <div className="flex items-center gap-2">
           <Accessibility className="w-5 h-5 text-primary" />
-          <h2 className="text-lg font-bold text-foreground">הצהרת נגישות</h2>
+          <h2 className="text-lead font-bold text-foreground">הצהרת נגישות</h2>
         </div>
         <button
           onClick={onClose}
@@ -39,7 +39,7 @@ const AccessibilityStatement = ({ onClose }: Props) => (
         </button>
       </div>
 
-      <div className="p-5 space-y-4 text-sm leading-relaxed text-foreground">
+      <div className="p-5 space-y-4 text-label leading-relaxed text-foreground">
         <p>
           <strong>קרנף נדל"ן</strong> מחויבת להנגשת האתר לכלל האוכלוסייה, לרבות אנשים עם
           מוגבלויות, וזאת בהתאם לחוק שוויון זכויות לאנשים עם מוגבלויות, התשנ"ח-1998,
@@ -88,7 +88,7 @@ const AccessibilityStatement = ({ onClose }: Props) => (
         <h3 className="font-bold text-foreground">תאריך עדכון הצהרת הנגישות</h3>
         <p className="text-muted-foreground">הצהרה זו עודכנה לאחרונה בתאריך: מרץ 2026</p>
 
-        <p className="text-xs text-muted-foreground pt-2 border-t border-border">
+        <p className="text-label text-muted-foreground pt-2 border-t border-border">
           אנו ממשיכים לפעול לשיפור הנגישות באתר ועומדים לרשותכם בכל שאלה או בקשה.
         </p>
       </div>

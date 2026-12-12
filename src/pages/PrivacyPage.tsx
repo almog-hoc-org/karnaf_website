@@ -97,15 +97,15 @@ const PrivacyPage = () => (
         <div className="grid lg:grid-cols-[14rem_minmax(0,1fr)] gap-10 lg:gap-16 items-start">
           {/* Index — sticky beside the text on desktop */}
           <nav aria-label="תוכן העניינים" className="hidden lg:block lg:sticky lg:top-28">
-            <p className="text-eyebrow text-muted-foreground mb-3">בעמוד הזה</p>
+            <p className="text-label text-muted-foreground mb-3">בעמוד הזה</p>
             <ol className="space-y-1 border-s border-primary/15">
               {sections.map((s, i) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="flex gap-3 ps-4 py-2 min-h-[44px] items-center text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    className="flex gap-3 ps-4 py-2 min-h-[44px] items-center text-label text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    <span className="tabular-nums text-xs text-primary/60">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="tabular-nums text-label text-primary/60">{String(i + 1).padStart(2, "0")}</span>
                     <span>{s.title}</span>
                   </a>
                 </li>
@@ -117,19 +117,19 @@ const PrivacyPage = () => (
             <div className="divide-y divide-border border-y border-border">
               {sections.map((s, i) => (
                 <article key={s.id} id={s.id} className="py-8 md:py-10 scroll-mt-28">
-                  <h2 className="flex items-baseline gap-3 text-xl md:text-2xl font-bold text-foreground mb-4">
-                    <span className="text-sm text-primary/75 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="flex items-baseline gap-3 text-title font-bold text-foreground mb-4">
+                    <span className="text-label text-primary/75 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     {s.title}
                   </h2>
                   {s.body.map((p, j) => (
-                    <p key={j} className="text-body-lg text-foreground/80 leading-[1.9] mb-4 last:mb-0">
+                    <p key={j} className="text-lead text-foreground/80 leading-[1.9] mb-4 last:mb-0">
                       {withMailLink(p)}
                     </p>
                   ))}
                 </article>
               ))}
             </div>
-            <p className="text-sm text-muted-foreground pt-6">
+            <p className="text-label text-muted-foreground pt-6">
               עודכן לאחרונה: ספטמבר 2026 · שאלות? כתבו לנו —{" "}
               <a href={`mailto:${EMAIL}`} dir="ltr" className={mailLinkClass}>
                 {EMAIL}

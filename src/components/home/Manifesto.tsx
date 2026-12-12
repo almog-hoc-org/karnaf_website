@@ -12,7 +12,7 @@ const Manifesto = () => (
         as="p"
         text="דירה היא ההחלטה הכלכלית הגדולה בחיים של רובנו — ורובנו מקבלים אותה לפי המחיר במודעה, מבצע של קבלן ועצה של שכן. אנחנו מלמדים לקנות לפי מספרים, לא לפי תחושות."
         highlight={["מספרים"]}
-        className="text-[1.75rem] leading-[1.35] md:text-[2.75rem] md:leading-[1.25] lg:text-[3.25rem] font-serif font-bold text-foreground"
+        className="text-heading leading-[1.35] md:text-heading md:leading-[1.25] lg:text-display font-bold text-foreground"
       />
     </div>
   </section>

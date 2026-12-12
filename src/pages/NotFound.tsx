@@ -31,13 +31,13 @@ const NotFound = () => {
               height={180}
               className="h-[150px] md:h-[180px] w-auto object-contain mx-auto mb-4 drop-shadow-[0_24px_48px_hsl(217_42%_15%/0.18)]"
             />
-            <p className="text-display-lg font-sans font-black text-accent leading-none mb-5 tabular-nums" aria-hidden>
+            <p className="text-heading font-bold text-accent leading-none mb-5 tabular-nums" aria-hidden>
               404
             </p>
-            <h1 className="text-display-md md:text-display-lg text-foreground mb-4">
+            <h1 className="text-heading text-foreground mb-4">
               הכתובת הזאת לא מובילה לשום דירה.
             </h1>
-            <p className="text-body-lg text-muted-foreground mb-8 max-w-md mx-auto leading-relaxed">
+            <p className="text-lead text-muted-foreground mb-8 max-w-md mx-auto leading-relaxed">
               אולי הקישור ישן, ואולי נפלה אות. הנה המקומות שרוב האנשים מחפשים:
             </p>
           </div>
@@ -53,8 +53,8 @@ const NotFound = () => {
                   className="group flex items-center justify-between gap-4 py-4 min-h-[44px] hover:bg-secondary/60 -mx-3 px-3 rounded-xl transition-colors"
                 >
                   <span className="min-w-0">
-                    <span className="block font-bold text-foreground text-lg">{d.title}</span>
-                    <span className="block text-sm text-muted-foreground">{d.body}</span>
+                    <span className="block font-bold text-foreground text-lead">{d.title}</span>
+                    <span className="block text-label text-muted-foreground">{d.body}</span>
                   </span>
                   <ArrowLeft
                     size={18}

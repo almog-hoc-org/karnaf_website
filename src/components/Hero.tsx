@@ -31,11 +31,11 @@ const Hero = () => (
             stagger={0.06}
             text="לקנות דירה בלי לשלם יותר מדי."
             highlight={["יותר", "מדי"]}
-            className="text-display-lg max-sm:text-[2.6rem] md:text-display-xl text-foreground text-balance mb-7"
+            className="text-heading max-sm:text-heading md:text-display text-foreground text-balance mb-7"
           />
 
           <p
-            className="rise-in text-body-lg md:text-xl leading-relaxed text-foreground/85 max-w-[52ch] mb-9"
+            className="rise-in text-lead md:text-title leading-relaxed text-foreground/85 max-w-[52ch] mb-9"
             style={{ ["--d" as string]: "0.35s" }}
           >
             מחיר במודעה, מבצע 20/80 של קבלן, הצעה של הבנק — כל אחד מהם יכול לעלות לכם עשרות
@@ -51,7 +51,7 @@ const Hero = () => (
             <Link to="/course" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base md:text-lg px-8 md:px-9 py-5 md:py-6 rounded-full w-full sm:w-auto shadow-depth-2"
+                className="group inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-body md:text-lead px-8 md:px-9 py-5 md:py-6 rounded-full w-full sm:w-auto shadow-depth-2"
               >
                 {TO_COURSE_LABEL} · ₪{COURSE_PRICE.toLocaleString("he-IL")}
                 <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">
@@ -70,7 +70,7 @@ const Hero = () => (
 
           {/* Proof as a sentence, not a big-number template */}
           <p
-            className="rise-in mt-9 text-sm text-muted-foreground leading-relaxed max-w-[52ch]"
+            className="rise-in mt-9 text-label text-muted-foreground leading-relaxed max-w-[52ch]"
             style={{ ["--d" as string]: "0.55s" }}
           >
             <strong className="text-foreground tabular-nums">{TOTAL_CLIENTS_STAT}</strong> {TOTAL_CLIENTS_LABEL},{" "}
@@ -86,7 +86,7 @@ const Hero = () => (
             href={analystLink("/check", "home-hero")}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 flex items-center justify-center gap-2 text-sm text-foreground/75 hover:text-foreground underline-offset-4 hover:underline min-h-[44px] text-center"
+            className="mt-4 flex items-center justify-center gap-2 text-label text-foreground/75 hover:text-foreground underline-offset-4 hover:underline min-h-[44px] text-center"
           >
             כבר יש דירה על הכוונת? בדקו את המחיר מול עסקאות אמת — חינם
             <ExternalLink size={14} aria-hidden className="shrink-0" />

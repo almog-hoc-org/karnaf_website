@@ -113,7 +113,7 @@ const ContactForm = ({
         >
           <CheckCircle className="w-16 h-16 text-accent" />
         </motion.div>
-        <p className="font-serif text-foreground text-xl font-bold">תודה רבה!</p>
+        <p className="text-foreground text-title font-bold">תודה רבה!</p>
         <p className="text-muted-foreground">ניצור איתך קשר בהקדם</p>
       </motion.div>
     );
@@ -183,7 +183,7 @@ const ContactForm = ({
         type="submit"
         disabled={isSubmitting}
         className={`bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full ${
-          row ? "h-12 px-6 whitespace-nowrap" : "w-full h-14 text-lg"
+          row ? "h-12 px-6 whitespace-nowrap" : "w-full h-14 text-lead"
         }`}
       >
         {isSubmitting ? (

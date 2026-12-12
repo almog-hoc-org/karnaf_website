@@ -142,7 +142,7 @@ const Navigation = () => {
   const isDarkHeroPage = darkHeroPrefixes.some((p) => shellPath.startsWith(p));
   const useLightText = isDarkHeroPage && !isScrolled;
 
-  const desktopLinkClass = `relative text-sm font-medium transition-colors duration-300 py-1 ${
+  const desktopLinkClass = `relative text-label font-normal transition-colors duration-300 py-1 ${
     useLightText ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground"
   }`;
 
@@ -172,7 +172,7 @@ const Navigation = () => {
           borderBottom: isScrolled
             ? "1px solid transparent"
             : isDarkHeroPage
-              ? "1px solid hsl(36 33% 95% / 0.10)"
+              ? "1px solid hsl(0 0% 100% / 0.10)"
               : "1px solid hsl(var(--border) / 0.4)",
           backdropFilter: isScrolled ? undefined : "blur(16px) saturate(1.6)",
           WebkitBackdropFilter: isScrolled ? undefined : "blur(16px) saturate(1.6)",
@@ -192,7 +192,7 @@ const Navigation = () => {
               alt="קרנף"
               className={`object-contain transition-all duration-500 ${isScrolled ? "w-8 h-8" : "w-11 h-11"}`}
             />
-            <span className={`font-black tracking-tight transition-all duration-500 ${isScrolled ? "text-lg" : "text-xl"} ${useLightText ? "text-white" : "text-foreground"}`}>
+            <span className={`font-bold transition-all duration-500 ${isScrolled ? "text-lead" : "text-title"} ${useLightText ? "text-white" : "text-foreground"}`}>
               קרנף נדל״ן
             </span>
           </Link>
@@ -247,7 +247,7 @@ const Navigation = () => {
                             <span className="block font-bold text-foreground leading-tight">
                               {item.label}
                             </span>
-                            <span className="block text-sm text-muted-foreground mt-0.5">
+                            <span className="block text-label text-muted-foreground mt-0.5">
                               {item.description}
                             </span>
                           </span>
@@ -336,7 +336,7 @@ const Navigation = () => {
                 <Link
                   to="/"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block text-2xl font-bold transition-colors ${
+                  className={`block text-title font-bold transition-colors ${
                     isActive("/") ? "text-accent" : "text-foreground hover:text-accent"
                   }`}
                 >
@@ -352,7 +352,7 @@ const Navigation = () => {
                 transition={{ delay: 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col items-center gap-3 py-2"
               >
-                <span className="text-eyebrow text-muted-foreground">
+                <span className="text-label text-muted-foreground">
                   השירותים שלנו
                 </span>
                 {serviceItems.map((item) =>
@@ -363,7 +363,7 @@ const Navigation = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
-                      className="block text-xl font-bold transition-colors text-foreground hover:text-accent"
+                      className="block text-title font-bold transition-colors text-foreground hover:text-accent"
                     >
                       {item.label}
                     </a>
@@ -372,7 +372,7 @@ const Navigation = () => {
                       key={item.label}
                       to={item.to ?? "/"}
                       onClick={() => setIsMenuOpen(false)}
-                      className={`block text-xl font-bold transition-colors ${
+                      className={`block text-title font-bold transition-colors ${
                         item.to && isActive(item.to) ? "text-accent" : "text-foreground hover:text-accent"
                       }`}
                     >
@@ -394,7 +394,7 @@ const Navigation = () => {
                   <Link
                     to={item.to}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`block text-2xl font-bold transition-colors ${
+                    className={`block text-title font-bold transition-colors ${
                       isActive(item.to) ? "text-accent" : "text-foreground hover:text-accent"
                     }`}
                   >
@@ -411,7 +411,7 @@ const Navigation = () => {
                 className="pt-4"
               >
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-10 py-3 text-lg">
+                  <Button className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-10 py-3 text-lead">
                     <MessageCircle size={18} />
                     בואו נדבר
                   </Button>

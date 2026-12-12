@@ -132,7 +132,7 @@ const AboutPage = () => {
                 decoding="async"
               />
             </div>
-            <figcaption className="mt-3 text-sm text-muted-foreground text-center">
+            <figcaption className="mt-3 text-label text-muted-foreground text-center">
               מימין: איתמר נחליאל · משמאל: אלמוג חכמה
             </figcaption>
           </figure>
@@ -149,10 +149,10 @@ const AboutPage = () => {
             as="h2"
             text="קרנף נראה מאיים מבחוץ, אבל הוא מגן על העדר שלו. ככה אנחנו עובדים: קשוחים מול העסקה — ובצד שלכם של השולחן."
             highlight={["קשוחים", "ובצד", "שלכם"]}
-            className="text-display-md md:text-display-lg text-foreground leading-[1.15]"
+            className="text-heading text-foreground leading-[1.15]"
           />
           <Reveal delay={0.06}>
-            <p className="text-body-lg text-muted-foreground leading-[1.9] max-w-[60ch] mt-10">
+            <p className="text-lead text-muted-foreground leading-[1.9] max-w-[60ch] mt-10">
               התחלנו מתוך תסכול. ראינו חברים ובני משפחה קונים דירות בלי ידע, משלמים
               יותר מדי ומפספסים הזדמנויות — והחלטנו שזה חייב להשתנות.
             </p>
@@ -170,10 +170,10 @@ const AboutPage = () => {
             {principles.map((p, i) => (
               <li key={p.num}>
                 <Reveal delay={i * 0.08} className="h-full border-t border-primary/15 pt-6 pb-10 md:pb-0">
-                  <span className="block text-sm font-bold text-accent tabular-nums mb-3">
+                  <span className="block text-label font-bold text-accent tabular-nums mb-3">
                     {p.num}
                   </span>
-                  <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
+                  <h3 className="text-title font-bold text-foreground mb-2 leading-snug">
                     {p.title}
                   </h3>
                   <p className="text-muted-foreground leading-[1.85]">{p.body}</p>
@@ -191,7 +191,7 @@ const AboutPage = () => {
             <SplitReveal
               text="מפליפ ראשון לשני מסלולים."
               highlight={["מסלולים."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
           <StepRail steps={timeline} />
@@ -205,7 +205,7 @@ const AboutPage = () => {
             <SplitReveal
               text="שני שותפים, שיטה אחת."
               highlight={["שיטה", "אחת."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
 
@@ -224,13 +224,13 @@ const AboutPage = () => {
                       />
                     ) : (
                       <div className="w-full h-full bg-primary/10 flex items-center justify-center">
-                        <span className="text-primary font-bold text-6xl">{member.name.charAt(0)}</span>
+                        <span className="text-primary font-bold text-display">{member.name.charAt(0)}</span>
                       </div>
                     )}
                   </div>
                   <div className="p-6 md:p-8 border-t border-border flex-1">
-                    <h3 className="text-foreground font-bold text-2xl">{member.name}</h3>
-                    <p className="text-sm font-bold text-accent mt-1 mb-4">{member.role}</p>
+                    <h3 className="text-foreground font-bold text-title">{member.name}</h3>
+                    <p className="text-label font-bold text-accent mt-1 mb-4">{member.role}</p>
                     <p className="text-muted-foreground leading-[1.85]">{member.bio}</p>
                   </div>
                 </div>
@@ -253,12 +253,12 @@ const AboutPage = () => {
               <SplitReveal
                 text="השיטה שלנו. בקצב שלכם."
                 highlight={["בקצב", "שלכם."]}
-                className="text-display-md md:text-display-xl text-white mb-6"
+                className="text-display text-white mb-6"
               />
               <Reveal delay={0.08}>
                 <p
-                  className="text-body-lg max-w-xl mx-auto mb-10 leading-relaxed"
-                  style={{ color: "hsl(36 33% 95% / 0.75)" }}
+                  className="text-lead max-w-xl mx-auto mb-10 leading-relaxed"
+                  style={{ color: "hsl(0 0% 100% / 0.75)" }}
                 >
                   המדריך המעשי לרכישת דירה: מהשאלה הראשונה ועד המפתח, בסדר שבו באמת
                   קונים דירה. קורס דיגיטלי שלומדים לבד, עם גישה מיידית.
@@ -269,7 +269,7 @@ const AboutPage = () => {
                   <Link to="/course" className="inline-block w-full sm:w-auto">
                     <Button
                       size="lg"
-                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-colors shadow-glow-accent"
+                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 rounded-full transition-colors shadow-glow-accent"
                     >
                       להכיר את הקורס · <span dir="ltr" className="tabular-nums">{priceLabel}</span>
                       <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />

@@ -28,7 +28,7 @@ const FinalClose = () => {
     <SectionDark size="md" glow="center">
       <div className="container mx-auto px-5 md:px-6 text-center max-w-3xl">
         <Reveal>
-          <h2 className="text-display-md md:text-display-xl mb-6 text-white">
+          <h2 className="text-display mb-6 text-white">
             יום אחד תעמדו בפתח הדירה
             <br />
             עם המפתח ביד.
@@ -36,8 +36,8 @@ const FinalClose = () => {
         </Reveal>
         <Reveal delay={0.1}>
           <p
-            className="text-body-lg max-w-xl mx-auto mb-10 leading-relaxed"
-            style={{ color: "hsl(36 33% 95% / 0.75)" }}
+            className="text-lead max-w-xl mx-auto mb-10 leading-relaxed"
+            style={{ color: "hsl(0 0% 100% / 0.75)" }}
           >
             עוד שנה מהיום תהיו באחד משני מקומות: או עדיין שומרים מודעות
             ומרגישים שכולם מבינים משהו שאתם לא — או אחרי חתימה, במחיר
@@ -48,7 +48,7 @@ const FinalClose = () => {
         </Reveal>
         {(personalized || urgency) && (
           <Reveal delay={0.14}>
-            <p className="text-base md:text-lg font-bold text-accent max-w-xl mx-auto mb-10 -mt-4 leading-relaxed">
+            <p className="text-body md:text-lead font-bold text-accent max-w-xl mx-auto mb-10 -mt-4 leading-relaxed">
               {personalized?.closingLine ?? urgency}
             </p>
           </Reveal>
@@ -67,7 +67,7 @@ const FinalClose = () => {
           >
             <Button
               size="lg"
-              className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto"
+              className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 rounded-full transition-all w-full sm:w-auto"
             >
               מתחילים הערב · ₪{COURSE_PRICE.toLocaleString("he-IL")}, גישה מיידית
               <span
@@ -80,7 +80,7 @@ const FinalClose = () => {
           </a>
         </Reveal>
         <Reveal delay={0.24}>
-          <p className="text-sm mt-4" style={{ color: "hsl(36 33% 95% / 0.55)" }}>
+          <p className="text-label mt-4" style={{ color: "hsl(0 0% 100% / 0.55)" }}>
             תשלום מאובטח · מיד אחרי התשלום — כל הקורס פתוח
           </p>
         </Reveal>

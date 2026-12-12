@@ -108,7 +108,7 @@ const PrimaryAction = ({ a }: { a: Action }) => {
   const content = (
     <Button
       size="lg"
-      className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full px-8 py-6 gap-2 text-base"
+      className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full px-8 py-6 gap-2 text-body"
     >
       {a.kind === "whatsapp" && <MessageCircle size={18} aria-hidden />}
       {a.kind === "webinar" && <CalendarClock size={18} aria-hidden />}
@@ -180,8 +180,8 @@ const ThankYouPage = () => {
             <span className="inline-flex w-16 h-16 rounded-full bg-accent text-accent-foreground items-center justify-center mb-6">
               <Check size={32} strokeWidth={2.5} aria-hidden />
             </span>
-            <h1 className="text-display-md md:text-display-lg text-white mb-4">{copy.title}</h1>
-            <p className="text-body-lg leading-relaxed mb-10" style={{ color: "hsl(36 33% 95% / 0.8)" }}>
+            <h1 className="text-heading text-white mb-4">{copy.title}</h1>
+            <p className="text-lead leading-relaxed mb-10" style={{ color: "hsl(0 0% 100% / 0.8)" }}>
               {copy.body}
             </p>
           </div>
@@ -201,7 +201,7 @@ const ThankYouPage = () => {
                   />
                 )}
                 <span
-                  className={`relative z-10 mx-auto mb-3 flex w-8 h-8 rounded-full items-center justify-center text-sm font-bold ${
+                  className={`relative z-10 mx-auto mb-3 flex w-8 h-8 rounded-full items-center justify-center text-label font-bold ${
                     i === 0
                       ? "bg-accent text-accent-foreground"
                       : "bg-[hsl(var(--ink))] border border-white/25 text-white/80"
@@ -209,7 +209,7 @@ const ThankYouPage = () => {
                 >
                   {i === 0 ? <Check size={16} aria-hidden /> : i + 1}
                 </span>
-                <span className={`block text-xs sm:text-sm leading-snug ${i === 0 ? "text-white font-semibold" : "text-white/70"}`}>
+                <span className={`block text-label leading-snug ${i === 0 ? "text-white font-semibold" : "text-white/70"}`}>
                   {i === 0 && <span className="sr-only">הושלם: </span>}
                   {stage}
                 </span>
@@ -242,7 +242,7 @@ const ThankYouPage = () => {
             <SecondaryAction a={copy.secondary} />
           </div>
 
-          <p className="mt-10 text-sm text-center" style={{ color: "hsl(36 33% 95% / 0.6)" }}>
+          <p className="mt-10 text-label text-center" style={{ color: "hsl(0 0% 100% / 0.6)" }}>
             <Link to="/" className="underline-offset-4 hover:underline inline-flex min-h-[44px] items-center">
               חזרה לדף הבית
             </Link>

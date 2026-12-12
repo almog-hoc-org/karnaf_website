@@ -13,10 +13,10 @@ const Footer = () => {
       <div className="container mx-auto px-5 md:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 max-w-5xl mx-auto">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-3">
+            <h2 className="text-heading text-foreground mb-3">
               מעדיפים לדבר עם אדם?
             </h2>
-            <p className="text-body-lg text-muted-foreground leading-relaxed mb-10">
+            <p className="text-lead text-muted-foreground leading-relaxed mb-10">
               השאירו פרטים ונחזור אליכם — על הקורס, על ליווי אישי, או סתם עם שאלה.
             </p>
 
@@ -25,7 +25,7 @@ const Footer = () => {
 
           <Reveal delay={0.15}>
             <div>
-              <h3 className="text-display-sm text-foreground mb-6">או ישירות</h3>
+              <h3 className="text-title text-foreground mb-6">או ישירות</h3>
 
               <div className="space-y-3 mb-10">
                 <a
@@ -41,7 +41,7 @@ const Footer = () => {
                     <p className="text-foreground font-bold leading-tight group-hover:text-accent transition-colors">
                       WhatsApp
                     </p>
-                    <p className="text-sm text-muted-foreground mt-0.5">דברו איתנו עכשיו</p>
+                    <p className="text-label text-muted-foreground mt-0.5">דברו איתנו עכשיו</p>
                   </div>
                 </a>
 
@@ -56,7 +56,7 @@ const Footer = () => {
                     <p className="text-foreground font-bold leading-tight group-hover:text-accent transition-colors">
                       טלפון
                     </p>
-                    <p className="text-sm text-muted-foreground mt-0.5" dir="ltr">055-996-6175</p>
+                    <p className="text-label text-muted-foreground mt-0.5" dir="ltr">055-996-6175</p>
                   </div>
                 </a>
 
@@ -71,13 +71,13 @@ const Footer = () => {
                     <p className="text-foreground font-bold leading-tight group-hover:text-accent transition-colors">
                       אימייל
                     </p>
-                    <p className="text-sm text-muted-foreground mt-0.5">karnaf.yazamut@gmail.com</p>
+                    <p className="text-label text-muted-foreground mt-0.5">karnaf.yazamut@gmail.com</p>
                   </div>
                 </a>
               </div>
 
               <div>
-                <p className="text-eyebrow text-muted-foreground mb-4">
+                <p className="text-label text-muted-foreground mb-4">
                   עקבו אחרינו
                 </p>
                 <div className="flex items-center gap-3">

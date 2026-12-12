@@ -143,12 +143,12 @@ const WebinarPopup = () => {
             </div>
 
             <div className="px-7 pb-8 pt-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-eyebrow font-bold text-accent">
+              <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-label font-bold text-accent">
                 <CalendarClock size={14} />
                 וובינר קרוב · בחינם
               </span>
 
-              <h2 className="mt-4 text-2xl md:text-3xl text-foreground leading-tight">
+              <h2 className="mt-4 text-heading text-foreground leading-tight">
                 וובינר חינם:{" "}
                 <span className="text-accent">כך ניגשים נכון לרכישת דירה</span>
               </h2>
@@ -163,7 +163,7 @@ const WebinarPopup = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={dismiss}
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-lg h-14 px-6 shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
+                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-lead h-14 px-6 shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
               >
                 להרשמה לוובינר
                 <ArrowLeft
@@ -174,7 +174,7 @@ const WebinarPopup = () => {
 
               <button
                 onClick={dismiss}
-                className="mt-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="mt-3 text-label text-muted-foreground hover:text-foreground transition-colors"
               >
                 אולי אחר כך
               </button>

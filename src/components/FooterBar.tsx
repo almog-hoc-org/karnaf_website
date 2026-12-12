@@ -7,11 +7,11 @@ const FooterBar = () => (
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <Link
           to="/"
-          className="inline-flex items-center font-black text-primary text-xl tracking-tight hover:opacity-80 transition-opacity min-h-[44px] px-2 -mx-2"
+          className="inline-flex items-center font-bold text-primary text-title hover:opacity-80 transition-opacity min-h-[44px] px-2 -mx-2"
         >
           קרנף נדל״ן
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2 text-sm text-muted-foreground flex-wrap justify-center">
+        <nav className="flex items-center gap-1 sm:gap-2 text-label text-muted-foreground flex-wrap justify-center">
           <Link
             to="/course"
             className="inline-flex items-center min-h-[44px] px-3 hover:text-primary transition-colors rounded-md"
@@ -69,7 +69,7 @@ const FooterBar = () => (
             פרטיות
           </Link>
         </nav>
-        <div className="text-sm text-muted-foreground">
+        <div className="text-label text-muted-foreground">
           © {new Date().getFullYear()} קרנף נדל"ן. כל הזכויות שמורות.
         </div>
       </div>

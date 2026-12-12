@@ -92,7 +92,7 @@ const CoursePriceBar = () => {
         className="surface-dark border-t"
         style={{
           backgroundColor: "hsl(217 50% 8% / 0.97)",
-          borderColor: "hsl(36 33% 95% / 0.12)",
+          borderColor: "hsl(0 0% 100% / 0.12)",
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",
           paddingBottom: "env(safe-area-inset-bottom, 0px)",
@@ -101,16 +101,16 @@ const CoursePriceBar = () => {
         <div className="container mx-auto px-5 md:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-baseline gap-3 min-w-0" dir="rtl">
             {showScore && (
-              <span className="text-accent font-bold text-sm tabular-nums whitespace-nowrap">
+              <span className="text-accent font-bold text-label tabular-nums whitespace-nowrap">
                 התאמה {quiz.score}%
               </span>
             )}
-            <span className="text-white font-black text-lg tabular-nums whitespace-nowrap">
+            <span className="text-white font-bold text-lead tabular-nums whitespace-nowrap">
               ₪{COURSE_PRICE.toLocaleString("he-IL")}
             </span>
             <span
-              className="text-sm truncate hidden sm:inline"
-              style={{ color: "hsl(36 33% 95% / 0.65)" }}
+              className="text-label truncate hidden sm:inline"
+              style={{ color: "hsl(0 0% 100% / 0.65)" }}
             >
               או {COURSE_INSTALLMENTS} תשלומים של ₪{COURSE_INSTALLMENT_PRICE} · גישה מיידית · תשלום מאובטח
             </span>
@@ -129,7 +129,7 @@ const CoursePriceBar = () => {
               trackInitiateCheckout("sticky_bar");
               gaBeginCheckout("sticky_bar");
             }}
-            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-sm md:text-base px-6 py-2.5 rounded-full transition-colors whitespace-nowrap active:scale-[0.98]"
+            className="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-label md:text-body px-6 py-2.5 rounded-full transition-colors whitespace-nowrap active:scale-[0.98]"
           >
             לרכישה מאובטחת ←
           </a>

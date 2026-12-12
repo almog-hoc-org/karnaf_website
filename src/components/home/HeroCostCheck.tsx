@@ -47,11 +47,11 @@ const HeroCostCheck = () => {
   ];
 
   return (
-    <div className="rounded-[1.75rem] border border-border bg-card p-6 md:p-8 shadow-depth-2">
-      <h2 className="font-serif text-2xl md:text-[1.75rem] font-bold leading-tight text-foreground mb-1.5">
+    <div className="rounded-3xl border border-border bg-card p-6 md:p-8 shadow-depth-2">
+      <h2 className="text-heading font-bold leading-tight text-foreground mb-1.5">
         כמה באמת עולה הדירה?
       </h2>
-      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+      <p className="text-label text-muted-foreground leading-relaxed mb-6">
         הקלידו מחיר. המספרים מתעדכנים לפי כללי 2026.
       </p>
 
@@ -60,10 +60,10 @@ const HeroCostCheck = () => {
       <dl className="mt-6 divide-y divide-border" aria-live="polite">
         {rows.map((row) => (
           <div key={row.label} className="flex items-baseline justify-between gap-4 py-3.5">
-            <dt className="text-[0.9375rem] text-foreground/80">{row.label}</dt>
+            <dt className="text-body text-foreground/80">{row.label}</dt>
             <dd
               className={`tabular-nums whitespace-nowrap text-foreground ${
-                row.strong ? "text-xl font-black" : "text-lg font-bold"
+                row.strong ? "text-title font-bold" : "text-lead font-bold"
               }`}
             >
               {price > 0 ? row.value : "—"}
@@ -72,7 +72,7 @@ const HeroCostCheck = () => {
         ))}
       </dl>
 
-      <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-4 text-label text-muted-foreground leading-relaxed">
         דירה יחידה, יד שנייה, דרך מתווך ועם משכנתא. טווח, כי שכר טרחה של עורך דין ותיווך נקבע במשא ומתן.
       </p>
       <Link

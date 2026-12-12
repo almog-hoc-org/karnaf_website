@@ -38,12 +38,12 @@ const TableScroller = ({ children }: { children: ReactNode }) => {
           ? { tabIndex: 0, role: "region", "aria-label": "טבלה — ניתן לגלול הצידה" }
           : {})}
       >
-        <table className="w-full border-collapse text-[0.875rem] leading-relaxed tabular-nums sm:text-[0.9375rem]">
+        <table className="w-full border-collapse text-label leading-relaxed tabular-nums sm:text-body">
           {children}
         </table>
       </div>
       {overflows && (
-        <p className="mt-2 px-5 sm:px-0 flex items-center gap-1.5 text-xs text-muted-foreground" aria-hidden>
+        <p className="mt-2 px-5 sm:px-0 flex items-center gap-1.5 text-label text-muted-foreground" aria-hidden>
           <ArrowLeft size={12} />
           גללו הצידה לכל הטבלה
         </p>
@@ -71,7 +71,7 @@ const cellWrap = (node: HastLike | undefined) =>
 
 /** Section headings (the article's "##", FAQ, sources): an amber rule, then the title. */
 export const SECTION_HEADING_CLASS =
-  "mb-6 text-[1.625rem] md:text-[2rem] leading-[1.3] text-primary focus:outline-none before:mb-5 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-accent before:content-['']";
+  "mb-6 text-heading leading-[1.3] text-primary focus:outline-none before:mb-5 before:block before:h-[3px] before:w-10 before:rounded-full before:bg-accent before:content-['']";
 
 const components: Components = {
   // A stray "#" heading inside a section is typeset as a section heading
@@ -79,12 +79,12 @@ const components: Components = {
   h1: ({ node: _n, ...props }) => <h2 className={`mt-14 ${SECTION_HEADING_CLASS}`} {...props} />,
   h3: ({ node: _n, ...props }) => (
     <h3
-      className="mt-11 mb-3 text-[1.25rem] md:text-[1.375rem] font-bold leading-snug text-primary"
+      className="mt-11 mb-3 text-lead md:text-title font-bold leading-snug text-primary"
       {...props}
     />
   ),
   h4: ({ node: _n, ...props }) => (
-    <h4 className="mt-8 mb-2 text-lg font-bold leading-snug text-primary" {...props} />
+    <h4 className="mt-8 mb-2 text-lead font-bold leading-snug text-primary" {...props} />
   ),
   p: ({ node: _n, ...props }) => <p className="my-6" {...props} />,
   strong: ({ node: _n, ...props }) => <strong className="font-bold text-primary" {...props} />,
@@ -175,14 +175,14 @@ const components: Components = {
   ),
   code: ({ node: _n, className, ...props }) =>
     className ? (
-      <code className={`${className} text-sm`} {...props} />
+      <code className={`${className} text-label`} {...props} />
     ) : (
       <code className="rounded-md bg-secondary px-1.5 py-0.5 text-[0.9em] text-primary" {...props} />
     ),
   pre: ({ node: _n, ...props }) => (
     <pre
       dir="ltr"
-      className="my-8 overflow-x-auto rounded-2xl bg-[hsl(var(--ink))] p-5 text-sm text-[hsl(var(--ink-foreground))]"
+      className="my-8 overflow-x-auto rounded-2xl bg-[hsl(var(--ink))] p-5 text-label text-[hsl(var(--ink-foreground))]"
       {...props}
     />
   ),
@@ -216,14 +216,14 @@ interface ProseProps {
 }
 
 const SIZE = {
-  body: "text-[1.0625rem] md:text-[1.1875rem] leading-[1.85]",
-  compact: "text-base md:text-[1.0625rem] leading-[1.8]",
+  body: "text-body md:text-lead leading-[1.85]",
+  compact: "text-body leading-[1.8]",
 } as const;
 
 /** Article markdown (GFM) with the blog's long-form typography. */
 export const Prose = ({ markdown, className = "", size = "body" }: ProseProps) => (
   <div
-    className={`${SIZE[size]} text-foreground tracking-[-0.003em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 ${className}`}
+    className={`${SIZE[size]} text-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 ${className}`}
   >
     <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>
       {markdown}

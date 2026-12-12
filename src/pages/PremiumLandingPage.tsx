@@ -118,16 +118,16 @@ const LeadForm = () => {
   };
 
   const field = (hasError?: string) =>
-    `block w-full h-[3.25rem] lg:h-12 rounded-xl border bg-white px-4 text-base ${ink} placeholder:text-[hsl(215_12%_60%)] outline-none transition-[border-color,box-shadow] duration-150 ${
+    `block w-full h-[3.25rem] lg:h-12 rounded-xl border bg-white px-4 text-body ${ink} placeholder:text-[hsl(215_12%_60%)] outline-none transition-[border-color,box-shadow] duration-150 ${
       hasError
         ? "border-[hsl(0_65%_50%)] focus:ring-4 focus:ring-[hsl(0_65%_50%/0.12)]"
         : "border-[hsl(36_14%_84%)] hover:border-[hsl(36_10%_72%)] focus:border-[hsl(152_42%_30%)] focus:ring-4 focus:ring-[hsl(152_42%_30%/0.12)]"
     }`;
-  const label = `mb-1.5 block text-[0.95rem] font-medium ${ink}`;
+  const label = `mb-1.5 block text-body font-normal ${ink}`;
   const optional = <span className={`font-normal ${muted}`}> (לא חובה)</span>;
   const error = (key: keyof typeof errors) =>
     errors[key] ? (
-      <p id={`${uid}-${key}-error`} role="alert" className="mt-1.5 text-sm text-[hsl(0_65%_45%)]">
+      <p id={`${uid}-${key}-error`} role="alert" className="mt-1.5 text-label text-[hsl(0_65%_45%)]">
         {errors[key]}
       </p>
     ) : null;
@@ -234,7 +234,7 @@ const LeadForm = () => {
                 role="radio"
                 aria-checked={on}
                 onClick={() => setGoal(on ? "" : g)}
-                className={`h-[3.25rem] lg:h-12 rounded-xl border text-base font-medium transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+                className={`h-[3.25rem] lg:h-12 rounded-xl border text-body font-normal transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                   on
                     ? "border-[hsl(152_42%_30%)] bg-[hsl(150_35%_95%)] text-[hsl(152_45%_24%)]"
                     : `border-[hsl(36_14%_84%)] bg-white ${ink} hover:border-[hsl(36_10%_72%)]`
@@ -288,9 +288,9 @@ const LeadForm = () => {
               className="pointer-events-none absolute left-[3px] top-[3px] text-white opacity-0 peer-checked:opacity-100"
             />
           </span>
-          <span className="text-[0.93rem] leading-relaxed">
+          <span className="text-body leading-relaxed">
             <span className={ink}>{AGREE_TEXT}</span>
-            <span id={`${uid}-consent-note`} className={`block text-[0.84rem] ${muted}`}>
+            <span id={`${uid}-consent-note`} className={`block text-label ${muted}`}>
               הפרטים לא יועברו לצד שלישי.{" "}
               <Link to="/privacy" className="underline underline-offset-2 hover:text-[hsl(152_42%_28%)]">
                 מדיניות הפרטיות
@@ -304,7 +304,7 @@ const LeadForm = () => {
       <button
         type="submit"
         disabled={submitting}
-        className="flex h-14 w-full lg:col-span-2 lg:h-[3.25rem] items-center justify-center gap-2.5 rounded-xl bg-[hsl(152_42%_28%)] text-[1.05rem] font-semibold text-white shadow-[0_10px_24px_-14px_hsl(152_45%_20%/0.7)] transition-[background-color,transform] duration-150 ease-out hover:bg-[hsl(152_45%_23%)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(152_42%_30%/0.3)] disabled:opacity-75"
+        className="flex h-14 w-full lg:col-span-2 lg:h-[3.25rem] items-center justify-center gap-2.5 rounded-xl bg-[hsl(152_42%_28%)] text-body font-semibold text-white shadow-[0_10px_24px_-14px_hsl(152_45%_20%/0.7)] transition-[background-color,transform] duration-150 ease-out hover:bg-[hsl(152_45%_23%)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(152_42%_30%/0.3)] disabled:opacity-75"
       >
         {submitting ? (
           <>
@@ -315,7 +315,7 @@ const LeadForm = () => {
           CTA_LABEL
         )}
       </button>
-      <p className={`text-center text-[0.9rem] lg:col-span-2 ${muted}`}>שיחת ההיכרות ללא עלות וללא התחייבות.</p>
+      <p className={`text-center text-label lg:col-span-2 ${muted}`}>שיחת ההיכרות ללא עלות וללא התחייבות.</p>
     </form>
   );
 };
@@ -415,11 +415,11 @@ const PremiumLandingPage = () => {
             aria-label="קרנף נדל״ן, לדף הבית"
           >
             <img src={logo} alt="" width={32} height={32} className="h-8 w-8 rounded-full object-contain" />
-            <span className={`text-[0.92rem] font-semibold ${ink}`}>קרנף נדל״ן</span>
+            <span className={`text-body font-semibold ${ink}`}>קרנף נדל״ן</span>
           </Link>
 
           <h1
-            className={`rise-in mx-auto mt-8 max-w-[24rem] text-balance text-[2.15rem] font-bold leading-[1.16] sm:max-w-none sm:text-[2.6rem] lg:mt-5 lg:text-[2.2rem] [@media(min-width:1024px)_and_(max-height:820px)]:mt-3 [@media(min-width:1024px)_and_(max-height:820px)]:text-[1.9rem] ${ink}`}
+            className={`rise-in mx-auto mt-8 max-w-[24rem] text-balance text-heading font-bold leading-[1.16] sm:max-w-none sm:text-heading lg:mt-5 lg:text-heading [@media(min-width:1024px)_and_(max-height:820px)]:mt-3 [@media(min-width:1024px)_and_(max-height:820px)]:text-heading ${ink}`}
             style={{"--d":"0.08s" } as React.CSSProperties}
           >
             מלווה משקיעים אישי, לצדכם עד החתימה
@@ -430,7 +430,7 @@ const PremiumLandingPage = () => {
             style={{ "--d": "0.16s" } as React.CSSProperties}
           />
           <p
-            className={`rise-in mx-auto mt-5 max-w-[28rem] text-pretty text-[1.06rem] leading-[1.8] lg:mt-4 lg:text-[1rem] lg:leading-[1.7] [@media(min-width:1024px)_and_(max-height:820px)]:hidden ${muted}`}
+            className={`rise-in mx-auto mt-5 max-w-[28rem] text-pretty text-body leading-[1.8] lg:mt-4 lg:text-body lg:leading-[1.7] [@media(min-width:1024px)_and_(max-height:820px)]:hidden ${muted}`}
             style={{ "--d": "0.2s" } as React.CSSProperties}
           >
             לכל צד בעסקת נדל״ן יש אינטרס משלו. מלווה המשקיעים של קרנף נדל״ן מייצג רק אתכם, מהשיחה הראשונה ועד החתימה.
@@ -441,7 +441,7 @@ const PremiumLandingPage = () => {
             id={FORM_ID}
             ref={formRef}
             aria-labelledby="form-title"
-            className="relative mt-28 scroll-mt-28 rounded-[1.25rem] sm:mt-36 lg:mt-20 lg:shrink-0 lg:px-6 lg:pb-4 lg:pt-6 border border-[hsl(150_10%_87%)] bg-white px-6 pb-7 pt-10 shadow-[0_1px_2px_hsl(160_30%_15%/0.04),0_22px_48px_-26px_hsl(160_30%_15%/0.3)] sm:px-8 sm:pb-8"
+            className="relative mt-28 scroll-mt-28 rounded-3xl sm:mt-36 lg:mt-20 lg:shrink-0 lg:px-6 lg:pb-4 lg:pt-6 border border-[hsl(150_10%_87%)] bg-white px-6 pb-7 pt-10 shadow-[0_1px_2px_hsl(160_30%_15%/0.04),0_22px_48px_-26px_hsl(160_30%_15%/0.3)] sm:px-8 sm:pb-8"
           >
             <motion.img
               src={mascotWelcome}
@@ -453,10 +453,10 @@ const PremiumLandingPage = () => {
               animate={{ opacity: 1, transform: "translate3d(0, 0, 0)" }}
               transition={{ duration: 0.6, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
             />
-            <h2 id="form-title" className={`text-[1.35rem] leading-snug lg:mb-4 lg:text-[1.25rem] ${ink}`}>
+            <h2 id="form-title" className={`text-title leading-snug lg:mb-4 lg:text-lead ${ink}`}>
               השאירו פרטים לשיחת היכרות
             </h2>
-            <p className={`mx-auto mb-7 mt-2 max-w-[24rem] text-pretty text-[0.98rem] leading-relaxed lg:hidden ${muted}`}>
+            <p className={`mx-auto mb-7 mt-2 max-w-[24rem] text-pretty text-body leading-relaxed lg:hidden ${muted}`}>
               זה כל מה שצריך. מלווה משקיעים מהצוות שלנו יחזור אליכם לשיחה אישית, ללא עלות וללא התחייבות.
             </p>
             <LeadForm />
@@ -472,7 +472,7 @@ const PremiumLandingPage = () => {
 
         {/* founders */}
         <section aria-labelledby="founders-title" className="mx-auto mt-12 max-w-[34rem] px-5 lg:mt-4">
-          <h2 id="founders-title" className={`text-balance text-[1.6rem] font-bold leading-tight sm:text-[2rem] ${ink}`}>
+          <h2 id="founders-title" className={`text-balance text-title font-bold leading-tight sm:text-heading ${ink}`}>
             מי עומד מאחורי קרנף נדל״ן
           </h2>
           <figure className="mt-8">
@@ -488,7 +488,7 @@ const PremiumLandingPage = () => {
               />
             </div>
           </figure>
-          <div className={`mx-auto mt-7 max-w-[30rem] space-y-4 text-pretty text-[1.04rem] leading-[1.85] ${muted}`}>
+          <div className={`mx-auto mt-7 max-w-[30rem] space-y-4 text-pretty text-body leading-[1.85] ${muted}`}>
             <p>
               התחלנו להשקיע בנדל״ן כשעוד שירתנו כקצינים בצה״ל. מאז צברנו{" "}
               <span className={`font-semibold ${ink}`}>מעל {YEARS_EXPERIENCE} שנות ניסיון</span>, והשקענו בעצמנו כמעט
@@ -499,19 +499,19 @@ const PremiumLandingPage = () => {
               ביוקר. בליווי תקבלו את הניסיון הזה, כדי שלא תצטרכו לשלם עליו שכר לימוד.
             </p>
           </div>
-          <p className={`mt-5 text-[1.05rem] font-semibold ${ink}`}>איתמר ואלמוג</p>
+          <p className={`mt-5 text-body font-semibold ${ink}`}>איתמר ואלמוג</p>
         </section>
 
         <figure className="mx-auto mt-20 max-w-[34rem] px-5">
-          <div className="rounded-[1.25rem] border border-[hsl(150_10%_87%)] bg-white/90 px-6 py-8">
-            <blockquote className={`mx-auto max-w-[28rem] text-[1.08rem] leading-[1.85] ${ink}`}>
+          <div className="rounded-3xl border border-[hsl(150_10%_87%)] bg-white/90 px-6 py-8">
+            <blockquote className={`mx-auto max-w-[28rem] text-body leading-[1.85] ${ink}`}>
               ״אחרי שנים של חשיבה על השקעה בנדל״ן, סוף סוף מצאתי את האנשים הנכונים. הניתוח הפיננסי שקיבלתי היה מדויק,
               והליווי האישי גרם לי להרגיש שאני לא לבד בתהליך.״
             </blockquote>
-            <figcaption className={`mt-4 text-[0.95rem] ${muted}`}>אירית מ., משקיעה בנדל״ן</figcaption>
+            <figcaption className={`mt-4 text-body ${muted}`}>אירית מ., משקיעה בנדל״ן</figcaption>
           </div>
         </figure>
-        <p className={`hidden pb-10 pt-14 text-[0.85rem] lg:block ${muted}`}>
+        <p className={`hidden pb-10 pt-14 text-label lg:block ${muted}`}>
           <Link to="/privacy" className="underline-offset-4 hover:text-[hsl(217_42%_18%)] hover:underline">
             מדיניות פרטיות
           </Link>
@@ -541,7 +541,7 @@ const PremiumLandingPage = () => {
             decoding="async"
             className="mx-auto -mt-24 h-36 w-auto"
           />
-          <h2 id="close-title" className={`mt-4 text-balance text-[1.7rem] font-bold leading-tight sm:text-[2rem] ${ink}`}>
+          <h2 id="close-title" className={`mt-4 text-balance text-title font-bold leading-tight sm:text-heading ${ink}`}>
             השאירו פרטים, ואת השאר נעשה יחד
           </h2>
           <p className={`mx-auto mt-3 max-w-[26rem] text-pretty leading-[1.75] ${muted}`}>
@@ -550,12 +550,12 @@ const PremiumLandingPage = () => {
           <button
             type="button"
             onClick={scrollToForm}
-            className="mt-8 h-14 w-full max-w-[22rem] rounded-xl bg-[hsl(152_42%_28%)] text-[1.05rem] font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[hsl(152_45%_23%)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(152_42%_30%/0.3)] active:scale-[0.97]"
+            className="mt-8 h-14 w-full max-w-[22rem] rounded-xl bg-[hsl(152_42%_28%)] text-body font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[hsl(152_45%_23%)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(152_42%_30%/0.3)] active:scale-[0.97]"
           >
             {CTA_LABEL}
           </button>
         </div>
-        <p className={`mt-12 text-[0.85rem] ${muted}`}>
+        <p className={`mt-12 text-label ${muted}`}>
           <Link to="/privacy" className="underline-offset-4 hover:text-[hsl(217_42%_18%)] hover:underline">
             מדיניות פרטיות
           </Link>
@@ -581,7 +581,7 @@ const PremiumLandingPage = () => {
             <button
               type="button"
               onClick={scrollToForm}
-              className="h-[3.25rem] w-full rounded-xl bg-[hsl(152_42%_28%)] text-[1.02rem] font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97]"
+              className="h-[3.25rem] w-full rounded-xl bg-[hsl(152_42%_28%)] text-body font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97]"
             >
               {CTA_LABEL}
             </button>

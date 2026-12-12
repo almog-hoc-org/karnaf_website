@@ -16,7 +16,7 @@ export const QuickAmounts = ({ amounts, value, onPick, label }: QuickAmountsProp
         type="button"
         aria-pressed={n === value}
         onClick={() => onPick(n)}
-        className={`min-h-[36px] rounded-full border px-3 text-xs font-bold tabular-nums transition-colors ${
+        className={`min-h-[36px] rounded-full border px-3 text-label font-bold tabular-nums transition-colors ${
           n === value ? "border-primary text-primary" : "border-border text-muted-foreground hover:border-primary/40"
         }`}
       >

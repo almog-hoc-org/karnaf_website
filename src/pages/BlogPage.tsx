@@ -104,7 +104,7 @@ const BlogPage = () => {
       {/* ── Masthead ─────────────────────────────────────────────── */}
       <header className="pt-[6.5rem] pb-6 md:pt-36 md:pb-12">
         <div className="mx-auto max-w-6xl px-5 md:px-6">
-          <p className="rise-in inline-flex items-center gap-3 text-sm font-bold text-primary">
+          <p className="rise-in inline-flex items-center gap-3 text-label font-bold text-primary">
             <span className="block h-[2px] w-8 rounded-full bg-accent" aria-hidden />
             הבלוג של קרנף נדל״ן
           </p>
@@ -112,17 +112,17 @@ const BlogPage = () => {
             as="h1"
             trigger="load"
             text="ידע ותובנות"
-            className="mt-3 text-display-xl text-primary md:mt-4"
+            className="mt-3 text-display text-primary md:mt-4"
             stagger={0.08}
           />
           <p
-            className="rise-in mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground md:mt-6 md:text-xl"
+            className="rise-in mt-4 max-w-2xl text-body leading-relaxed text-muted-foreground md:mt-6 md:text-title"
             style={{ "--d": "0.18s" } as CSSProperties}
           >
             מדריכים מעשיים לרכישת דירה בישראל — משכנתא, מיסוי, משא ומתן והשקעות. בגובה העיניים, עם
             מספרים ומקורות.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y md:mt-10 border-primary/15 py-3 text-sm text-muted-foreground">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y md:mt-10 border-primary/15 py-3 text-label text-muted-foreground">
             <span className="tabular-nums">
               {articles.length} מאמרים · {categories.length} נושאים
             </span>
@@ -148,7 +148,7 @@ const BlogPage = () => {
       <section aria-labelledby="all-articles-title" className="pb-section-md">
         <div className="mx-auto max-w-6xl px-5 md:px-6">
           <div className="flex flex-col gap-5 border-t border-primary/15 pt-8 md:pt-10 lg:flex-row lg:items-center lg:justify-between">
-            <h2 id="all-articles-title" className="text-display-sm text-primary">
+            <h2 id="all-articles-title" className="text-title text-primary">
               {filter === "all" ? "כל המאמרים" : CATEGORY_LABELS[filter]}
             </h2>
             {categories.length > 1 && (
@@ -165,14 +165,14 @@ const BlogPage = () => {
                       type="button"
                       aria-pressed={active}
                       onClick={() => choose(c)}
-                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-bold transition-colors ${
+                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-label font-bold transition-colors ${
                         active
                           ? "border-primary bg-primary text-primary-foreground"
                           : "border-border bg-card text-foreground hover:border-primary/40"
                       }`}
                     >
                       {c === "all" ? "הכל" : CATEGORY_LABELS[c]}
-                      <span className={`tabular-nums text-xs ${active ? "opacity-75" : "text-muted-foreground"}`}>
+                      <span className={`tabular-nums text-label ${active ? "opacity-75" : "text-muted-foreground"}`}>
                         {c === "all" ? articles.length : countFor(c)}
                       </span>
                     </button>

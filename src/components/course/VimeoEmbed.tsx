@@ -107,7 +107,7 @@ const VimeoEmbed = ({ videoId, title, aspectPercent = 64.98 }: VimeoEmbedProps) 
       className="surface-dark relative w-full rounded-2xl overflow-hidden border shadow-depth-3"
       style={{
         paddingTop: `${aspectPercent}%`,
-        borderColor: "hsl(36 33% 95% / 0.12)",
+        borderColor: "hsl(0 0% 100% / 0.12)",
         backgroundColor: "hsl(217 50% 8%)",
       }}
     >
@@ -153,7 +153,7 @@ const VimeoEmbed = ({ videoId, title, aspectPercent = 64.98 }: VimeoEmbedProps) 
             <span className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-accent flex items-center justify-center shadow-[0_16px_36px_-12px_hsl(217_50%_3%_/_0.7)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
               <Play size={32} className="text-accent-foreground mr-1" fill="currentColor" />
             </span>
-            <span className="text-white font-bold text-base md:text-lg drop-shadow-lg">
+            <span className="text-white font-bold text-body md:text-lead drop-shadow-lg">
               {title}
             </span>
           </span>

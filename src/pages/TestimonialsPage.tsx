@@ -53,11 +53,11 @@ const StoryCard = ({ t, cream = false }: { t: Testimonial; cream?: boolean }) =>
     className={`h-full flex flex-col ${cream ? "bg-background" : "bg-card"} border border-border rounded-2xl p-6 md:p-7 shadow-depth-1`}
   >
     <div className="flex items-center justify-between gap-3 mb-4">
-      <span className="text-eyebrow border border-border text-muted-foreground rounded-full px-3 py-1">
+      <span className="text-label border border-border text-muted-foreground rounded-full px-3 py-1">
         {trackLabel(t.service)}
       </span>
       {t.metric && (
-        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary whitespace-nowrap">
+        <span className="text-label font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary whitespace-nowrap">
           {t.metric}
         </span>
       )}
@@ -65,7 +65,7 @@ const StoryCard = ({ t, cream = false }: { t: Testimonial; cream?: boolean }) =>
     <blockquote className="text-foreground leading-[1.8] flex-1">״{t.quote}״</blockquote>
     <figcaption className="mt-5 pt-4 border-t border-border">
       <span className="font-bold text-foreground block">{t.name}</span>
-      <span className="text-sm text-muted-foreground">
+      <span className="text-label text-muted-foreground">
         {t.role}
         {t.location && ` · ${t.location}`}
       </span>
@@ -136,7 +136,7 @@ const TestimonialsPage = () => {
             <SplitReveal
               text="למדו לבד. קנו בעיניים פקוחות."
               highlight={["בעיניים", "פקוחות."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
 
@@ -146,14 +146,14 @@ const TestimonialsPage = () => {
                 as="p"
                 text={`״${featuredCourse.quote}״`}
                 highlight={["מתחת", "למחיר", "השוק"]}
-                className="text-display-sm md:text-display-md text-foreground leading-[1.35] md:leading-[1.3] font-bold"
+                className="text-heading text-foreground leading-[1.35] md:leading-[1.3] font-bold"
               />
               <Reveal>
                 <figcaption className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span className="font-bold text-foreground text-lg">{featuredCourse.name}</span>
+                  <span className="font-bold text-foreground text-lead">{featuredCourse.name}</span>
                   <span className="text-muted-foreground">{featuredCourse.role}</span>
                   {featuredCourse.metric && (
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary">
+                    <span className="text-label font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary">
                       {featuredCourse.metric}
                     </span>
                   )}
@@ -177,13 +177,13 @@ const TestimonialsPage = () => {
               <Link to="/course" className="inline-block w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full transition-colors"
+                  className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body px-8 py-6 rounded-full transition-colors"
                 >
                   להכיר את הקורס · <span dir="ltr" className="tabular-nums">{priceLabel}</span>
                   <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                 </Button>
               </Link>
-              <p className="text-sm text-muted-foreground">גישה מיידית · לומדים לבד, בקצב שלכם</p>
+              <p className="text-label text-muted-foreground">גישה מיידית · לומדים לבד, בקצב שלכם</p>
             </div>
           </Reveal>
         </div>
@@ -199,7 +199,7 @@ const TestimonialsPage = () => {
             <SplitReveal
               text="ולמי שרצה מישהו לצדו."
               highlight={["לצדו."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
           <div className="grid md:grid-cols-2 gap-6 mb-10">
@@ -229,12 +229,12 @@ const TestimonialsPage = () => {
               <SplitReveal
                 text="הסיפור הבא יכול להיות שלכם."
                 highlight={["שלכם."]}
-                className="text-display-md md:text-display-xl text-white mb-6"
+                className="text-display text-white mb-6"
               />
               <Reveal delay={0.08}>
                 <p
-                  className="text-body-lg max-w-xl mx-auto mb-10 leading-relaxed"
-                  style={{ color: "hsl(36 33% 95% / 0.75)" }}
+                  className="text-lead max-w-xl mx-auto mb-10 leading-relaxed"
+                  style={{ color: "hsl(0 0% 100% / 0.75)" }}
                 >
                   מתחילים מהקורס הדיגיטלי — מהשאלה הראשונה ועד המפתח, בסדר שבו באמת
                   קונים דירה.
@@ -245,7 +245,7 @@ const TestimonialsPage = () => {
                   <Link to="/course" className="inline-block w-full sm:w-auto">
                     <Button
                       size="lg"
-                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-colors shadow-glow-accent"
+                      className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 rounded-full transition-colors shadow-glow-accent"
                     >
                       להכיר את הקורס · <span dir="ltr" className="tabular-nums">{priceLabel}</span>
                       <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />

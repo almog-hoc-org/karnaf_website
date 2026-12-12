@@ -85,8 +85,8 @@ const DeferredDealCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">כמה שווה המבצע בכסף של היום</h2>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <h2 className="text-title font-bold text-foreground leading-snug">כמה שווה המבצע בכסף של היום</h2>
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           חוק המכר
         </span>
       </div>
@@ -146,7 +146,7 @@ const DeferredDealCalculator = () => {
             }}
             format={(v) => formatPercent(v)}
           />
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+          <p className="mt-2 text-label text-muted-foreground leading-relaxed">
             אם בלי המבצע הייתם לוקחים משכנתא — הריבית שלה (הפריים היום:{" "}
             <span dir="ltr">{formatPercent(PRIME_RATE.value)}</span>). אם הכסף בפיקדון או בהשקעה — התשואה שהוא
             מרוויח.
@@ -178,7 +178,7 @@ const DeferredDealCalculator = () => {
                 format={(v) => formatPercent(v)}
                 columns="grid-cols-3"
               />
-              <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+              <p className="mt-2 text-label text-muted-foreground leading-relaxed">
                 <span dir="ltr">{formatPercent(CONSTRUCTION_INDEX_12M.value)}</span> היא העלייה ב-12 החודשים האחרונים לפי
                 הלמ״ס, בפרסום מ-{formatDateDots(CONSTRUCTION_INDEX_12M.asOf)}. החישוב מניח את המקסימום שהחוק מתיר להצמיד.
               </p>
@@ -217,10 +217,10 @@ const DeferredDealCalculator = () => {
       </ResultPanel>
 
       {price > 0 && (
-        <table className="mt-6 w-full text-sm">
-          <caption className="text-right text-sm font-semibold text-foreground mb-2">לוח התשלומים</caption>
+        <table className="mt-6 w-full text-label">
+          <caption className="text-right text-label font-semibold text-foreground mb-2">לוח התשלומים</caption>
           <thead>
-            <tr className="text-muted-foreground text-xs">
+            <tr className="text-muted-foreground text-label">
               <th scope="col" className="text-right font-semibold pb-2">
                 תשלום
               </th>
@@ -248,7 +248,7 @@ const DeferredDealCalculator = () => {
               <th scope="row" className="py-2.5 pl-2 text-right font-normal">
                 <span className="block font-semibold text-foreground">במסירה, בעוד {YEARS_LABEL[years]}</span>
                 {r.linkage > 0 && (
-                  <span className="block text-xs text-muted-foreground leading-relaxed mt-0.5">
+                  <span className="block text-label text-muted-foreground leading-relaxed mt-0.5">
                     כולל הצמדה של <ILS n={r.linkage} /> על <ILS n={r.linkedAmount} /> צמודים
                   </span>
                 )}
@@ -288,7 +288,7 @@ const DeferredDealCalculator = () => {
         />
         {vsRegular !== null && price > 0 && (
           <p
-            className={`mt-3 rounded-2xl border p-4 text-sm leading-relaxed ${
+            className={`mt-3 rounded-2xl border p-4 text-label leading-relaxed ${
               vsRegular >= 0 ? "border-accent/40 bg-accent/5" : "border-destructive/40 bg-destructive/5"
             }`}
             aria-live="polite"
@@ -310,8 +310,8 @@ const DeferredDealCalculator = () => {
 
       {price > 0 && (
         <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-5">
-          <p className="text-sm font-bold text-foreground mb-1">יום המסירה</p>
-          <p className="text-sm text-foreground/85 leading-relaxed">
+          <p className="text-label font-bold text-foreground mb-1">יום המסירה</p>
+          <p className="text-label text-foreground/85 leading-relaxed">
             במסירה תצטרכו <ILS n={r.dueAtDelivery} className="font-semibold" />. הבנק יממן עד {ltv} מהמחיר
             ל{STATUS_LABEL[status]} — עד <ILS n={r.bankAtDelivery} className="font-semibold" />
             {r.equityAtDelivery > 0 ? (
@@ -326,7 +326,7 @@ const DeferredDealCalculator = () => {
         </div>
       )}
 
-      <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-5 text-label text-muted-foreground leading-relaxed">
         היוון שנתי בריבית שבחרתם. ההצמדה מחושבת על החלק המרבי שחוק המכר מתיר (מחצית מכל תשלום שאחרי 20%
         הראשונים, בחוזים מ-7.7.2022) ועד מועד המסירה שבחוזה. המימון במסירה לפי המחיר בחוזה; אם שמאי הבנק יעריך
         את הדירה בפחות, הבנק יממן פחות. הערכה בלבד, לא ייעוץ פיננסי.

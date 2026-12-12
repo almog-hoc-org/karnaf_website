@@ -122,7 +122,7 @@ const BlogArticlePage = () => {
         <header className="pt-28 md:pt-36">
           <div className="mx-auto max-w-[61rem] px-5 md:px-6">
             <nav aria-label="פירורי לחם" className="-my-2 mb-5 md:mb-7">
-              <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
+              <ol className="flex flex-wrap items-center gap-x-1.5 text-label">
                 <li>
                   <Link
                     to="/blog"
@@ -145,11 +145,11 @@ const BlogArticlePage = () => {
               </ol>
             </nav>
 
-            <h1 className="rise-in text-[2rem] leading-[1.2] text-primary sm:text-[2.5rem] md:text-[3.25rem] md:leading-[1.15]">
+            <h1 className="rise-in text-heading leading-[1.2] text-primary sm:text-heading md:text-display md:leading-[1.15]">
               {article.title}
             </h1>
             <p
-              className="rise-in mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground md:mt-6 md:text-[1.375rem]"
+              className="rise-in mt-5 max-w-3xl text-lead leading-relaxed text-muted-foreground md:mt-6 md:text-title"
               style={{ "--d": "0.08s" } as CSSProperties}
             >
               {article.excerpt}
@@ -162,7 +162,7 @@ const BlogArticlePage = () => {
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card">
                 <img src={karnafLogo} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
               </span>
-              <div className="text-sm leading-relaxed">
+              <div className="text-label leading-relaxed">
                 <p className="font-bold text-primary">
                   מערכת קרנף נדל״ן
                   <span className="font-normal text-muted-foreground">
@@ -199,10 +199,10 @@ const BlogArticlePage = () => {
                 article={article}
                 priority
                 size="lg"
-                className="aspect-[3/2] md:aspect-[2/1] md:rounded-editorial md:shadow-depth-2"
+                className="aspect-[3/2] md:aspect-[2/1] md:rounded-3xl md:shadow-depth-2"
               />
               {credit && (
-                <figcaption className="px-5 pt-1 text-xs text-muted-foreground md:px-1 md:text-[0.8125rem]">
+                <figcaption className="px-5 pt-1 text-label text-muted-foreground md:px-1 md:text-label">
                   {article.cover.sourceUrl ? (
                     <a
                       href={article.cover.sourceUrl}
@@ -256,7 +256,7 @@ const BlogArticlePage = () => {
                         className={
                           s.heading
                             ? ""
-                            : "[&>p:first-child]:text-[1.1875rem] [&>p:first-child]:leading-[1.75] [&>p:first-child]:text-primary md:[&>p:first-child]:text-[1.375rem]"
+                            : "[&>p:first-child]:text-lead [&>p:first-child]:leading-[1.75] [&>p:first-child]:text-primary md:[&>p:first-child]:text-title"
                         }
                       />
                     )}
@@ -291,12 +291,12 @@ const BlogArticlePage = () => {
         >
           <div className="mx-auto max-w-6xl px-5 md:px-6">
             <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <h2 id="related-title" className="text-display-sm text-primary">
+              <h2 id="related-title" className="text-title text-primary">
                 להמשך קריאה
               </h2>
               <Link
                 to="/blog"
-                className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-primary underline-offset-4 hover:underline"
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-label font-bold text-primary underline-offset-4 hover:underline"
               >
                 לכל המאמרים
                 <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />

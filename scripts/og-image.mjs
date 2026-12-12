@@ -20,16 +20,15 @@ const logo = readFileSync(resolve(ROOT, "src/assets/mascot/karnaf-logo.png")).to
 
 const html = `<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><style>
-@font-face { font-family: Serif; font-weight: 300 900; src: url(data:font/woff2;base64,${font("frank-ruhl-libre", "frank-ruhl-libre-hebrew-wght-normal.woff2")}) format("woff2"); }
-@font-face { font-family: Sans; font-weight: 300 900; src: url(data:font/woff2;base64,${font("rubik", "rubik-hebrew-wght-normal.woff2")}) format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: Sans; font-weight: 300 900; src: url(data:font/woff2;base64,${font("rubik", "rubik-latin-wght-normal.woff2")}) format("woff2"); }
+@font-face { font-family: Sans; font-weight: 100 900; src: url(data:font/woff2;base64,${font("heebo", "heebo-hebrew-wght-normal.woff2")}) format("woff2"); unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Sans; font-weight: 100 900; src: url(data:font/woff2;base64,${font("heebo", "heebo-latin-wght-normal.woff2")}) format("woff2"); }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: hsl(36 33% 95%); color: hsl(215 26% 23%); font-family: Sans; padding: 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
-.brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 30px; }
+body { width: 1200px; height: 630px; background: #fff; color: #1d1d1f; font-family: Sans; padding: 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 30px; }
 .brand img { width: 64px; height: 64px; object-fit: contain; }
-h1 { font-family: Serif; font-weight: 700; font-size: 104px; line-height: 1.02; letter-spacing: -0.01em; }
+h1 { font-weight: 700; font-size: 104px; line-height: 1.05; }
 h1 em { font-style: normal; color: hsl(24 90% 42%); }
-.foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid hsl(36 22% 82%); padding-top: 24px; font-size: 26px; color: hsl(215 26% 23% / 0.8); }
+.foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #d2d2d7; padding-top: 24px; font-size: 26px; color: #6e6e73; }
 .foot b { color: hsl(215 26% 23%); }
 .url { direction: ltr; font-weight: 600; }
 </style></head><body>
