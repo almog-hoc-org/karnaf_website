@@ -185,7 +185,7 @@
      scroll-padding keeps anchor targets clear of the fixed nav. */
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 72px;
   }
 
   /* Button press feedback — global */
@@ -421,5 +421,21 @@
   h3,
   h4 {
     font-weight: 600;
+  }
+  /* "bolder" inside a bold parent would resolve to 900. */
+  strong,
+  b {
+    font-weight: 700;
+  }
+}
+
+/* The two buttons. Primary: the one filled, orange action. Secondary: a
+   text link with an arrow. Nothing else is a button. */
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-accent px-8 text-body font-semibold text-accent-foreground transition-colors hover:bg-accent-hover;
+  }
+  .btn-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 text-body font-semibold text-accent underline-offset-4 hover:underline;
   }
 }

@@ -31,7 +31,7 @@ const Hero = () => (
             stagger={0.06}
             text="לקנות דירה בלי לשלם יותר מדי."
             highlight={["יותר", "מדי"]}
-            className="text-heading max-sm:text-heading md:text-display text-foreground text-balance mb-7"
+            className="text-display text-foreground text-balance mb-7"
           />
 
           <p

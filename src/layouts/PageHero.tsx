@@ -92,7 +92,7 @@ const PageHero = ({
       text={highlight ? `${title} ${highlight}` : title}
       highlight={[...accentWords, ...(highlight ? highlight.split(" ") : [])]}
       stagger={0.05}
-      className={`text-heading ${titleSize === "xl" ? "md:text-display" : ""} mb-6 text-balance`}
+      className="text-display mb-6 text-balance"
     />
   ) : (
     <h1 className="text-display mb-6">
