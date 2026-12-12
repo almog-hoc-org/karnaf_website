@@ -4,14 +4,14 @@ import { WEBINAR_URL } from "@/lib/constants";
 const FooterBar = () => (
   <footer className="bg-secondary pt-10 pb-24 md:pb-20">
     <div className="mx-auto max-w-6xl px-5 md:px-6">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:justify-between">
         <Link
           to="/"
-          className="inline-flex items-center font-bold text-foreground text-lead hover:opacity-80 transition-opacity min-h-[44px] px-2 -mx-2"
+          className="inline-flex items-center font-bold text-foreground text-lead whitespace-nowrap hover:opacity-80 transition-opacity min-h-[44px] px-2 -mx-2"
         >
           קרנף נדל״ן
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2 text-label text-muted-foreground flex-wrap justify-center">
+        <nav className="flex items-center gap-x-1 text-label text-muted-foreground flex-wrap justify-center md:justify-end">
           <Link
             to="/course"
             className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
@@ -69,9 +69,9 @@ const FooterBar = () => (
             פרטיות
           </Link>
         </nav>
-        <div className="text-label text-muted-foreground">
+      </div>
+      <div className="mt-6 border-t border-border pt-6 text-center text-label text-muted-foreground md:text-start">
           © {new Date().getFullYear()} קרנף נדל"ן. כל הזכויות שמורות.
-        </div>
       </div>
     </div>
   </footer>
