@@ -31,7 +31,7 @@ export function MoneyInput({ label, value, onChange, min = 0, max = 100_000_000,
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-foreground mb-2">
+      <label htmlFor={id} className="block text-label font-semibold text-foreground mb-2">
         {label}
       </label>
       <div className="relative">
@@ -56,11 +56,11 @@ export function MoneyInput({ label, value, onChange, min = 0, max = 100_000_000,
             setText(group(n));
             onChange(n);
           }}
-          className="w-full h-14 rounded-2xl border border-border bg-background pl-10 pr-4 text-right text-xl font-black tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full h-14 rounded-2xl border border-border bg-background pl-10 pr-4 text-right text-title font-bold tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
       {hint && (
-        <p id={hintId} className="mt-1.5 text-xs text-muted-foreground">
+        <p id={hintId} className="mt-1.5 text-label text-muted-foreground">
           {hint}
         </p>
       )}

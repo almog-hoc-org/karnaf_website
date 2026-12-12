@@ -42,14 +42,14 @@ const WebinarCapture = ({
       } ${strip ? "grid lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-center" : ""}`}
     >
       <div className={strip ? "" : "mb-5"}>
-        <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-eyebrow font-bold text-accent mb-4">
+        <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-label font-bold text-accent mb-4">
           <CalendarClock size={14} />
           וובינר קרוב · בחינם
         </span>
-        <h3 className={`text-xl md:text-2xl leading-tight mb-2 ${titleColor}`}>
+        <h3 className={`text-title leading-tight mb-2 ${titleColor}`}>
           {title}
         </h3>
-        <p className={`text-sm md:text-base leading-relaxed ${bodyColor}`}>{body}</p>
+        <p className={`text-label md:text-body leading-relaxed ${bodyColor}`}>{body}</p>
       </div>
 
       <div>
@@ -65,7 +65,7 @@ const WebinarCapture = ({
           href={WEBINAR_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className={`mt-3 inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline py-2 ${
+          className={`mt-3 inline-flex items-center gap-1.5 text-label underline-offset-4 hover:underline py-2 ${
             dark ? "text-white/60 hover:text-white" : "text-muted-foreground hover:text-accent"
           }`}
         >

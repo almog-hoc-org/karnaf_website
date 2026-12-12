@@ -26,7 +26,7 @@ export const SectionDark = ({
     className={`surface-dark relative overflow-hidden ${padBy[size]} ${className}`}
     style={{
       backgroundColor: "hsl(217 50% 8%)",
-      color: "hsl(36 33% 95%)",
+      color: "hsl(0 0% 100%)",
     }}
   >
     <div className="absolute inset-0 grain-texture pointer-events-none" />

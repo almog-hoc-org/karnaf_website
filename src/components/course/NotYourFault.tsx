@@ -12,14 +12,14 @@ const NotYourFault = () => {
   return (
     <div className="text-center">
       <Reveal>
-        <h2 className="text-display-md md:text-display-lg text-foreground mb-6">
+        <h2 className="text-heading text-foreground mb-6">
           והנה האמת שאף אחד לא&nbsp;אומר:
           <br />
           <span className="text-accent">זו לא אשמתכם.</span>
         </h2>
       </Reveal>
       <Reveal delay={0.08}>
-        <p className="text-body-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
+        <p className="text-lead text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-6">
           בבית הספר לימדו אתכם טריגונומטריה. באוניברסיטה — את המקצוע שלכם.
           ואז מגיע היום שבו אתם חותמים על ההתחייבות הכספית הגדולה של חייכם —
           ומסתבר שאת השיעור הזה פשוט אף אחד לא העביר. כולם מניחים שתלמדו
@@ -27,7 +27,7 @@ const NotYourFault = () => {
         </p>
       </Reveal>
       <Reveal delay={0.16}>
-        <p className="font-serif text-xl md:text-2xl font-bold text-foreground max-w-2xl mx-auto leading-snug">
+        <p className="text-title font-bold text-foreground max-w-2xl mx-auto leading-snug">
           החדשות הטובות? לקנות דירה נכון זה לא כישרון מולד.{" "}
           <span className="text-accent-ink">זו מיומנות</span> — ומיומנות לומדים:
           בסדר הנכון, בשיטה הנכונה, ומהר משנדמה לכם.

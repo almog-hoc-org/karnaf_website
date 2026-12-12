@@ -16,7 +16,7 @@ const TopicMarquee = () => (
   >
     <VelocityMarquee
       items={topics}
-      itemClassName="text-lg md:text-2xl font-bold text-white/70 tracking-[-0.01em]"
+      itemClassName="text-lead md:text-title font-bold text-white/70 "
       className="[mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
     />
   </section>

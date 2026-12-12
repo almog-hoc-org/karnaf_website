@@ -57,19 +57,19 @@ const StoryCard = ({ t, i }: { t: Testimonial; i: number }) => {
     >
       <div className="flex flex-col">
         <span
-          className={`self-start text-eyebrow border rounded-full px-3 py-1 mb-6 ${s.muted} ${s.rule}`}
+          className={`self-start text-label border rounded-full px-3 py-1 mb-6 ${s.muted} ${s.rule}`}
         >
           {trackLabel(t.service)}
         </span>
-        <div className="font-serif font-bold text-accent text-3xl md:text-5xl leading-[1.1]">
+        <div className="font-bold text-accent text-display leading-[1.1]">
           {t.metric}
         </div>
         <figcaption className={`mt-auto pt-6 md:pt-10 border-t ${s.rule}`}>
           <span className="font-bold block">{t.name}</span>
-          <span className={`text-sm ${s.muted}`}>{t.role}</span>
+          <span className={`text-label ${s.muted}`}>{t.role}</span>
         </figcaption>
       </div>
-      <blockquote className="text-lg md:text-2xl leading-[1.7] md:leading-[1.6] font-medium self-center">
+      <blockquote className="text-lead md:text-title leading-[1.7] md:leading-[1.6] font-normal self-center">
         <Quote size={22} className={`${s.quoteIcon} mb-3`} aria-hidden />
         {t.quote}
       </blockquote>
@@ -84,10 +84,10 @@ const ProofSection = () => (
         <SplitReveal
           text="תוצאות של לקוחות. במספרים."
           highlight={["במספרים"]}
-          className="text-display-md md:text-display-lg text-foreground mb-4"
+          className="text-heading text-foreground mb-4"
         />
         <Reveal delay={0.08}>
-          <p className="text-body-lg text-muted-foreground leading-relaxed max-w-[60ch]">
+          <p className="text-lead text-muted-foreground leading-relaxed max-w-[60ch]">
             לא מבטיחים — מראים. ככה נראות עסקאות של אנשים שהגיעו אלינו בלי
             ניסיון, ויצאו עם דירה ועם מספרים שעומדים מאחוריהם.
           </p>
@@ -100,14 +100,14 @@ const ProofSection = () => (
       <Reveal delay={0.1}>
         <div className="text-center mt-12 flex flex-col items-center gap-4">
           <Link to="/course" className="inline-block">
-            <Button className="group bg-accent hover:bg-accent-hover text-accent-foreground gap-2 rounded-full px-8 py-6 font-bold text-base">
+            <Button className="group bg-accent hover:bg-accent-hover text-accent-foreground gap-2 rounded-full px-8 py-6 font-bold text-body">
               {TO_COURSE_LABEL}
               <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
             </Button>
           </Link>
           <Link
             to="/testimonials"
-            className="text-sm font-semibold text-muted-foreground hover:text-accent underline-offset-4 hover:underline py-2"
+            className="text-label font-semibold text-muted-foreground hover:text-accent underline-offset-4 hover:underline py-2"
           >
             כל סיפורי ההצלחה ←
           </Link>

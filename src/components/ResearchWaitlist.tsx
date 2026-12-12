@@ -55,7 +55,7 @@ const ResearchWaitlistForm = () => {
 
   if (isSubmitted) {
     return (
-      <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+      <p className="flex items-center gap-2 text-label font-semibold text-foreground">
         <CheckCircle size={18} className="text-accent shrink-0" />
         נרשמתם! נעדכן אתכם ברגע שהמערכת עולה לאוויר.
       </p>
@@ -108,8 +108,8 @@ export const ResearchWaitlistStrip = () => (
         <span className="hidden sm:inline-flex w-9 h-9 rounded-full bg-accent/10 items-center justify-center shrink-0">
           <Sparkles size={16} className="text-accent" />
         </span>
-        <p className="text-sm md:text-base text-foreground">
-          <span className="font-bold text-sm text-accent ml-1">בקרוב:</span>
+        <p className="text-label md:text-body text-foreground">
+          <span className="font-bold text-label text-accent ml-1">בקרוב:</span>
           <span className="font-bold">
             {" "}מערכת מחקר נדל״ן מקצועית במנוי חודשי.
           </span>{" "}

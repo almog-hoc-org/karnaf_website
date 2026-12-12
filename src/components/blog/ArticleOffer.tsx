@@ -41,21 +41,21 @@ export const ArticleInlineOffer = ({ article }: { article: Pick<Article, "offer"
           <Icon size={20} />
         </span>
         <div className="min-w-0">
-          <p className="mb-1.5 text-sm font-bold text-muted-foreground">
+          <p className="mb-1.5 text-label font-bold text-muted-foreground">
             {course ? "מהכתבה לקורס" : "מהכתבה לליווי אישי"}
           </p>
-          <p className="text-[1.0625rem] md:text-lg font-bold leading-relaxed text-primary">
+          <p className="text-body md:text-lead font-bold leading-relaxed text-primary">
             {offerLineFor(article)}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link
               to={DESTINATION[article.offer]}
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 text-label font-bold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               {course ? `${TO_COURSE_LABEL} · ${COURSE_PRICE_LABEL}` : "לשיחת היכרות · חינם"}
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
             </Link>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-label text-muted-foreground">
               {course ? `גישה מיידית · ${COURSE_ACCESS_LABEL}` : "ללא התחייבות · חוזרים תוך 24 שעות"}
             </span>
           </div>
@@ -80,22 +80,22 @@ export const OfferBanner = ({ offer, line, title, eyebrow, headingLevel = "h2" }
   const Heading = headingLevel;
   return (
     <Reveal blur={0}>
-      <div className="relative overflow-hidden rounded-editorial bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))] p-7 md:p-12 grain-texture">
+      <div className="relative overflow-hidden rounded-3xl bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))] p-7 md:p-12 grain-texture">
         <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-3 text-sm font-bold text-accent">
+            <p className="mb-4 inline-flex items-center gap-3 text-label font-bold text-accent">
               <span className="block w-8 h-px bg-accent" aria-hidden />
               {eyebrow ?? (course ? "המדריך המעשי לרכישת דירה" : "ליווי משקיעים 1:1")}
             </p>
-            <Heading className="text-2xl md:text-[2.125rem] leading-[1.15] mb-4">
+            <Heading className="text-heading leading-[1.15] mb-4">
               {title ?? (course ? "רוצים ללמוד לעשות את זה נכון?" : "מעדיפים שמישהו יעבור את הדרך איתכם?")}
             </Heading>
-            <p className="text-base md:text-lg leading-relaxed text-[hsl(var(--ink-foreground)/0.75)]">{line}</p>
+            <p className="text-body md:text-lead leading-relaxed text-[hsl(var(--ink-foreground)/0.75)]">{line}</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
             {course && (
-              <p className="text-sm text-[hsl(var(--ink-foreground)/0.7)]">
-                <span className="text-2xl font-black text-[hsl(var(--ink-foreground))] tabular-nums">
+              <p className="text-label text-[hsl(var(--ink-foreground)/0.7)]">
+                <span className="text-title font-bold text-[hsl(var(--ink-foreground))] tabular-nums">
                   {COURSE_PRICE_LABEL}
                 </span>{" "}
                 · גישה מיידית ל-{COURSE_ACCESS_LABEL}

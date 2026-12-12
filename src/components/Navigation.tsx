@@ -142,65 +142,44 @@ const Navigation = () => {
   const isDarkHeroPage = darkHeroPrefixes.some((p) => shellPath.startsWith(p));
   const useLightText = isDarkHeroPage && !isScrolled;
 
-  const desktopLinkClass = `relative text-sm font-medium transition-colors duration-300 py-1 ${
-    useLightText ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground"
-  }`;
-
-  const underline = (active: boolean) => (
-    <span
-      className={`absolute -bottom-1 left-0 right-0 h-0.5 rounded-full transition-all duration-300 ${
-        active ? "bg-accent scale-x-100" : "bg-transparent scale-x-0"
-      }`}
-    />
-  );
+  // One quiet bar: the current page is ink, the rest a step lighter.
+  const desktopLink = (active: boolean) =>
+    `text-label transition-colors duration-200 py-2 ${
+      useLightText
+        ? active ? "text-white" : "text-white/75 hover:text-white"
+        : active ? "text-foreground font-semibold" : "text-foreground/70 hover:text-foreground"
+    }`;
 
   return (
     <>
       <nav
         onFocusCapture={() => setTucked(false)}
-        className={`fixed top-0 left-0 right-0 z-50 transition-[transform,padding,background-color,border-color] duration-500 ease-smooth ${
-          isScrolled ? "pt-2.5 px-3 md:px-5" : "py-5"
-        }`}
+        className="fixed top-0 inset-x-0 z-50 transition-[transform,background-color,border-color] duration-300 ease-smooth"
         style={{
-          // Past the pill's own shadow, so no dark hairline is left at the top edge.
-          transform: navHidden ? "translateY(calc(-100% - 2.5rem))" : "translateY(0)",
-          backgroundColor: isScrolled
-            ? "transparent"
-            : isDarkHeroPage
-              ? "hsl(217 50% 8% / 0.30)"
-              : "hsl(var(--background) / 0.75)",
-          borderBottom: isScrolled
-            ? "1px solid transparent"
-            : isDarkHeroPage
-              ? "1px solid hsl(36 33% 95% / 0.10)"
-              : "1px solid hsl(var(--border) / 0.4)",
-          backdropFilter: isScrolled ? undefined : "blur(16px) saturate(1.6)",
-          WebkitBackdropFilter: isScrolled ? undefined : "blur(16px) saturate(1.6)",
+          transform: navHidden ? "translateY(-100%)" : "translateY(0)",
+          backgroundColor: useLightText ? "hsl(var(--ink) / 0.3)" : "hsl(var(--background) / 0.8)",
+          borderBottom: useLightText
+            ? "1px solid hsl(0 0% 100% / 0.1)"
+            : `1px solid hsl(var(--border) / ${isScrolled ? 0.7 : 0})`,
+          backdropFilter: "blur(20px) saturate(1.8)",
+          WebkitBackdropFilter: "blur(20px) saturate(1.8)",
         }}
       >
-        {/* Scrolled: the bar lifts off the edge into a floating pill */}
-        <div
-          className={`mx-auto flex items-center justify-between transition-all duration-500 ease-smooth ${
-            isScrolled
-              ? "max-w-6xl rounded-full border border-border bg-background/85 shadow-depth-2 ps-4 pe-2 md:ps-6 md:pe-2 py-2 backdrop-blur-xl backdrop-saturate-150"
-              : "container px-6 border border-transparent"
-          }`}
-        >
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:px-6">
           <Link to="/" className="flex items-center gap-2" aria-label="קרנף נדל״ן — דף הבית">
             <img
               src={karnafLogo}
               alt="קרנף"
-              className={`object-contain transition-all duration-500 ${isScrolled ? "w-8 h-8" : "w-11 h-11"}`}
+              className="w-8 h-8 object-contain"
             />
-            <span className={`font-black tracking-tight transition-all duration-500 ${isScrolled ? "text-lg" : "text-xl"} ${useLightText ? "text-white" : "text-foreground"}`}>
+            <span className={`text-lead font-bold ${useLightText ? "text-white" : "text-foreground"}`}>
               קרנף נדל״ן
             </span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
-            <Link key="home" to="/" className={desktopLinkClass}>
+            <Link key="home" to="/" className={desktopLink(isActive("/"))}>
               דף הבית
-              {underline(isActive("/"))}
             </Link>
 
             {/* השירותים שלנו — mini-menu */}
@@ -212,7 +191,7 @@ const Navigation = () => {
             >
               <button
                 type="button"
-                className={`${desktopLinkClass} inline-flex items-center gap-1`}
+                className={`${desktopLink(isServiceActive)} inline-flex items-center gap-1`}
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
@@ -223,7 +202,6 @@ const Navigation = () => {
                   className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
                   aria-hidden
                 />
-                {underline(isServiceActive)}
               </button>
 
               <AnimatePresence>
@@ -233,21 +211,21 @@ const Navigation = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute top-full mt-3 w-80 rounded-2xl border border-border bg-card shadow-depth-3 p-2 text-right"
+                    className="absolute top-full mt-2 w-80 rounded-2xl border border-border/60 bg-card shadow-depth-3 p-2 text-right"
                     style={{ insetInlineStart: "-1rem" }}
                     role="menu"
                   >
                     {serviceItems.map((item) => {
                       const inner = (
                         <>
-                          <span className="mt-0.5 inline-flex w-9 h-9 rounded-full bg-accent/10 items-center justify-center text-accent flex-shrink-0">
+                          <span className="mt-0.5 inline-flex w-9 h-9 rounded-full bg-secondary items-center justify-center text-foreground flex-shrink-0">
                             <item.icon size={17} aria-hidden />
                           </span>
                           <span>
-                            <span className="block font-bold text-foreground leading-tight">
+                            <span className="block font-semibold text-foreground leading-tight">
                               {item.label}
                             </span>
-                            <span className="block text-sm text-muted-foreground mt-0.5">
+                            <span className="block text-label text-muted-foreground mt-0.5">
                               {item.description}
                             </span>
                           </span>
@@ -279,9 +257,8 @@ const Navigation = () => {
             </div>
 
             {navItems.slice(1).map((item) => (
-              <Link key={item.label} to={item.to} className={desktopLinkClass}>
+              <Link key={item.label} to={item.to} className={desktopLink(isActive(item.to))}>
                 {item.label}
-                {underline(isActive(item.to))}
               </Link>
             ))}
           </div>
@@ -289,9 +266,9 @@ const Navigation = () => {
           <div className="hidden lg:block">
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               <Button
-                className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 py-2.5"
+                className="h-9 bg-accent hover:bg-accent-hover text-accent-foreground font-semibold gap-2 rounded-full px-5"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={15} />
                 בואו נדבר
               </Button>
             </a>
@@ -299,14 +276,14 @@ const Navigation = () => {
 
           {/* Hamburger — animated 3 lines */}
           <button
-            className={`lg:hidden relative ${isScrolled ? "me-1" : "-m-3"} p-3 flex items-center justify-center transition-colors ${useLightText ? "text-white" : "text-foreground"}`}
+            className={`lg:hidden relative -m-3 p-3 flex items-center justify-center transition-colors ${useLightText ? "text-white" : "text-foreground"}`}
             ref={menuButtonRef}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "סגור תפריט" : "פתח תפריט"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
           >
-            <span className="relative w-8 h-6 flex flex-col justify-between">
+            <span className="relative w-6 h-[18px] flex flex-col justify-between">
               <span className={`block w-full h-0.5 bg-current transition-all duration-300 origin-right ${isMenuOpen ? "rotate-[-45deg] translate-y-[1px]" : ""}`} />
               <span className={`block w-full h-0.5 bg-current transition-all duration-300 ${isMenuOpen ? "opacity-0 scale-x-0" : ""}`} />
               <span className={`block w-full h-0.5 bg-current transition-all duration-300 origin-right ${isMenuOpen ? "rotate-[45deg] -translate-y-[1px]" : ""}`} />
@@ -324,9 +301,9 @@ const Navigation = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             id="mobile-menu"
-            className="fixed inset-0 z-40 lg:hidden bg-background/95 backdrop-blur-xl flex flex-col justify-center items-center overflow-y-auto py-24"
+            className="fixed inset-0 z-40 lg:hidden bg-background overflow-y-auto pt-24 pb-16 px-8"
           >
-            <div className="flex flex-col items-center gap-5">
+            <div className="flex flex-col items-start gap-5">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -336,7 +313,7 @@ const Navigation = () => {
                 <Link
                   to="/"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block text-2xl font-bold transition-colors ${
+                  className={`block text-title font-semibold transition-colors ${
                     isActive("/") ? "text-accent" : "text-foreground hover:text-accent"
                   }`}
                 >
@@ -350,9 +327,9 @@ const Navigation = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col items-center gap-3 py-2"
+                className="flex flex-col items-start gap-3 py-2"
               >
-                <span className="text-eyebrow text-muted-foreground">
+                <span className="text-label text-muted-foreground">
                   השירותים שלנו
                 </span>
                 {serviceItems.map((item) =>
@@ -363,7 +340,7 @@ const Navigation = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
-                      className="block text-xl font-bold transition-colors text-foreground hover:text-accent"
+                      className="block text-title font-semibold transition-colors text-foreground hover:text-accent"
                     >
                       {item.label}
                     </a>
@@ -372,7 +349,7 @@ const Navigation = () => {
                       key={item.label}
                       to={item.to ?? "/"}
                       onClick={() => setIsMenuOpen(false)}
-                      className={`block text-xl font-bold transition-colors ${
+                      className={`block text-title font-semibold transition-colors ${
                         item.to && isActive(item.to) ? "text-accent" : "text-foreground hover:text-accent"
                       }`}
                     >
@@ -394,7 +371,7 @@ const Navigation = () => {
                   <Link
                     to={item.to}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`block text-2xl font-bold transition-colors ${
+                    className={`block text-title font-semibold transition-colors ${
                       isActive(item.to) ? "text-accent" : "text-foreground hover:text-accent"
                     }`}
                   >
@@ -411,7 +388,7 @@ const Navigation = () => {
                 className="pt-4"
               >
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-10 py-3 text-lg">
+                  <Button className="h-12 bg-accent hover:bg-accent-hover text-accent-foreground font-semibold gap-2 rounded-full px-8 text-body">
                     <MessageCircle size={18} />
                     בואו נדבר
                   </Button>

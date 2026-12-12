@@ -46,7 +46,7 @@ const Step = ({ step, dark }: { step: RailStep; dark: boolean }) => {
           style={{ opacity: still ? 1 : lit }}
         />
         <motion.span
-          className="relative flex w-full h-full items-center justify-center text-sm font-bold tabular-nums"
+          className="relative flex w-full h-full items-center justify-center text-label font-bold tabular-nums"
           style={{ color: still ? NAVY : ink }}
         >
           {step.num}
@@ -54,7 +54,7 @@ const Step = ({ step, dark }: { step: RailStep; dark: boolean }) => {
       </span>
       <div className="pb-2 pt-1.5">
         <h3
-          className={`text-xl md:text-2xl font-bold mb-2 leading-snug ${
+          className={`text-title font-bold mb-2 leading-snug ${
             dark ?"text-white" :"text-foreground"
           }`}
         >
@@ -62,13 +62,13 @@ const Step = ({ step, dark }: { step: RailStep; dark: boolean }) => {
         </h3>
         <p
           className={`leading-[1.85] max-w-[62ch] ${dark ? "" : "text-muted-foreground"}`}
-          style={dark ? { color: "hsl(36 33% 95% / 0.74)" } : undefined}
+          style={dark ? { color: "hsl(0 0% 100% / 0.74)" } : undefined}
         >
           {step.body}
         </p>
         {step.outcome && (
           <p
-            className={`mt-3 text-sm font-semibold flex items-baseline gap-2 ${
+            className={`mt-3 text-label font-semibold flex items-baseline gap-2 ${
               dark ? "text-accent" : "text-accent"
             }`}
           >

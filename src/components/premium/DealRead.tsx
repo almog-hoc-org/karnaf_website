@@ -77,13 +77,13 @@ const Finding = ({
       <div className="flex items-start justify-between gap-3 mb-1.5">
         <p className="font-bold text-foreground leading-snug">{f.q}</p>
         <span
-          className={`shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-primary border rounded-full px-2.5 py-1 ${v.chip}`}
+          className={`shrink-0 inline-flex items-center gap-1.5 text-label font-bold text-primary border rounded-full px-2.5 py-1 ${v.chip}`}
         >
           <v.icon size={13} aria-hidden className={v.icon_} />
           {f.tag}
         </span>
       </div>
-      <p className="text-sm text-muted-foreground leading-[1.75]">{f.a}</p>
+      <p className="text-label text-muted-foreground leading-[1.75]">{f.a}</p>
     </motion.li>
   );
 };
@@ -113,17 +113,17 @@ const DealRead = () => {
             <SplitReveal
               text="לא ״נראה לי שווה״. חמש שאלות, לפני שחותמים."
               highlight={["חמש", "שאלות,"]}
-              className="text-display-md md:text-display-lg text-foreground mb-6 leading-[1.02]"
+              className="text-heading text-foreground mb-6 leading-[1.02]"
             />
             <Reveal delay={0.08}>
-              <p className="text-body-lg text-muted-foreground leading-[1.85] max-w-[52ch] mb-5">
+              <p className="text-lead text-muted-foreground leading-[1.85] max-w-[52ch] mb-5">
                 כל עסקה נבדקת לעומק — יד שנייה, דירה מקבלן או התחדשות עירונית. כדוגמה:
                 דירה על הנייר עם מבצע מימון, עסקה נפוצה בשוק של 2026. כך האנליסט עובר
                 עליה איתכם: מה בודקים, מה מסמנים, ומה מתקנים בחוזה לפני שמתחייבים.
               </p>
             </Reveal>
             <Reveal delay={0.12}>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-[52ch]">
+              <p className="text-label text-muted-foreground leading-relaxed max-w-[52ch]">
                 <span className="font-bold text-foreground">דוגמה להמחשה</span> — לא עסקה של לקוח. המספרים והממצאים משתנים מעסקה לעסקה,
                 ובליווי הם נבנים על הנתונים של הנכס שלכם.
               </p>
@@ -138,15 +138,15 @@ const DealRead = () => {
               >
                 <header className="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-border">
                   <div>
-                    <p className="text-eyebrow text-muted-foreground flex items-center gap-2 mb-2">
+                    <p className="text-label text-muted-foreground flex items-center gap-2 mb-2">
                       <FolderOpen size={14} aria-hidden />
                       תיק עסקה
                     </p>
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">
+                    <h3 className="text-title font-bold text-foreground leading-snug">
                       דירת 4 חדרים על הנייר
                     </h3>
                   </div>
-                  <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+                  <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
                     דוגמה להמחשה
                   </span>
                 </header>
@@ -158,8 +158,8 @@ const DealRead = () => {
                     { k: "מסירה", v: "36 חודשים" },
                   ].map((m) => (
                     <div key={m.k} className="rounded-xl bg-secondary/60 px-3 py-2.5">
-                      <dt className="text-[0.7rem] text-muted-foreground mb-0.5">{m.k}</dt>
-                      <dd className="font-bold text-foreground text-sm md:text-base">{m.v}</dd>
+                      <dt className="text-label text-muted-foreground mb-0.5">{m.k}</dt>
+                      <dd className="font-bold text-foreground text-label md:text-body">{m.v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -180,11 +180,11 @@ const DealRead = () => {
                   className="mt-6 rounded-2xl bg-[hsl(var(--ink))] text-white p-5 md:p-6"
                   style={{ opacity: still ? 1 : verdictOpacity }}
                 >
-                  <p className="text-eyebrow text-accent mb-2">השורה התחתונה</p>
-                  <p className="font-bold text-lg leading-snug">
+                  <p className="text-label text-accent mb-2">השורה התחתונה</p>
+                  <p className="font-bold text-lead leading-snug">
                     להגיש הצעה — על המחיר בלי המבצע, עם סעיף איחורים מתוקן.
                   </p>
-                  <p className="text-sm mt-2" style={{ color: "hsl(36 33% 95% / 0.7)" }}>
+                  <p className="text-label mt-2" style={{ color: "hsl(0 0% 100% / 0.7)" }}>
                     ואם המספרים לא מסתדרים, ההמלצה היא לוותר. גם זו תשובה.
                   </p>
                 </motion.div>

@@ -38,8 +38,8 @@ const costsFor = (status: BuyerStatus) => (price: number) =>
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="flex items-baseline justify-between gap-4 border-t border-border/70 py-2.5">
-    <dt className="text-sm text-foreground/85">{label}</dt>
-    <dd className="text-sm font-semibold tabular-nums text-left" dir="ltr">
+    <dt className="text-label text-foreground/85">{label}</dt>
+    <dd className="text-label font-semibold tabular-nums text-left" dir="ltr">
       {children}
     </dd>
   </div>
@@ -93,8 +93,8 @@ const AffordabilityCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">עד איזה מחיר אתם יכולים להגיע</h2>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <h2 className="text-title font-bold text-foreground leading-snug">עד איזה מחיר אתם יכולים להגיע</h2>
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           כללי 2026
         </span>
       </div>
@@ -144,7 +144,7 @@ const AffordabilityCalculator = () => {
             }}
             format={(v) => `${v}%`}
           />
-          <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+          <p className="mt-2 text-label text-muted-foreground leading-relaxed">
             בנק ישראל מתיר עד {formatPercent(pti.max * 100, 0)} מההכנסה הפנויה; מעל{" "}
             {formatPercent(pti.extraCapitalAbove * 100, 0)} הבנק נדרש להחזיק הון נוסף, ולכן רבים עוצרים שם.
           </p>
@@ -174,7 +174,7 @@ const AffordabilityCalculator = () => {
               format={(v) => formatPercent(v)}
               columns="grid-cols-3"
             />
-            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-2 text-label text-muted-foreground leading-relaxed">
               <span dir="ltr">{formatPercent(PRIME_RATE.value)}</span> הוא הפריים היום: ריבית בנק ישראל (
               <span dir="ltr">{formatPercent(BOI_RATE.value)}</span>) ועוד 1.5%.
             </p>
@@ -209,10 +209,10 @@ const AffordabilityCalculator = () => {
           </dl>
 
           <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-5">
-            <p className="text-sm font-bold text-foreground mb-1">
+            <p className="text-label font-bold text-foreground mb-1">
               {r.limitedBy === "income" ? "מה מגביל אתכם: ההחזר החודשי" : "מה מגביל אתכם: ההון העצמי"}
             </p>
-            <p className="text-sm text-foreground/85 leading-relaxed">
+            <p className="text-label text-foreground/85 leading-relaxed">
               {r.limitedBy === "income" ? (
                 <>
                   ההחזר שבחרתם נושא משכנתא של עד{" "}
@@ -231,7 +231,7 @@ const AffordabilityCalculator = () => {
 
           <Link
             to={`/tools/total-cost?price=${r.maxPrice}&status=${status}`}
-            className="group mt-4 flex min-h-[44px] items-center justify-between gap-3 text-sm font-bold text-primary"
+            className="group mt-4 flex min-h-[44px] items-center justify-between gap-3 text-label font-bold text-primary"
           >
             פירוט העלויות הנלוות במחיר הזה
             <ArrowLeft size={16} aria-hidden className="shrink-0 transition-transform group-hover:-translate-x-1" />
@@ -239,7 +239,7 @@ const AffordabilityCalculator = () => {
         </>
       )}
 
-      <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-4 text-label text-muted-foreground leading-relaxed">
         הערכה ראשונה, לא אישור עקרוני: הבנק בודק גם את היסטוריית האשראי, את יציבות ההכנסה ואת שמאות
         הדירה, והריבית בפועל תלויה בתמהיל ובבנק. החישוב מניח החזר קבוע (שפיצר) בלי הצמדה, ועלויות
         נלוות של קנייה מיד שנייה דרך מתווך, לפי הקצה העליון של טווחי השוק.

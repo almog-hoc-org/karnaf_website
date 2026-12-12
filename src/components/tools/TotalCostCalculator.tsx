@@ -156,8 +156,8 @@ const TotalCostCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">כמה עולה העסקה מעבר למחיר</h2>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <h2 className="text-title font-bold text-foreground leading-snug">כמה עולה העסקה מעבר למחיר</h2>
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           2026
         </span>
       </div>
@@ -210,7 +210,7 @@ const TotalCostCalculator = () => {
         />
 
         <fieldset>
-          <legend className="text-sm font-semibold text-foreground mb-1.5">מה עוד בעסקה</legend>
+          <legend className="text-label font-semibold text-foreground mb-1.5">מה עוד בעסקה</legend>
           <div className="grid sm:grid-cols-2 gap-x-4">
             <CheckRow
               label="קונים דרך מתווך"
@@ -270,13 +270,13 @@ const TotalCostCalculator = () => {
 
       {price > 0 && (
         <div className="mt-3 rounded-2xl bg-accent/10 p-5">
-          <p className="text-sm font-semibold text-foreground">
+          <p className="text-label font-semibold text-foreground">
             {withMortgage ? "הון עצמי שתצטרכו, לפחות" : "סך הכול מזומן לעסקה"}
           </p>
-          <p className="text-2xl md:text-3xl font-black text-foreground tabular-nums">
+          <p className="text-heading font-bold text-foreground tabular-nums">
             {thousands(r.equityLow, r.equityHigh)}
           </p>
-          <p className="mt-1 text-sm text-foreground/80 leading-relaxed">
+          <p className="mt-1 text-label text-foreground/80 leading-relaxed">
             {withMortgage ? (
               <>
                 הבנק מממן עד {formatPercent(r.maxLtv * 100, 0)} מהמחיר ל{STATUS_LABEL[status]}, אז{" "}
@@ -290,10 +290,10 @@ const TotalCostCalculator = () => {
         </div>
       )}
 
-      <table className="mt-6 w-full text-sm">
-        <caption className="text-right text-sm font-semibold text-foreground mb-2">הפירוט</caption>
+      <table className="mt-6 w-full text-label">
+        <caption className="text-right text-label font-semibold text-foreground mb-2">הפירוט</caption>
         <thead>
-          <tr className="text-muted-foreground text-xs">
+          <tr className="text-muted-foreground text-label">
             <th scope="col" className="text-right font-semibold pb-2">
               הוצאה
             </th>
@@ -307,7 +307,7 @@ const TotalCostCalculator = () => {
             <tr key={i.key} className="border-t border-border/70 align-top">
               <th scope="row" className="py-2.5 pl-3 text-right font-normal">
                 <span className="block font-semibold text-foreground">{LABEL[i.key]}</span>
-                <span className="block text-xs text-muted-foreground leading-relaxed mt-0.5">{note(i.key)}</span>
+                <span className="block text-label text-muted-foreground leading-relaxed mt-0.5">{note(i.key)}</span>
               </th>
               <td className="py-2.5 text-left font-semibold whitespace-nowrap">
                 <Range low={i.low} high={i.high} />
@@ -317,7 +317,7 @@ const TotalCostCalculator = () => {
         </tbody>
       </table>
 
-      <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-5 text-label text-muted-foreground leading-relaxed">
         אגרות ועמלות שנקבעו בחוק — מדויקות לשנת 2026. שכר טרחה, תיווך ושמאות — טווחי שוק נכון
         ל-{formatDateDots(MARKET_FEES.asOf)}; בקשו הצעת מחיר מראש. עמלת פתיחת תיק: עד{" "}
         <span dir="ltr">{formatILS(MORTGAGE_FILE_FEE.value)}</span>. לא כולל הובלה, שיפוץ וריהוט, ובדירה מקבלן גם

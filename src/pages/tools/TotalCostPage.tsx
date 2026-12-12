@@ -106,7 +106,7 @@ const TotalCostPage = () => (
             <Reveal delay={0.05}>
               <div className="rounded-3xl border border-border bg-secondary/50 p-6">
                 <p className="font-bold text-foreground mb-3">ארבעה דברים שכדאי לדעת לפני החתימה</p>
-                <ul className="space-y-3 text-[0.9375rem] text-foreground/85 leading-relaxed list-disc pr-5">
+                <ul className="space-y-3 text-body text-foreground/85 leading-relaxed list-disc pr-5">
                   <li>מס רכישה ועלויות נלוות משולמים מההון העצמי. הבנק מממן אחוז ממחיר הדירה, לא את ההוצאות.</li>
                   <li>לדמי תיווך אין תקרה בחוק. הסכום נקבע בהזמנת התיווך שחותמים עליה — בלעדיה המתווך לא זכאי לתשלום.</li>
                   <li>
@@ -126,12 +126,12 @@ const TotalCostPage = () => (
                 rel="noopener noreferrer"
                 className="group block rounded-3xl border border-accent/40 bg-accent/5 p-6 transition-colors hover:border-accent"
               >
-                <p className="text-sm font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
+                <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
                 <p className="font-bold text-foreground leading-snug mb-2">העלויות נגזרות מהמחיר. המחיר עצמו הוגן?</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-label text-muted-foreground leading-relaxed mb-3">
                   השוו את המחיר שמבקשים מכם לעסקאות שדווחו לרשות המסים באותו רחוב ובאותה שכונה.
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                <span className="inline-flex items-center gap-1.5 text-label font-bold text-primary">
                   לבדיקת המחיר
                   <ExternalLink size={14} aria-hidden />
                   <span className="sr-only">(נפתח בחלון חדש)</span>
@@ -144,7 +144,7 @@ const TotalCostPage = () => (
                 className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground mb-1">עוד לא יודעים מה התקציב?</span>
+                  <span className="block text-label text-muted-foreground mb-1">עוד לא יודעים מה התקציב?</span>
                   <span className="font-bold text-foreground leading-snug">כמה דירה אתם יכולים להרשות לעצמכם</span>
                 </span>
                 <ArrowLeft size={18} aria-hidden className="shrink-0 text-primary transition-transform group-hover:-translate-x-1" />

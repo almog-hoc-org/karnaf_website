@@ -2,102 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Karnaf Nadlan — Premium Warm Design System v3 */
+/* Karnaf Nadlan — one typeface, white, one accent (see DESIGN.md) */
 
 @layer base {
   :root {
-    /* Core palette: 3 colors — Navy, Cream, Amber */
-    --background: 36 33% 95%;
-    --foreground: 215 26% 23%;
+    /* White, near-black ink, one grey for alternating sections, one accent. */
+    --background: 0 0% 100%;
+    --foreground: 240 3% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 26% 23%;
+    --card-foreground: 240 3% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 26% 23%;
+    --popover-foreground: 240 3% 12%;
 
-    /* Primary: Deep Navy */
-    --primary: 217 42% 15%;
-    --primary-foreground: 36 33% 95%;
+    /* Primary: deep blue-black (dark sections, dark buttons) */
+    --primary: 217 40% 11%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 33 30% 92%;
-    --secondary-foreground: 215 26% 23%;
+    /* #f5f5f7 — the alternating section and the card fill on white */
+    --secondary: 240 11% 96%;
+    --secondary-foreground: 240 3% 12%;
 
-    --muted: 214 32% 95%;
-    /* 215 16% 44% = 5.2:1 on white, 4.75:1 on cream — WCAG AA for body text
-       (the previous 53% lightness sat at 3.4-3.8:1 and failed audits) */
-    --muted-foreground: 215 16% 42%;
+    --muted: 240 11% 96%;
+    /* #6e6e73: 5.0:1 on white, 4.6:1 on the grey section */
+    --muted-foreground: 240 2% 44%;
 
-    /* Accent: Rich Amber.
-       Foreground is deep navy, not white — white-on-amber sat at 3.1:1
-       (AA large-text only); navy ink reads at ~5.1:1 and passes AA for
-       all text sizes on every amber button. */
+    /* Accent: the brand orange, the one colour on the page. The label on
+       it is ink, not white (white sits at 3.1:1). */
     --accent: 24 80% 52%;
-    --accent-foreground: 217 42% 15%;
+    --accent-foreground: 240 3% 12%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 36 22% 85%;
-    --input: 36 22% 85%;
+    /* #d2d2d7 hairlines */
+    --border: 240 6% 83%;
+    --input: 240 6% 83%;
     --ring: 24 80% 52%;
 
     --radius: 0.75rem;
 
-    /* Layered shadow system */
-    --shadow-color: 217 42% 15%;
+    --shadow-color: 240 3% 12%;
     --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.04), 0 2px 4px hsl(var(--shadow-color) / 0.04);
-    --shadow-md: 0 4px 8px hsl(var(--shadow-color) / 0.06), 0 8px 16px hsl(var(--shadow-color) / 0.06);
-    --shadow-lg: 0 8px 16px hsl(var(--shadow-color) / 0.08), 0 16px 32px hsl(var(--shadow-color) / 0.08), 0 32px 64px hsl(var(--shadow-color) / 0.06);
-    --shadow-xl: 0 16px 32px hsl(var(--shadow-color) / 0.1), 0 32px 64px hsl(var(--shadow-color) / 0.1), 0 64px 128px hsl(var(--shadow-color) / 0.08);
+    --shadow-md: 0 4px 8px hsl(var(--shadow-color) / 0.05), 0 8px 16px hsl(var(--shadow-color) / 0.05);
+    --shadow-lg: 0 8px 16px hsl(var(--shadow-color) / 0.06), 0 16px 32px hsl(var(--shadow-color) / 0.06);
+    --shadow-xl: 0 16px 32px hsl(var(--shadow-color) / 0.08), 0 32px 64px hsl(var(--shadow-color) / 0.08);
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 215 26% 23%;
-    --sidebar-primary: 217 42% 15%;
-    --sidebar-primary-foreground: 36 33% 95%;
-    --sidebar-accent: 33 30% 92%;
-    --sidebar-accent-foreground: 215 26% 23%;
-    --sidebar-border: 214 32% 91%;
+    --sidebar-foreground: 240 3% 12%;
+    --sidebar-primary: 217 40% 11%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 11% 96%;
+    --sidebar-accent-foreground: 240 3% 12%;
+    --sidebar-border: 240 6% 83%;
     --sidebar-ring: 24 80% 52%;
 
-    /* Editorial depth tokens — used for cinematic dark sections */
-    --ink: 217 50% 8%;
-    --ink-foreground: 36 33% 95%;
-    --cream-warm: 36 38% 94%;
-    --cream-cool: 33 22% 93%;
+    /* The dark section */
+    --ink: 217 50% 7%;
+    --ink-foreground: 0 0% 100%;
 
     /* Accent variants */
     --accent-deep: 24 90% 42%;
     --accent-ink: 24 90% 33%;
 
     /* Orange as TEXT (text-accent). --accent is a fill colour: as text on
-       cream it reaches only 2.8:1. On light surfaces text-accent is
-       --accent-ink (5.4:1, AA at any size); headings and display sizes
-       take the brighter --accent-deep (3.8:1, AA for large text only).
-       Dark surfaces switch both back to the bright accent (see
-       .bg-primary… at the end of this file). */
+       white it reaches only 3:1. On light surfaces text-accent is
+       --accent-ink (AA at any size); headings and display sizes take the
+       brighter --accent-deep (AA for large text only). Dark surfaces
+       switch both back to the bright accent (see the end of this file). */
     --accent-text: var(--accent-ink);
     --accent-text-lg: var(--accent-deep);
     --accent-text-sm: var(--accent-ink);
-    /* Hover fill for accent buttons: a touch lighter, so the navy label
-       keeps AA (bg-accent/90 let the page show through and dipped under). */
+    /* Hover fill for accent buttons: a touch lighter, so the label keeps AA. */
     --accent-hover: 24 86% 58%;
-    --accent-soft: 24 80% 52% / 0.12;
-    --accent-glow: 24 80% 60%;
 
     /* Brand fixed colors (3rd-party marks, must match exact spec) */
     --whatsapp: 142 70% 49%;
     --whatsapp-deep: 142 75% 39%;
-    /* WhatsApp green dark enough to carry white text (5.5:1) — the brand
-       green is a fill for icons, not for a labelled button. */
+    /* WhatsApp green dark enough to carry white text (5.5:1). */
     --whatsapp-ink: 142 70% 28%;
     --whatsapp-ink-hover: 142 72% 23%;
-
-    /* Surface alpha scale (for glass / overlays) */
-    --surface-1: 0 0% 100% / 0.5;
-    --surface-2: 0 0% 100% / 0.7;
-    --surface-3: 0 0% 100% / 0.85;
-    --surface-4: 0 0% 100% / 0.95;
 
     /* Section vertical rhythm */
     --space-section-sm: 3rem;
@@ -127,10 +112,9 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Rubik Variable', 'Rubik', sans-serif;
-    /* Rubik ships as a variable font — let it pick the optical size for the
-       rendered size instead of drawing one master at every scale. */
-    font-optical-sizing: auto;
+    font-family: theme("fontFamily.sans");
+    font-size: 1.0625rem;
+    line-height: 1.6;
     touch-action: manipulation;
     -webkit-tap-highlight-color: hsl(var(--accent) / 0.15);
   }
@@ -201,7 +185,7 @@
      scroll-padding keeps anchor targets clear of the fixed nav. */
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 72px;
   }
 
   /* Button press feedback — global */
@@ -212,92 +196,6 @@
     transform: scale(0.97);
   }
 
-  /* Typography utilities */
-  .text-display {
-    @apply tracking-tight;
-  }
-
-  /* Animated SVG underline accent (squiggle drawn under highlighted word) */
-  @keyframes squiggle-draw {
-    from { stroke-dashoffset: 240; }
-    to { stroke-dashoffset: 0; }
-  }
-  .squiggle-path {
-    stroke-dasharray: 240;
-    stroke-dashoffset: 240;
-    animation: squiggle-draw 1.4s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .squiggle-path {
-      stroke-dashoffset: 0;
-      animation: none;
-    }
-  }
-
-  /* Animated mesh-gradient hero background — drifting blobs of brand color */
-  .hero-mesh-bg {
-    background-color: hsl(var(--background));
-    background-image:
-      radial-gradient(at 18% 22%, hsl(var(--accent) / 0.32) 0%, transparent 45%),
-      radial-gradient(at 82% 16%, hsl(var(--primary) / 0.40) 0%, transparent 55%),
-      radial-gradient(at 28% 78%, hsl(var(--accent) / 0.22) 0%, transparent 50%),
-      radial-gradient(at 78% 82%, hsl(var(--primary) / 0.28) 0%, transparent 55%);
-    animation: mesh-drift 75s ease-in-out infinite alternate;
-  }
-  @keyframes mesh-drift {
-    0%   { background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%; }
-    50%  { background-position: 30% 12%, 75% 28%, 22% 68%, 70% 92%; }
-    100% { background-position: 8% 18%, 90% 8%, 8% 80%, 92% 78%; }
-  }
-
-  /* Static radial halo behind mascot — animation removed per anti-pattern audit */
-  .mascot-halo {
-    background: radial-gradient(circle at 50% 50%,
-      hsl(var(--accent) / 0.5) 0%,
-      hsl(var(--accent) / 0.22) 28%,
-      hsl(var(--accent) / 0) 65%);
-    filter: blur(8px);
-  }
-
-  /* Floating ambient particle */
-  @keyframes particle-float {
-    0%   { transform: translate3d(0, 0, 0); opacity: 0.0; }
-    20%  { opacity: 0.9; }
-    80%  { opacity: 0.9; }
-    100% { transform: translate3d(var(--p-x, 60px), var(--p-y, -120px), 0); opacity: 0; }
-  }
-  .particle {
-    animation: particle-float var(--p-dur, 9s) ease-out infinite;
-    animation-delay: var(--p-delay, 0s);
-  }
-
-  /* Marquee strip */
-  @keyframes marquee-rtl {
-    from { transform: translate3d(0, 0, 0); }
-    to   { transform: translate3d(50%, 0, 0); }
-  }
-  .marquee-track {
-    animation: marquee-rtl 28s linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-mesh-bg,
-    .particle,
-    .marquee-track {
-      animation: none !important;
-    }
-  }
-
-  /* Vertical kinetic scroll cue — used at hero bottom in place of chevron */
-  @keyframes scroll-cue-dot {
-    0%   { transform: translateY(-100%); opacity: 0; }
-    20%  { opacity: 1; }
-    80%  { opacity: 1; }
-    100% { transform: translateY(220%); opacity: 0; }
-  }
-  .scroll-cue-dot {
-    animation: scroll-cue-dot 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  }
 
   /* Word-mask reveal (SplitReveal) — each word rises inside its own
      overflow-hidden slot. The slot stays clipped for the whole move (opening
@@ -353,15 +251,6 @@
     .rise-in { animation: none !important; }
   }
 
-  .text-heading {
-    @apply font-bold leading-tight;
-  }
-
-  /* Form focus */
-  .input-focus-glow:focus {
-    @apply ring-2 ring-primary ring-offset-2;
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
-  }
 
   /* Range slider thumb — mobile-friendly hit area (≥44px hit, 22px visual) */
   input[type="range"]::-webkit-slider-thumb {
@@ -371,7 +260,7 @@
     height: 22px;
     border-radius: 9999px;
     background: hsl(var(--accent));
-    border: 2px solid hsl(36 33% 95%);
+    border: 2px solid hsl(0 0% 100%);
     box-shadow: 0 2px 8px hsl(var(--accent) / 0.4);
     cursor: pointer;
     margin-top: -9px;
@@ -381,7 +270,7 @@
     height: 22px;
     border-radius: 9999px;
     background: hsl(var(--accent));
-    border: 2px solid hsl(36 33% 95%);
+    border: 2px solid hsl(0 0% 100%);
     box-shadow: 0 2px 8px hsl(var(--accent) / 0.4);
     cursor: pointer;
   }
@@ -391,82 +280,6 @@
     margin-block: -12px;
   }
 
-  /* Error shake */
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
-  }
-  .animate-shake {
-    animation: shake 0.4s ease-in-out;
-  }
-
-  /* Success checkmark */
-  @keyframes checkmark-burst {
-    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
-  }
-  .animate-checkmark-burst {
-    animation: checkmark-burst 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  /* Mascot utilities */
-  .mascot-glow {
-    filter: drop-shadow(0 16px 40px hsl(217 42% 15% / 0.2));
-  }
-
-  .mascot-float {
-    animation: mascot-float 3s ease-in-out infinite;
-  }
-
-  @keyframes mascot-float {
-    0%, 100% { transform: scaleX(-1) translateY(0); }
-    50% { transform: scaleX(-1) translateY(-10px); }
-  }
-
-  .mascot-fade-bottom {
-    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
-  }
-
-  .photo-fade-bottom {
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-
-  /* Founder photo hover */
-  .founder-photo {
-    @apply transition-all duration-500;
-  }
-  .founder-photo:hover {
-    box-shadow: var(--shadow-lg);
-    transform: scale(1.02);
-  }
-
-  /* Star rating */
-  @keyframes star-fill {
-    0% { color: hsl(220 10% 80%); }
-    100% { color: hsl(45 100% 50%); }
-  }
-
-  /* Section divider */
-  .section-divider {
-    @apply relative;
-  }
-  .section-divider::after {
-    content: '';
-    @apply absolute bottom-0 left-1/2 -translate-x-1/2 h-px;
-    width: min(80%, 600px);
-    background: linear-gradient(to right, transparent, hsl(var(--primary) / 0.15), transparent);
-  }
-
-  /* Pricing glow */
-  .pricing-glow {
-    box-shadow: var(--shadow-lg);
-  }
-  .pricing-glow:hover {
-    box-shadow: var(--shadow-xl);
-  }
 
   /* Grain texture overlay for premium sections */
   .grain-texture::after {
@@ -478,11 +291,6 @@
     pointer-events: none;
   }
 
-  /* Shimmer for buttons */
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
 
   /* ===== Accessibility overrides ===== */
 
@@ -595,32 +403,39 @@
   --accent-text-lg: var(--accent);
   --accent-text-sm: var(--accent);
 }
-:is(h1, h2, h3, h4, .text-display-sm, .text-display-md, .text-display-lg, .text-display-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl)
-  .text-accent,
-.text-accent:is(h1, h2, h3, h4, .text-display-sm, .text-display-md, .text-display-lg, .text-display-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) {
+:is(h1, h2, h3, h4, .text-title, .text-heading, .text-display) .text-accent,
+.text-accent:is(h1, h2, h3, h4, .text-title, .text-heading, .text-display) {
   color: hsl(var(--accent-text-lg));
 }
 
-/* Two voices, one rule. Every heading (h1–h4) and every display size sets
-   in the Hebrew serif (Frank Ruhl Libre) at weight 700; body, UI, numbers
-   and calculators stay in Rubik. Don't put a weight, family or negative
-   tracking on a heading — src/lib/typography.test.ts fails on it. */
+/* One typeface (Heebo), three weights: 400 text, 600 card titles and
+   labels, 700 headings. Sizes come only from the closed scale in
+   tailwind.config.ts (text-display/heading/title/lead/body/label).
+   Don't put a weight or tracking on a heading — src/lib/typography.test.ts
+   fails on it, and on any size or weight outside the scale. */
 @layer base {
   h1,
-  h2,
+  h2 {
+    font-weight: 700;
+  }
   h3,
   h4 {
-    font-family: theme("fontFamily.display");
+    font-weight: 600;
+  }
+  /* "bolder" inside a bold parent would resolve to 900. */
+  strong,
+  b {
     font-weight: 700;
-    font-optical-sizing: auto;
   }
 }
+
+/* The two buttons. Primary: the one filled, orange action. Secondary: a
+   text link with an arrow. Nothing else is a button. */
 @layer components {
-  .text-display-sm,
-  .text-display-md,
-  .text-display-lg,
-  .text-display-xl {
-    font-family: theme("fontFamily.display");
-    font-optical-sizing: auto;
+  .btn-primary {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-accent px-8 text-body font-semibold text-accent-foreground transition-colors hover:bg-accent-hover;
+  }
+  .btn-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 text-body font-semibold text-accent underline-offset-4 hover:underline;
   }
 }

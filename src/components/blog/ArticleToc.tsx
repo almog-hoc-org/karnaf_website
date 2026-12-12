@@ -39,7 +39,7 @@ export const ArticleTocRail = ({ items, activeId }: { items: TocItem[]; activeId
       className="sticky top-28 overflow-y-auto overscroll-contain pb-6 pe-1"
       style={{ maxHeight: "calc(100vh - 8.5rem - var(--sticky-cta-h, 0px))" }}
     >
-      <p className="mb-4 text-sm font-bold text-primary">בכתבה</p>
+      <p className="mb-4 text-label font-bold text-primary">בכתבה</p>
       <div className="relative">
         {/* The rail and its fill (reading progress, --read from useArticleReading) */}
         <span className="absolute top-3 bottom-3 start-[5px] w-px bg-border" aria-hidden />
@@ -68,7 +68,7 @@ export const ArticleTocRail = ({ items, activeId }: { items: TocItem[]; activeId
                   href={`#${it.id}`}
                   onClick={(e) => jump(e, it.id)}
                   aria-current={active ? "location" : undefined}
-                  className={`block rounded-md py-2 text-[0.9375rem] leading-snug transition-colors ${
+                  className={`block rounded-md py-2 text-body leading-snug transition-colors ${
                     active ? "font-bold text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -96,7 +96,7 @@ export const ArticleTocCollapsible = ({ items }: { items: TocItem[] }) => {
         <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-3 font-bold text-primary [&::-webkit-details-marker]:hidden">
           <ListOrdered size={18} className="text-accent shrink-0" aria-hidden />
           <span className="flex-1">תוכן העניינים</span>
-          <span className="text-sm font-medium text-muted-foreground tabular-nums">
+          <span className="text-label font-normal text-muted-foreground tabular-nums">
             {items.length} חלקים
           </span>
           <ChevronDown
@@ -111,9 +111,9 @@ export const ArticleTocCollapsible = ({ items }: { items: TocItem[] }) => {
               <a
                 href={`#${it.id}`}
                 onClick={(e) => jump(e, it.id)}
-                className="flex min-h-[44px] items-baseline gap-3 rounded-xl px-3 py-2.5 text-[0.9375rem] leading-snug text-foreground transition-colors hover:bg-secondary"
+                className="flex min-h-[44px] items-baseline gap-3 rounded-xl px-3 py-2.5 text-body leading-snug text-foreground transition-colors hover:bg-secondary"
               >
-                <span className="w-6 shrink-0 text-xs font-bold text-muted-foreground tabular-nums">{pad(i + 1)}</span>
+                <span className="w-6 shrink-0 text-label font-bold text-muted-foreground tabular-nums">{pad(i + 1)}</span>
                 <span>{it.text}</span>
               </a>
             </li>
