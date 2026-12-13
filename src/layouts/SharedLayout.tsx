@@ -64,7 +64,8 @@ const SharedLayout = () => {
       <WhatsAppFAB />
       <AccessibilityWidget />
       {/* Desktop-only — on mobile the WhatsApp FAB is the single floating CTA.
-          The course page carries its own price bar, so skip it there — and
+          The home page leads with accompaniment and shows both products, and
+          the course page carries its own price bar, so skip it there — and
           never cross-sell the ₪950 course inside a lead funnel (1:1
           accompaniment, mortgage) or on a 1:1-offer article
           (useSuppressStickyCta). */}
@@ -72,7 +73,7 @@ const SharedLayout = () => {
         label="המדריך המעשי לרכישת דירה · קורס דיגיטלי, גישה מיידית"
         ctaLabel="לפרטים ולרכישה"
         ctaHref="/course#pricing"
-        hideOn={["/contact", "/course", "/premium", "/mortgage"]}
+        hideOn={["/", "/contact", "/course", "/premium", "/mortgage"]}
       />
       {/* Both dialogs share one slot (see lib/popupCoordinator): the webinar
           goes first, the free-lesson offer only to visitors who stick around. */}

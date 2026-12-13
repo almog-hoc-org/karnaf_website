@@ -26,8 +26,9 @@ const stats = [
 const HomeHero = () => (
   <section className="bg-background pt-32 pb-section-sm text-center md:pt-44">
     <div className="mx-auto max-w-6xl px-5 md:px-6">
-      <h1 className="rise-in mx-auto max-w-[16ch] text-display text-balance text-foreground">
-        נדל״ן קונים לפי מספרים. <span className="text-accent">לא לפי תחושות.</span>
+      <h1 className="rise-in text-display text-balance text-foreground">
+        <span className="block">נדל״ן קונים לפי מספרים.</span>
+        <span className="block text-accent">לא לפי תחושות.</span>
       </h1>
       <p
         className="rise-in mx-auto mt-7 max-w-[52ch] text-lead text-muted-foreground"
