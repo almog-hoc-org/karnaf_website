@@ -1,56 +1,39 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, GraduationCap, Users, Landmark, CalendarClock } from "lucide-react";
+import { ChevronDown, GraduationCap, Building2 } from "lucide-react";
 import { useShellPathname } from "@/hooks/use-shell-pathname";
 import { LEAD_FORM_ID } from "@/components/premium/LeadForm";
-import { WEBINAR_URL } from "@/lib/constants";
+import { fullCourse, pinuiCourse } from "@/data/courses";
 import karnafLogo from "@/assets/mascot/karnaf-logo.png";
 
-/* All commercial offerings live under one "השירותים שלנו" mini-menu —
-   plus the free door (the webinar), which is an external landing page. */
+/* The courses sit under one "הקורס הדיגיטלי" mini-menu. */
 interface ServiceItem {
   label: string;
   description: string;
   icon: typeof GraduationCap;
-  to?: string;
-  href?: string;
+  to: string;
 }
 
 const serviceItems: ServiceItem[] = [
   {
-    label: "המדריך המעשי לרכישת דירה",
-    description: "הקורס הדיגיטלי לרכישת דירה — גישה מיידית",
-    to: "/course",
+    label: fullCourse.name,
+    description: "הקורס המלא לרכישת דירה, מהתקציב ועד החתימה",
+    to: fullCourse.path,
     icon: GraduationCap,
   },
   {
-    label: "ליווי משקיעים פרימיום",
-    description: "ליווי אישי 1:1 בעסקת הרכישה שלכם",
-    to: "/premium",
-    icon: Users,
-  },
-  {
-    label: "קרנף משכנתא",
-    description: "ייעוץ משכנתא מבוסס נתונים",
-    to: "/mortgage",
-    icon: Landmark,
-  },
-  {
-    label: "וובינר חינם",
-    description: "שעה אחת: כך ניגשים נכון לרכישת דירה",
-    href: WEBINAR_URL,
-    icon: CalendarClock,
+    label: pinuiCourse.name,
+    description: "קורס ממוקד לניתוח עסקת פינוי בינוי",
+    to: pinuiCourse.path,
+    icon: Building2,
   },
 ];
 
 const navItems = [
-  { label: "דף הבית", to: "/" },
-  { label: "מי אנחנו", to: "/about" },
-  { label: "סיפורי הצלחה", to: "/testimonials" },
-  { label: "בלוג", to: "/blog" },
   { label: "מחשבונים", to: "/tools" },
-  { label: "צור קשר", to: "/contact" },
+  { label: "בלוג", to: "/blog" },
+  { label: "מי אנחנו", to: "/about" },
 ];
 
 const Navigation = () => {
@@ -135,7 +118,7 @@ const Navigation = () => {
 
   // Routes whose hero starts on a cinematic dark background.
   // When the user has not scrolled yet on these, the nav text is light.
-  const darkHeroPrefixes = ["/mortgage", "/preview/v2"];
+  const darkHeroPrefixes: string[] = [];
   const isDarkHeroPage = darkHeroPrefixes.some((p) => shellPath.startsWith(p));
   const useLightText = isDarkHeroPage && !isScrolled;
 
@@ -175,8 +158,8 @@ const Navigation = () => {
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
-            <Link key="home" to="/" className={desktopLink(isActive("/"))}>
-              דף הבית
+            <Link to="/premium" className={desktopLink(isActive("/premium"))}>
+              ליווי משקיעים
             </Link>
 
             {/* השירותים שלנו — mini-menu */}
@@ -193,7 +176,7 @@ const Navigation = () => {
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
               >
-                השירותים שלנו
+                הקורס הדיגיטלי
                 <ChevronDown
                   size={14}
                   className={`transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`}
@@ -229,21 +212,10 @@ const Navigation = () => {
                         </>
                       );
                       const cls = `flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-secondary ${
-                        item.to && isActive(item.to) ? "bg-secondary/70" : ""
+                        shellPath === item.to ? "bg-secondary/70" : ""
                       }`;
-                      return item.href ? (
-                        <a
-                          key={item.label}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          role="menuitem"
-                          className={cls}
-                        >
-                          {inner}
-                        </a>
-                      ) : (
-                        <Link key={item.label} to={item.to ?? "/"} role="menuitem" className={cls}>
+                      return (
+                        <Link key={item.label} to={item.to} role="menuitem" className={cls}>
                           {inner}
                         </Link>
                       );
@@ -253,7 +225,7 @@ const Navigation = () => {
               </AnimatePresence>
             </div>
 
-            {navItems.slice(1).map((item) => (
+            {navItems.map((item) => (
               <Link key={item.label} to={item.to} className={desktopLink(isActive(item.to))}>
                 {item.label}
               </Link>
@@ -306,17 +278,17 @@ const Navigation = () => {
                 transition={{ delay: 0, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Link
-                  to="/"
+                  to="/premium"
                   onClick={() => setIsMenuOpen(false)}
                   className={`block text-title font-semibold transition-colors ${
-                    isActive("/") ? "text-accent" : "text-foreground hover:text-accent"
+                    isActive("/premium") ? "text-accent" : "text-foreground hover:text-accent"
                   }`}
                 >
-                  דף הבית
+                  ליווי משקיעים
                 </Link>
               </motion.div>
 
-              {/* Services group */}
+              {/* Courses group */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -324,38 +296,23 @@ const Navigation = () => {
                 transition={{ delay: 0.06, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col items-start gap-3 py-2"
               >
-                <span className="text-label text-muted-foreground">
-                  השירותים שלנו
-                </span>
-                {serviceItems.map((item) =>
-                  item.href ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="block text-title font-semibold transition-colors text-foreground hover:text-accent"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      to={item.to ?? "/"}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`block text-title font-semibold transition-colors ${
-                        item.to && isActive(item.to) ? "text-accent" : "text-foreground hover:text-accent"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                )}
+                <span className="text-label text-muted-foreground">הקורס הדיגיטלי</span>
+                {serviceItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`block text-title font-semibold transition-colors ${
+                      shellPath === item.to ? "text-accent" : "text-foreground hover:text-accent"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
                 <span className="block w-10 h-px bg-border mt-1" aria-hidden />
               </motion.div>
 
-              {navItems.slice(1).map((item, i) => (
+              {navItems.map((item, i) => (
                 <motion.div
                   key={item.label}
                   initial={{ opacity: 0, y: 20 }}

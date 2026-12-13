@@ -1,5 +1,16 @@
 import { Link } from "react-router-dom";
-import { WEBINAR_URL } from "@/lib/constants";
+
+const links = [
+  { to: "/premium", label: "ליווי משקיעים" },
+  { to: "/course", label: "המדריך המעשי לרכישת דירה" },
+  { to: "/course/pinui-binui", label: "קורס פינוי בינוי" },
+  { to: "/tools", label: "מחשבונים" },
+  { to: "/blog", label: "בלוג" },
+  { to: "/testimonials", label: "סיפורי לקוחות" },
+  { to: "/about", label: "מי אנחנו" },
+  { to: "/contact", label: "צור קשר" },
+  { to: "/privacy", label: "פרטיות" },
+];
 
 const FooterBar = () => (
   <footer className="bg-secondary pt-10 pb-24 md:pb-20">
@@ -12,62 +23,15 @@ const FooterBar = () => (
           קרנף נדל״ן
         </Link>
         <nav className="flex items-center gap-x-1 text-label text-muted-foreground flex-wrap justify-center md:justify-end">
-          <Link
-            to="/course"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            המדריך המעשי לרכישת דירה
-          </Link>
-          <a
-            href={WEBINAR_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            וובינר חינם
-          </a>
-          <Link
-            to="/about"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            אודות
-          </Link>
-          <Link
-            to="/testimonials"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            סיפורי הצלחה
-          </Link>
-          <Link
-            to="/premium"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            ליווי משקיעים
-          </Link>
-          <Link
-            to="/mortgage"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            קרנף משכנתא
-          </Link>
-          <Link
-            to="/tools"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            מחשבונים
-          </Link>
-          <Link
-            to="/contact"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            צור קשר
-          </Link>
-          <Link
-            to="/privacy"
-            className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
-          >
-            פרטיות
-          </Link>
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="inline-flex items-center min-h-[44px] px-3 hover:text-foreground transition-colors rounded-md"
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
       </div>
       <div className="mt-6 border-t border-border pt-6 text-center text-label text-muted-foreground md:text-start">

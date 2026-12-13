@@ -13,11 +13,10 @@ import Index from "./pages/Index";
    keeps no article text. In the browser vite-react-ssg swaps these
    loaders for the static-loader-data JSON it wrote at build. */
 
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const CoursePage = lazy(() => import("./pages/CoursePage"));
+const PinuiBinuiPage = lazy(() => import("./pages/PinuiBinuiPage"));
 const PremiumPage = lazy(() => import("./pages/PremiumPage"));
 const PremiumLandingPage = lazy(() => import("./pages/PremiumLandingPage"));
-const MortgagePage = lazy(() => import("./pages/MortgagePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const TestimonialsPage = lazy(() => import("./pages/TestimonialsPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -75,24 +74,19 @@ export const routes: RouteRecord[] = [
             entry: "src/pages/Index.tsx",
           },
           {
-            path: "services",
-            element: <ServicesPage />,
-            entry: "src/pages/ServicesPage.tsx",
-          },
-          {
             path: "course",
             element: <CoursePage />,
             entry: "src/pages/CoursePage.tsx",
           },
           {
+            path: "course/pinui-binui",
+            element: <PinuiBinuiPage />,
+            entry: "src/pages/PinuiBinuiPage.tsx",
+          },
+          {
             path: "premium",
             element: <PremiumPage />,
             entry: "src/pages/PremiumPage.tsx",
-          },
-          {
-            path: "mortgage",
-            element: <MortgagePage />,
-            entry: "src/pages/MortgagePage.tsx",
           },
           {
             path: "about",

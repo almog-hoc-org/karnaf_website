@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Check } from "lucide-react";
 import { Reveal } from "@/components/v2/Reveal";
 import { CTA_LABEL, LEAD_FORM_ID } from "@/components/premium/LeadForm";
-import { COURSE_NAME, COURSE_PRICE, COURSE_SHORT_NAME } from "@/lib/constants";
-import { CHAPTERS_LABEL } from "@/data/courseStats";
+import { COURSE_SHORT_NAME } from "@/lib/constants";
+import { fullCourse, pinuiCourse } from "@/data/courses";
 
 const accompaniment = [
   "אסטרטגיה אישית: מה מחפשים, איפה ועד איזה מחיר",
@@ -13,9 +13,14 @@ const accompaniment = [
   "ליווי עד החתימה על החוזה",
 ];
 
+const courses = [
+  { ...fullCourse, line: `הקורס המלא: ${fullCourse.chapters} פרקים, מהתקציב ועד החתימה` },
+  { ...pinuiCourse, line: `${pinuiCourse.chapters.length} פרקים, ${pinuiCourse.lessonCount} שיעורים על ניתוח עסקת פינוי בינוי` },
+];
+
 /**
  * The two things we sell, and nothing else: accompaniment first and larger,
- * the course second. The course tile never promises personal support.
+ * the courses second. The course tile never promises personal support.
  */
 const ProductTiles = () => (
   <section className="bg-background pb-section-md">
@@ -51,18 +56,24 @@ const ProductTiles = () => (
         <article className="flex h-full flex-col rounded-3xl bg-secondary p-8 md:p-12">
           <h2 className="text-heading text-foreground">{COURSE_SHORT_NAME}</h2>
           <p className="mt-4 text-lead text-muted-foreground">
-            {COURSE_NAME}: {CHAPTERS_LABEL}, מהתקציב ועד החתימה. לומדים לבד, בקצב שלכם, עם גישה מיידית.
+            לומדים לבד, בקצב שלכם, עם גישה מיידית.
           </p>
-          <p className="mt-8 text-title font-bold tabular-nums text-foreground">
-            <bdi dir="ltr">₪{COURSE_PRICE.toLocaleString("he-IL")}</bdi>
-            <span className="ms-2 text-label font-normal text-muted-foreground">תשלום אחד</span>
-          </p>
-          <div className="mt-10 lg:mt-auto lg:pt-10">
-            <Link to="/course" className="btn-link">
-              לפרטי הקורס
-              <ArrowLeft size={16} aria-hidden />
-            </Link>
-          </div>
+          <ul className="mt-8 divide-y divide-border border-y border-border">
+            {courses.map((c) => (
+              <li key={c.path}>
+                <Link to={c.path} className="group flex items-center justify-between gap-4 py-5">
+                  <span>
+                    <span className="block text-title font-semibold text-foreground">{c.name}</span>
+                    <span className="mt-1 block text-label text-muted-foreground">{c.line}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 font-bold tabular-nums text-foreground">
+                    <bdi dir="ltr">₪{c.price.toLocaleString("he-IL")}</bdi>
+                    <ArrowLeft size={16} aria-hidden className="text-accent transition-transform group-hover:-translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </article>
       </Reveal>
     </div>

@@ -67,13 +67,13 @@ const SharedLayout = () => {
           The home page leads with accompaniment and shows both products, and
           the course page carries its own price bar, so skip it there — and
           never cross-sell the ₪950 course inside a lead funnel (1:1
-          accompaniment, mortgage) or on a 1:1-offer article
+          accompaniment) or on a 1:1-offer article
           (useSuppressStickyCta). */}
       <StickyCTA
         label="המדריך המעשי לרכישת דירה · קורס דיגיטלי, גישה מיידית"
         ctaLabel="לפרטים ולרכישה"
         ctaHref="/course#pricing"
-        hideOn={["/", "/contact", "/course", "/premium", "/mortgage"]}
+        hideOn={["/", "/contact", "/course", "/premium"]}
       />
       {/* Both dialogs share one slot (see lib/popupCoordinator): the webinar
           goes first, the free-lesson offer only to visitors who stick around. */}
