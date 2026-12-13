@@ -1,46 +1,43 @@
-import Hero from "@/components/Hero";
-import TopicMarquee from "@/components/home/TopicMarquee";
-import Manifesto from "@/components/home/Manifesto";
-import DealStory from "@/components/home/DealStory";
+import HomeHero from "@/components/home/HomeHero";
+import ProductTiles from "@/components/home/ProductTiles";
 import ProofSection from "@/components/home/ProofSection";
-import { PathChooser } from "@/components/home/PathChooser";
-import About from "@/components/About";
-import BigCTA from "@/components/BigCTA";
+import DealStory from "@/components/home/DealStory";
 import DealLedger from "@/components/home/DealLedger";
-import Footer from "@/components/Footer";
+import CostCheckSection from "@/components/home/CostCheckSection";
+import About from "@/components/About";
+import LeadSection from "@/components/premium/LeadSection";
 import SEOHead, { organizationSchema, websiteSchema } from "@/components/SEOHead";
 
 /**
- * Homepage — a course-first decision page, told as a scroll story:
- * the promise (Hero: don't overpay, with a live cost check beside it) → the syllabus drifting past (TopicMarquee) → the thesis, lit
- * word by word (Manifesto) → the thesis played out on one apartment
- * (DealStory: a pinned stage where the scroll drives the deal — asking
- * price, market check, three numbers, signature) → the choice
- * (PathChooser: digital course or premium 1:1) → proof, dealt as a stack
- * (ProofSection) → people (About) → ask (BigCTA opens up + form).
- * Scroll primitives live in components/v2/scroll (docs/SCROLL-MOTION.md).
+ * Home — two products and the case for them: the statement and the proof
+ * numbers (HomeHero) → ליווי משקיעים and the course (ProductTiles) →
+ * clients (ProofSection, DealLedger) → the method played out on one
+ * apartment (DealStory, the page's one scroll effect) → a working
+ * calculator (CostCheckSection) → the founders (About) → the form
+ * (LeadSection, the same form as /premium).
  */
 const Index = () => {
   return (
     <>
       <SEOHead
-        title="קרנף נדל״ן | קורס נדל״ן דיגיטלי וליווי משקיעים 1:1"
-        description="שני מסלולים לדירה הבאה שלכם: קורס דיגיטלי לרכישת דירה חכמה, מהתקציב ועד החתימה (גישה מיידית) — או ליווי משקיעים פרימיום 1:1 עד חתימה על נכס. מבוסס נתונים, לא תחושות."
+        title="קרנף נדל״ן | ליווי משקיעים וקורס דיגיטלי לרכישת דירה"
+        description="קרנף נדל״ן: ליווי משקיעים אישי 1:1 עד החתימה על נכס, וקורס דיגיטלי לרכישת דירה, מהתקציב ועד החוזה. קונים נדל״ן לפי מספרים, לא לפי תחושות."
         path="/"
-        keywords="רכישת דירה ראשונה, קורס נדל״ן, קורס נדל״ן דיגיטלי, השקעות נדל״ן, ליווי משקיעים, ליווי רוכשי דירות, ניתוח עסקאות, קרנף נדל״ן, קניית דירה, משכנתא"
+        keywords="קרנף נדל״ן, ליווי משקיעים, רכישת דירה, רכישת דירה ראשונה, קורס רכישת דירה, קורס נדל״ן דיגיטלי, השקעות נדל״ן, ניתוח עסקאות"
         jsonLd={[organizationSchema, websiteSchema]}
       />
       <div id="top" className="relative">
-        <Hero />
-        <TopicMarquee />
-        <Manifesto />
-        <DealStory />
-        <PathChooser />
+        <HomeHero />
+        <ProductTiles />
         <ProofSection />
         <DealLedger />
+        <DealStory />
+        <CostCheckSection />
         <About />
-        <BigCTA />
-        <Footer />
+        <LeadSection
+          title="רוצים מישהו בצד שלכם בעסקה הבאה?"
+          body="השאירו שם וטלפון, ומלווה משקיעים מהצוות יחזור אליכם לשיחת היכרות קצרה, ללא עלות וללא התחייבות."
+        />
       </div>
     </>
   );

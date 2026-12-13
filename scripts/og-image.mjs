@@ -26,15 +26,15 @@ const html = `<!doctype html>
 body { width: 1200px; height: 630px; background: #fff; color: #1d1d1f; font-family: Sans; padding: 72px 88px; display: flex; flex-direction: column; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 30px; }
 .brand img { width: 64px; height: 64px; object-fit: contain; }
-h1 { font-weight: 700; font-size: 104px; line-height: 1.05; }
+h1 { font-weight: 700; font-size: 96px; line-height: 1.08; }
 h1 em { font-style: normal; color: hsl(24 90% 42%); }
 .foot { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #d2d2d7; padding-top: 24px; font-size: 26px; color: #6e6e73; }
-.foot b { color: hsl(215 26% 23%); }
+.foot b { color: #1d1d1f; }
 .url { direction: ltr; font-weight: 600; }
 </style></head><body>
 <div class="brand"><img src="data:image/png;base64,${logo}" alt="">קרנף נדל״ן</div>
-<h1>לקנות דירה בלי לשלם <em>יותר מדי.</em></h1>
-<div class="foot"><span>המדריך המעשי לרכישת דירה · <b>מחשבונים חינם</b></span><span class="url">www.karnafnadlan.com</span></div>
+<h1>נדל״ן קונים לפי מספרים. <em>לא לפי תחושות.</em></h1>
+<div class="foot"><span>ליווי משקיעים · <b>הקורס הדיגיטלי לרכישת דירה</b></span><span class="url">www.karnafnadlan.com</span></div>
 </body></html>`;
 
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});

@@ -25,7 +25,7 @@ export const StickyCTA = ({
   const [visible, setVisible] = useState(false);
   const pathname = useShellPathname();
   const suppressed = useStickyCtaSuppressed();
-  const hidden = suppressed || hideOn.some((p) => pathname.startsWith(p));
+  const hidden = suppressed || hideOn.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
   // On /premium this opens the human line, not the bot.
   const whatsappHref = useWhatsAppLink("course");
 

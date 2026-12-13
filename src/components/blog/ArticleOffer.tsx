@@ -21,7 +21,7 @@ type OfferKind = Article["offer"];
 
 const DESTINATION: Record<OfferKind, string> = {
   course: "/course",
-  premium: "/premium#contact",
+  premium: "/premium#lead-form",
 };
 
 /** Compact card set between the article's second and third sections. */

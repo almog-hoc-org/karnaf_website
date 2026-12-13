@@ -32,3 +32,9 @@ export const YEARS_EXPERIENCE_LABEL = "שנות ניסיון בשוק";
 /** Deals accompanied — owner-confirmed wording (2026-09-29): a qualitative
  *  "dozens", not a number, until an exact count is published. */
 export const DEALS_ACCOMPANIED_LABEL = "עשרות עסקאות";
+
+/** Community across the company's channels — the owner's own figure
+ *  ("קהילת קרנף נדל״ן צמחה לכ-25,000 חברים", his Schooler bio). */
+export const COMMUNITY_SIZE = 25000;
+export const COMMUNITY_SIZE_STAT = COMMUNITY_SIZE.toLocaleString("he-IL");
+export const COMMUNITY_SIZE_LABEL = "חברים בקהילה";
