@@ -175,7 +175,7 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
             : "sticky top-0 flex h-[100svh] flex-col items-center justify-center gap-5 px-5"
         }
       >
-        <h2 id="build-title" className="text-balance text-[1.6rem] font-bold leading-tight text-[hsl(217_42%_18%)] sm:text-[2rem]">
+        <h2 id="build-title" className="text-balance text-title font-bold leading-tight text-[hsl(217_42%_18%)] sm:text-heading">
           הכול מתחיל בשיחה אחת
         </h2>
 
@@ -266,10 +266,10 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
 
 const Caption = ({ stage }: { stage: Stage }) => (
   <div className="text-center">
-    <span className="inline-block rounded-full bg-[hsl(150_32%_93%)] px-3 py-1 text-[0.82rem] font-semibold text-[hsl(152_45%_22%)]">
+    <span className="inline-block rounded-full bg-[hsl(150_32%_93%)] px-3 py-1 text-label font-semibold text-[hsl(152_45%_22%)]">
       {stage.now ? TAG_NOW : TAG_THEN}
     </span>
-    <h3 className="mt-2.5 text-[1.22rem] text-[hsl(217_42%_18%)]">{stage.title}</h3>
+    <h3 className="mt-2.5 text-lead text-[hsl(217_42%_18%)]">{stage.title}</h3>
     <p className="mt-1.5 text-pretty leading-[1.7] text-[hsl(215_14%_40%)]">{stage.body}</p>
   </div>
 );

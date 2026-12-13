@@ -32,8 +32,8 @@ const DealLedger = ({ className = "" }: { className?: string }) => {
     <section className={`py-section-md bg-background ${className}`}>
       <div className="container mx-auto px-5 md:px-6 max-w-5xl">
         <Reveal>
-          <h2 className="text-display-md text-foreground mb-3">עסקאות שנחתמו</h2>
-          <p className="text-body-lg text-muted-foreground leading-relaxed max-w-2xl mb-8">
+          <h2 className="text-heading text-foreground mb-3">עסקאות שנחתמו</h2>
+          <p className="text-lead text-muted-foreground leading-relaxed max-w-2xl mb-8">
             המחיר שביקשו והמחיר שנחתם, מתוך החוזים. מתפרסם באישור הרוכשים, בלי פרטים מזהים.
           </p>
         </Reveal>
@@ -41,7 +41,7 @@ const DealLedger = ({ className = "" }: { className?: string }) => {
           <div className="overflow-x-auto rounded-3xl border border-border bg-card" tabIndex={0} role="region" aria-label="עסקאות שנחתמו">
             <table className="w-full min-w-[36rem] text-right">
               <thead>
-                <tr className="border-b border-border text-sm text-muted-foreground">
+                <tr className="border-b border-border text-label text-muted-foreground">
                   <th scope="col" className="px-5 py-4 font-semibold">הדירה</th>
                   <th scope="col" className="px-5 py-4 font-semibold">מחיר מבוקש</th>
                   <th scope="col" className="px-5 py-4 font-semibold">מחיר בחוזה</th>
@@ -57,7 +57,7 @@ const DealLedger = ({ className = "" }: { className?: string }) => {
                         <span className="block font-bold text-foreground whitespace-nowrap">
                           {d.rooms} חדרים, {d.city}
                         </span>
-                        <span className="text-sm text-muted-foreground">
+                        <span className="text-label text-muted-foreground">
                           {monthLabel(d.signed)} · {trackLabel(d.track)}
                         </span>
                       </th>
@@ -67,11 +67,11 @@ const DealLedger = ({ className = "" }: { className?: string }) => {
                       <td className="px-5 py-4 font-bold text-foreground">
                         <Money n={d.paid} />
                       </td>
-                      <td className="px-5 py-4 font-black text-foreground whitespace-nowrap">
+                      <td className="px-5 py-4 font-bold text-foreground whitespace-nowrap">
                         {gap > 0 ? (
                           <>
                             <Money n={gap} />{" "}
-                            <span className="text-sm font-semibold text-muted-foreground">
+                            <span className="text-label font-semibold text-muted-foreground">
                               (<bdi dir="ltr">{formatPercent((gap / d.asking) * 100, 1)}</bdi>)
                             </span>
                           </>

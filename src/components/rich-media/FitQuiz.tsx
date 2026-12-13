@@ -236,10 +236,10 @@ const FitQuiz = () => {
             exit={{ opacity: 0, x: -30 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-sm text-muted-foreground mb-2">
+            <p className="text-label text-muted-foreground mb-2">
               שאלה {step + 1} מתוך {questions.length}
             </p>
-            <h3 className="text-xl font-bold text-foreground mb-6">
+            <h3 className="text-title font-bold text-foreground mb-6">
               {questions[step].label}
             </h3>
             <div className="grid gap-3">
@@ -274,13 +274,13 @@ const FitQuiz = () => {
 
             <div>
               <p
-                className={`text-5xl font-black tabular-nums ${
+                className={`text-display font-bold tabular-nums ${
                   isLowFit ? "text-muted-foreground" : "text-accent"
                 }`}
               >
                 {displayScore}%
               </p>
-              <p className="text-foreground font-bold text-lg mt-2">
+              <p className="text-foreground font-bold text-lead mt-2">
                 {isLowFit ? "כנראה שעוד מוקדם" : "התאמה לקורס"}
               </p>
             </div>
@@ -304,7 +304,7 @@ const FitQuiz = () => {
                     href={chatLink("course-fit")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-2"
+                    className="inline-flex items-center gap-1.5 text-label text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-2"
                   >
                     <MessageCircle size={14} />
                     בכל זאת יש לכם שאלה? וואטסאפ
@@ -317,7 +317,7 @@ const FitQuiz = () => {
                   {result.insight}
                 </p>
                 {result.note && (
-                  <p className="text-sm font-bold text-foreground max-w-md mx-auto">
+                  <p className="text-label font-bold text-foreground max-w-md mx-auto">
                     {result.note}
                   </p>
                 )}
@@ -333,7 +333,7 @@ const FitQuiz = () => {
                       gaBeginCheckout("quiz");
                     }}
                   >
-                    <Button className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 py-6 text-base active:scale-[0.98] transition-transform">
+                    <Button className="group w-full sm:w-auto bg-accent hover:bg-accent-hover text-accent-foreground font-bold gap-2 rounded-full px-8 py-6 text-body active:scale-[0.98] transition-transform">
                       מתחילים עכשיו · גישה מיידית
                       <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                     </Button>
@@ -342,7 +342,7 @@ const FitQuiz = () => {
                     href={chatLink("course-fit")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-2"
+                    className="inline-flex items-center gap-1.5 text-label text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-2"
                   >
                     <MessageCircle size={14} />
                     יש שאלה קודם? וואטסאפ

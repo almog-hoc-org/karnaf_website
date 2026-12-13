@@ -185,7 +185,7 @@ const Marker = ({
     <motion.div aria-hidden className="absolute inset-0 pointer-events-none" style={{ x, opacity }}>
       <span className={`absolute top-1/2 -right-1.5 w-3 h-3 -mt-1.5 rounded-full ring-2 ring-background ${dot}`} />
       <motion.span
-        className={`absolute right-0 translate-x-1/2 whitespace-nowrap text-[11px] md:text-xs font-bold ${
+        className={`absolute right-0 translate-x-1/2 whitespace-nowrap text-label font-bold ${
           side === "above" ? "bottom-[calc(50%+10px)]" : "top-[calc(50%+10px)]"
         } ${tone === "accent" ? "text-accent" : "text-muted-foreground"}`}
         style={{ opacity: labelOpacity }}
@@ -206,7 +206,7 @@ const PriceTrack = ({ t, stage }: { t: ReturnType<typeof useTrack> | ReturnType<
       style={{ right: `${pct(MARKET)}%`, width: `${pct(ASKING) - pct(MARKET)}%`, scaleX: t.gapScale }}
     />
     <motion.span
-      className="absolute bottom-[calc(50%+10px)] whitespace-nowrap text-[11px] md:text-xs font-black text-accent translate-x-1/2"
+      className="absolute bottom-[calc(50%+10px)] whitespace-nowrap text-label font-bold text-accent translate-x-1/2"
       style={{ right: `${(pct(MARKET) + pct(ASKING)) / 2}%`, opacity: t.gapLabelO }}
     >
       {stage >= 3 ? (
@@ -222,7 +222,7 @@ const PriceTrack = ({ t, stage }: { t: ReturnType<typeof useTrack> | ReturnType<
       style={{ right: `${pct(CEILING)}%`, opacity: t.ceilO }}
     />
     <motion.span
-      className="absolute top-[calc(50%+10px)] translate-x-1/2 text-[11px] md:text-xs font-semibold text-muted-foreground"
+      className="absolute top-[calc(50%+10px)] translate-x-1/2 text-label font-semibold text-muted-foreground"
       style={{ right: `${pct(CEILING)}%`, opacity: t.ceilO }}
     >
       תקרה
@@ -236,7 +236,7 @@ const PriceTrack = ({ t, stage }: { t: ReturnType<typeof useTrack> | ReturnType<
       style={{ right: `${pct(SIGNED)}%`, opacity: t.signedO }}
     />
     <motion.span
-      className="absolute top-[calc(50%+14px)] translate-x-1/2 whitespace-nowrap text-[11px] md:text-xs font-black text-accent"
+      className="absolute top-[calc(50%+14px)] translate-x-1/2 whitespace-nowrap text-label font-bold text-accent"
       style={{ right: `${pct(SIGNED)}%`, opacity: t.signedO }}
     >
       נחתם
@@ -248,8 +248,8 @@ const PriceTrack = ({ t, stage }: { t: ReturnType<typeof useTrack> | ReturnType<
 
 const LedgerRow = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="flex items-center justify-between gap-4 py-1 md:py-2">
-    <dt className="text-sm text-muted-foreground">{label}</dt>
-    <dd className="font-black h-8 flex items-center text-lg md:text-xl">{children}</dd>
+    <dt className="text-label text-muted-foreground">{label}</dt>
+    <dd className="font-bold h-8 flex items-center text-lead md:text-title">{children}</dd>
   </div>
 );
 
@@ -268,7 +268,7 @@ const StageBody = ({ stage, still }: { stage: number; still: boolean }) => {
           <TriangleAlert size={16} className="text-accent shrink-0" aria-hidden />
           ״המחיר נראה הגיוני.״
         </p>
-        <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+        <p className="text-label text-muted-foreground mt-1.5 leading-relaxed">
           לעומת מה? בלי עסקאות להשוות אליהן, כל מחיר נראה סביר.
         </p>
       </div>
@@ -277,12 +277,12 @@ const StageBody = ({ stage, still }: { stage: number; still: boolean }) => {
   if (stage === 1)
     return (
       <div>
-        <p className="text-xs font-semibold text-muted-foreground mb-1.5">
+        <p className="text-label font-semibold text-muted-foreground mb-1.5">
           {COMPS.length} עסקאות שנסגרו באותו רחוב
         </p>
         <ul className="space-y-1">
           {COMPS.map((c, i) => (
-            <motion.li key={c.what} {...row(i)} className="flex items-baseline justify-between gap-3 text-sm">
+            <motion.li key={c.what} {...row(i)} className="flex items-baseline justify-between gap-3 text-label">
               <span className="truncate">
                 {c.what}
                 <span className="hidden md:inline text-muted-foreground"> · {c.when}</span>
@@ -297,7 +297,7 @@ const StageBody = ({ stage, still }: { stage: number; still: boolean }) => {
   if (stage === 2)
     return (
       <div>
-        <p className="text-xs font-semibold text-muted-foreground mb-2">שלושת המספרים שלכם — לפני השיחה</p>
+        <p className="text-label font-semibold text-muted-foreground mb-2">שלושת המספרים שלכם — לפני השיחה</p>
         <dl className="grid grid-cols-3 gap-2 text-center">
           {[
             { k: "פתיחה", v: OPENING },
@@ -305,14 +305,14 @@ const StageBody = ({ stage, still }: { stage: number; still: boolean }) => {
             { k: "תקרה", v: CEILING },
           ].map((n, i) => (
             <motion.div key={n.k} {...row(i)} className={`rounded-xl px-1 py-2 ${n.k === "יעד" ? "bg-accent/15" : "bg-secondary"}`}>
-              <dt className="text-xs text-muted-foreground">{n.k}</dt>
-              <dd className="font-black text-sm md:text-base">
+              <dt className="text-label text-muted-foreground">{n.k}</dt>
+              <dd className="font-bold text-label md:text-body">
                 <Price n={n.v} />
               </dd>
             </motion.div>
           ))}
         </dl>
-        <motion.p {...row(3)} className="mt-2 text-sm">
+        <motion.p {...row(3)} className="mt-2 text-label">
           <span className="font-bold">המוכר: </span>
           <Price n={COUNTER} className="font-bold" />
           <span className="text-muted-foreground"> — מעל התקרה. מחזיקים.</span>
@@ -322,16 +322,16 @@ const StageBody = ({ stage, still }: { stage: number; still: boolean }) => {
 
   return (
     <div className="rounded-2xl bg-[hsl(var(--ink))] text-white p-3.5 md:p-5">
-      <p className="text-eyebrow text-white/60 flex items-center gap-2">
+      <p className="text-label text-white/60 flex items-center gap-2">
         <Check size={14} className="text-accent" aria-hidden />
         נחתם · במחיר היעד
       </p>
-      <p className="font-black leading-none mt-2 text-3xl md:text-4xl">
+      <p className="font-bold leading-none mt-2 text-heading">
         <Price n={SIGNED} />
       </p>
       <motion.p
         {...row(1)}
-        className="mt-3 inline-block rounded-full bg-accent text-accent-foreground px-3 py-1 text-sm font-bold"
+        className="mt-3 inline-block rounded-full bg-accent text-accent-foreground px-3 py-1 text-label font-bold"
       >
         <Price n={GAP} /> מתחת למבוקש
       </motion.p>
@@ -365,15 +365,15 @@ const DealCard = ({
     <div className="relative rounded-3xl bg-background text-foreground border border-border shadow-depth-4 overflow-hidden">
       <div className="p-4 md:p-6">
         <div className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-eyebrow text-muted-foreground font-bold">
+          <span className="inline-flex items-center gap-2 text-label text-muted-foreground font-bold">
             <FolderOpen size={14} aria-hidden />
             תיק עסקה
           </span>
-          <span className="text-[0.7rem] font-semibold text-muted-foreground border border-dashed border-muted-foreground/50 rounded-full px-2.5 py-0.5">
+          <span className="text-label font-semibold text-muted-foreground border border-dashed border-muted-foreground/50 rounded-full px-2.5 py-0.5">
             דוגמה להמחשה
           </span>
         </div>
-        <p className="font-bold mt-1 md:mt-2 text-base md:text-lg">דירת 4 חדרים · 95 מ״ר · קומה 3</p>
+        <p className="font-bold mt-1 md:mt-2 text-body md:text-lead">דירת 4 חדרים · 95 מ״ר · קומה 3</p>
 
         <dl className="border-y border-border divide-y divide-border my-2.5 md:my-4">
           <LedgerRow label="מחיר מבוקש">
@@ -414,7 +414,7 @@ const DealCard = ({
                     transition={fade}
                     className="absolute inset-0 flex items-center justify-end"
                   >
-                    <span className="inline-flex items-center justify-center w-full h-7 rounded-lg border-2 border-dashed border-accent/70 text-accent text-base">
+                    <span className="inline-flex items-center justify-center w-full h-7 rounded-lg border-2 border-dashed border-accent/70 text-accent text-body">
                       ?
                     </span>
                   </motion.span>
@@ -456,7 +456,7 @@ const DealCard = ({
                 <motion.span className="block h-full bg-accent origin-right" style={{ scaleX: rail[i] }} />
               </span>
               <span
-                className={`text-xs font-semibold transition-colors ${
+                className={`text-label font-semibold transition-colors ${
                   i === stage ? "text-foreground" : "text-muted-foreground"
                 }`}
               >
@@ -484,13 +484,13 @@ const Beat = ({ i, still, finalCta }: { i: number; still: boolean; finalCta?: Re
       transition={{ duration: still ? 0 : 0.5, ease }}
     >
       <div aria-hidden>
-      <div className="text-accent text-xs md:text-sm font-bold tabular-nums mb-2 md:mb-3">
+      <div className="text-accent text-label font-bold tabular-nums mb-2 md:mb-3">
         0{i + 1} · {beat.stage}
       </div>
-      <h3 className="text-[1.6rem] leading-[1.15] md:text-display-md text-white mb-2 md:mb-4 font-serif font-bold">
+      <h3 className="text-title leading-[1.15] md:text-heading text-white mb-2 md:mb-4 font-bold">
         {beat.lead} <span className="text-accent">{beat.accent}</span>
       </h3>
-      <p className="text-[0.95rem] md:text-body-lg text-white/70 leading-[1.7] md:leading-[1.85] max-w-[46ch] [@media(max-height:700px)]:hidden">
+      <p className="text-body md:text-lead text-white/70 leading-[1.7] md:leading-[1.85] max-w-[46ch] [@media(max-height:700px)]:hidden">
         {beat.body}
       </p>
       {beat.lessons.length > 0 && (
@@ -499,9 +499,9 @@ const Beat = ({ i, still, finalCta }: { i: number; still: boolean; finalCta?: Re
             last ? "hidden md:flex" : "[@media(max-height:760px)]:hidden md:flex"
           }`}
         >
-          <span className="text-xs text-white/70 font-semibold">בקורס:</span>
+          <span className="text-label text-white/70 font-semibold">בקורס:</span>
           {beat.lessons.map((m) => (
-            <span key={m} className="shrink-0 text-xs text-white/80 border border-white/15 rounded-full px-2.5 md:px-3 py-0.5 md:py-1">
+            <span key={m} className="shrink-0 text-label text-white/80 border border-white/15 rounded-full px-2.5 md:px-3 py-0.5 md:py-1">
               {m}
             </span>
           ))}
@@ -590,9 +590,9 @@ const DealStory = ({
           <SplitReveal
             text={title}
             highlight={highlight}
-            className="text-display-md md:text-display-lg text-white mb-5"
+            className="text-heading text-white mb-5"
           />
-          <p className="text-body-lg text-white/70 leading-relaxed max-w-[60ch]">
+          <p className="text-lead text-white/70 leading-relaxed max-w-[60ch]">
             {intro}
           </p>
         </div>
@@ -648,7 +648,7 @@ const DealStory = ({
       </div>
 
       <div className="relative container mx-auto px-5 md:px-6 max-w-6xl pb-section-md">
-        <p className="text-xs text-white/70">
+        <p className="text-label text-white/70">
           המספרים בדוגמה להמחשה בלבד ואינם תוצאה של לקוח. שמות השיעורים — מתוך הסילבוס של הקורס.
         </p>
       </div>

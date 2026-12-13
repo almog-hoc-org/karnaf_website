@@ -22,7 +22,7 @@ const percent = (n: number) => formatPercent(n, 1);
  * functions the calculator runs.
  */
 const Example = ({ preview }: { preview: ToolPreview }) => (
-  <p className="mb-5 rounded-2xl bg-secondary/60 px-4 py-3 text-sm leading-relaxed text-foreground/80">
+  <p className="mb-5 rounded-2xl bg-secondary/60 px-4 py-3 text-label leading-relaxed text-foreground/80">
     <span className="font-semibold text-muted-foreground">לדוגמה: </span>
     {preview.given.map((part, i) =>
       typeof part === "number" ? (
@@ -35,7 +35,7 @@ const Example = ({ preview }: { preview: ToolPreview }) => (
     )}
     <span className="mt-1 block text-foreground">
       {preview.label}{" "}
-      <strong className="text-base font-black tabular-nums">
+      <strong className="text-body font-bold tabular-nums">
         {preview.unit === "percent" && "כ-"}
         <Range low={preview.low} high={preview.high} format={preview.unit === "ils" ? formatILS : percent} />
       </strong>
@@ -48,11 +48,11 @@ const ToolCard = ({ tool }: { tool: ToolEntry }) => {
   const preview = TOOL_PREVIEWS[tool.slug];
   const body = (
     <>
-      {tool.external && <p className="text-xs font-bold text-accent mb-1.5">קרנף אנליסט</p>}
-      <h2 className="text-xl md:text-2xl text-foreground leading-snug mb-2">{tool.title}</h2>
-      <p className="text-[0.9375rem] text-muted-foreground leading-relaxed mb-5">{tool.description}</p>
+      {tool.external && <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט</p>}
+      <h2 className="text-title text-foreground leading-snug mb-2">{tool.title}</h2>
+      <p className="text-body text-muted-foreground leading-relaxed mb-5">{tool.description}</p>
       {preview && <Example preview={preview} />}
-      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+      <span className="mt-auto inline-flex items-center gap-1.5 text-label font-bold text-primary">
         {tool.external ? (
           <>
             לכלי באנליסט
@@ -121,7 +121,7 @@ const ToolsPage = () => (
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-xs text-muted-foreground leading-relaxed">
+        <p className="mt-6 text-label text-muted-foreground leading-relaxed">
           הכלים נותנים תמונה ראשונה ואינם ייעוץ מס, ייעוץ משכנתא או שמאות. כלי קרנף אנליסט נפתחים
           באתר analyst.karnafnadlan.com.
         </p>

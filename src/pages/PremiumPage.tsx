@@ -204,7 +204,7 @@ const InvestorForm = () => {
         role="status"
       >
         <CheckCircle className="w-14 h-14 text-accent" aria-hidden />
-        <p className="font-serif text-white text-xl font-bold">קיבלנו — תודה!</p>
+        <p className="text-white text-title font-bold">קיבלנו — תודה!</p>
         <p className="text-white/70">נחזור אליכם לתיאום שיחת היכרות — ללא התחייבות.</p>
       </motion.div>
     );
@@ -276,7 +276,7 @@ const InvestorForm = () => {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold h-14 text-lg gap-2 rounded-full"
+        className="w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold h-14 text-lead gap-2 rounded-full"
       >
         {isSubmitting ? (
           <span className="w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" aria-label="שולח" />
@@ -287,7 +287,7 @@ const InvestorForm = () => {
           </>
         )}
       </Button>
-      <p className="text-center text-sm text-white/60 leading-relaxed">
+      <p className="text-center text-label text-white/60 leading-relaxed">
         ללא עלות וללא התחייבות · חוזרים תוך 24 שעות
         <br />
         ההון העצמי עוזר לאנליסט להגיע לשיחה מוכן.
@@ -315,10 +315,10 @@ const LeadCapture = ({
           <SplitReveal
             text={title}
             highlight={accent}
-            className="text-display-md md:text-display-lg text-white leading-[1.02] mb-5"
+            className="text-heading text-white leading-[1.02] mb-5"
           />
           <Reveal delay={0.08}>
-            <p className="text-body-lg leading-[1.9] mb-8" style={{ color: "hsl(36 33% 95% / 0.78)" }}>
+            <p className="text-lead leading-[1.9] mb-8" style={{ color: "hsl(0 0% 100% / 0.78)" }}>
               {body}
             </p>
           </Reveal>
@@ -364,7 +364,7 @@ const LeadCapture = ({
 /** Track label on every story — accompaniment results are never read as course results. */
 const TrackTag = ({ dark = false }: { dark?: boolean }) => (
   <span
-    className={`inline-block text-eyebrow border rounded-full px-3 py-1 ${
+    className={`inline-block text-label border rounded-full px-3 py-1 ${
       dark ? "border-white/20 text-white/70" : "border-border text-muted-foreground"
     }`}
   >
@@ -377,7 +377,7 @@ const StoryCard = ({ t }: { t: Testimonial }) => (
     <div className="flex items-center justify-between gap-3 mb-4">
       <TrackTag />
       {t.metric && (
-        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary whitespace-nowrap">
+        <span className="text-label font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary whitespace-nowrap">
           {t.metric}
         </span>
       )}
@@ -385,7 +385,7 @@ const StoryCard = ({ t }: { t: Testimonial }) => (
     <blockquote className="text-foreground leading-[1.8] flex-1">״{t.quote}״</blockquote>
     <figcaption className="mt-5 pt-4 border-t border-border">
       <span className="font-bold text-foreground block">{t.name}</span>
-      <span className="text-sm text-muted-foreground">{t.role}</span>
+      <span className="text-label text-muted-foreground">{t.role}</span>
     </figcaption>
   </figure>
 );
@@ -419,7 +419,7 @@ const PremiumPage = () => {
             <a href="#contact" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
+                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
               >
                 לתיאום שיחת היכרות
                 <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
@@ -439,7 +439,7 @@ const PremiumPage = () => {
         footnote="שיחת היכרות ללא עלות וללא התחייבות · חוזרים תוך 24 שעות"
         aside={
           <div className="hidden lg:block rounded-3xl border border-border bg-card p-7 shadow-depth-2">
-            <p className="font-serif text-xl font-bold text-foreground mb-5">מי יושב סביב השולחן</p>
+            <p className="text-title font-bold text-foreground mb-5">מי יושב סביב השולחן</p>
             <ul className="space-y-3 mb-5">
               {table.map((row) => (
                 <li
@@ -447,14 +447,14 @@ const PremiumPage = () => {
                   className="flex items-baseline justify-between gap-4 pb-3 border-b border-border"
                 >
                   <span className="font-bold text-foreground">{row.who}</span>
-                  <span className="text-sm text-muted-foreground">{row.wants}</span>
+                  <span className="text-label text-muted-foreground">{row.wants}</span>
                 </li>
               ))}
             </ul>
-            <p className="font-black text-lg leading-tight text-foreground">
+            <p className="font-bold text-lead leading-tight text-foreground">
               <span className="text-accent">אנחנו</span> — בצד שלכם.
             </p>
-            <p className="text-sm text-muted-foreground mt-1">בלי עמלה מיזם ובלי אינטרס בעסקה מסוימת.</p>
+            <p className="text-label text-muted-foreground mt-1">בלי עמלה מיזם ובלי אינטרס בעסקה מסוימת.</p>
           </div>
         }
       />
@@ -466,10 +466,10 @@ const PremiumPage = () => {
             <SplitReveal
               text="הכוח עבר לקונים. רק צריך לדעת להשתמש בו."
               highlight={["לקונים."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02] mb-6"
+              className="text-heading text-foreground leading-[1.02] mb-6"
             />
             <Reveal delay={0.08}>
-              <p className="text-body-lg text-muted-foreground leading-[1.9] max-w-[60ch]">
+              <p className="text-lead text-muted-foreground leading-[1.9] max-w-[60ch]">
                 הרבה דירות חדשות מחכות לקונים והמחירים התקררו — על הנייר, זה שוק של
                 קונים. בפועל, היתרון הולך למי שיודע לקרוא עסקה. אלה המקומות שבהם הוא
                 הולך לאיבוד:
@@ -484,11 +484,11 @@ const PremiumPage = () => {
                   delay={(i % 2) * 0.08}
                   className="h-full border-t border-primary/15 pt-6 pb-10 grid grid-cols-[3rem_minmax(0,1fr)] gap-4"
                 >
-                  <span className="text-sm font-bold text-accent tabular-nums pt-1">
+                  <span className="text-label font-bold text-accent tabular-nums pt-1">
                     {trap.num}
                   </span>
                   <div>
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
+                    <h3 className="text-title font-bold text-foreground mb-2 leading-snug">
                       {trap.title}
                     </h3>
                     <p className="text-muted-foreground leading-[1.85]">{trap.body}</p>
@@ -518,10 +518,10 @@ const PremiumPage = () => {
             <SplitReveal
               text="מהשיחה הראשונה ועד החתימה."
               highlight={["החתימה."]}
-              className="text-display-md md:text-display-lg text-white leading-[1.02] mb-6"
+              className="text-heading text-white leading-[1.02] mb-6"
             />
             <Reveal delay={0.08}>
-              <p className="text-body-lg leading-[1.9]" style={{ color: "hsl(36 33% 95% / 0.78)" }}>
+              <p className="text-lead leading-[1.9]" style={{ color: "hsl(0 0% 100% / 0.78)" }}>
                 לא קורס ולא ייעוץ כללי: אנליסט אחד שמכיר אתכם ואת המספרים שלכם,
                 ועובר איתכם עסקה אמיתית — שלב אחרי שלב.
               </p>
@@ -538,7 +538,7 @@ const PremiumPage = () => {
             <SplitReveal
               text="הם הגיעו לבד. יצאו עם דירה."
               highlight={["עם", "דירה."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
 
@@ -548,16 +548,16 @@ const PremiumPage = () => {
                 <div className="flex flex-col">
                   <TrackTag dark />
                   {featuredStory.metric && (
-                    <p className="text-accent font-black text-3xl md:text-5xl tabular-nums leading-[1.05] tracking-[-0.02em] mt-6">
+                    <p className="text-accent font-bold text-display tabular-nums leading-[1.05] mt-6">
                       {featuredStory.metric}
                     </p>
                   )}
                   <figcaption className="mt-auto pt-6 md:pt-10 border-t border-white/15">
                     <span className="font-bold block">{featuredStory.name}</span>
-                    <span className="text-sm text-white/65">{featuredStory.role}</span>
+                    <span className="text-label text-white/65">{featuredStory.role}</span>
                   </figcaption>
                 </div>
-                <blockquote className="text-lg md:text-2xl leading-[1.7] md:leading-[1.6] font-medium self-center">
+                <blockquote className="text-lead md:text-title leading-[1.7] md:leading-[1.6] font-normal self-center">
                   <Quote size={22} className="text-white/30 mb-3" aria-hidden />
                   {featuredStory.quote}
                 </blockquote>
@@ -580,7 +580,7 @@ const PremiumPage = () => {
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
             <Reveal>
-              <h2 className="text-display-sm md:text-display-md text-foreground mb-6">למי הליווי מתאים</h2>
+              <h2 className="text-heading text-foreground mb-6">למי הליווי מתאים</h2>
               <ul className="space-y-4 mb-9">
                 {fitFor.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-foreground leading-relaxed">
@@ -591,7 +591,7 @@ const PremiumPage = () => {
                   </li>
                 ))}
               </ul>
-              <p className="text-eyebrow text-muted-foreground mb-3">ולמי לא</p>
+              <p className="text-label text-muted-foreground mb-3">ולמי לא</p>
               <ul className="space-y-3">
                 {notFor.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
@@ -605,7 +605,7 @@ const PremiumPage = () => {
             </Reveal>
             <Reveal delay={0.1}>
               <div className="flex flex-col rounded-3xl border border-border bg-background p-7 md:p-9 shadow-depth-2">
-                <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-tight mb-4">
+                <h3 className="text-heading font-bold text-foreground leading-tight mb-4">
                   כמה זה עולה?
                 </h3>
                 <p className="text-muted-foreground leading-[1.85] mb-5">
@@ -616,7 +616,7 @@ const PremiumPage = () => {
                   אין עמלות מיזמים ואין אינטרס בעסקה מסוימת, רק בעסקה הנכונה לכם.
                 </p>
                 <a href="#contact-end" className="inline-block w-full">
-                  <Button className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full h-14 text-base gap-2">
+                  <Button className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full h-14 text-body gap-2">
                     לתיאום שיחת היכרות
                     <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                   </Button>
@@ -644,7 +644,7 @@ const PremiumPage = () => {
             </Reveal>
             <Reveal delay={0.1}>
               <Kicker className="mb-5">למה אנחנו עושים את זה</Kicker>
-              <div className="space-y-4 text-body-lg text-foreground/85 leading-[1.9]">
+              <div className="space-y-4 text-lead text-foreground/85 leading-[1.9]">
                 <p>
                   ראינו יותר מדי אנשים טובים נכנסים לעסקה הכי גדולה בחיים שלהם — לבד.
                   סומכים על תחושת בטן, על מודעה יפה, על ייעוץ כללי מהאינטרנט. ומשלמים
@@ -660,7 +660,7 @@ const PremiumPage = () => {
                   בצד שלכם — אנחנו כאן.
                 </p>
               </div>
-              <p className="mt-6 text-foreground font-bold text-lg">— איתמר ואלמוג, קרנף נדל״ן</p>
+              <p className="mt-6 text-foreground font-bold text-lead">— איתמר ואלמוג, קרנף נדל״ן</p>
             </Reveal>
           </div>
         </div>

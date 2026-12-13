@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const MUTED = { color: "hsl(36 33% 95% / 0.72)" };
+const MUTED = { color: "hsl(0 0% 100% / 0.72)" };
 
 /**
  * The dark answer box every calculator ends with — a label, the number,
@@ -22,19 +22,19 @@ export const ResultPanel = ({
   valueDir?: "ltr" | "rtl";
 }) => (
   <div className="mt-7 rounded-2xl bg-[hsl(var(--ink))] text-white p-5 md:p-6" aria-live="polite" aria-atomic="true">
-    <p className="text-sm" style={MUTED}>
+    <p className="text-label" style={MUTED}>
       {label}
     </p>
     <p
       dir={valueDir}
-      className={`text-accent font-black tabular-nums leading-tight text-right ${
-        compact ? "text-[2rem] md:text-[2.75rem]" : "text-4xl md:text-5xl"
+      className={`text-accent font-bold tabular-nums leading-tight text-right ${
+        compact ? "text-heading" : "text-display"
       }`}
     >
       {value}
     </p>
     {children && (
-      <p className="text-sm mt-1" style={MUTED}>
+      <p className="text-label mt-1" style={MUTED}>
         {children}
       </p>
     )}

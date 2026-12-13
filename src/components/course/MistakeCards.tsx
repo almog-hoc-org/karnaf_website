@@ -37,17 +37,17 @@ const MistakeCards = () => {
         {/* Card A — the big number */}
         <Arrive i={0} progress={scrollYProgress} still={still}>
           <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
-            <p className="text-eyebrow text-accent font-bold mb-4">
+            <p className="text-label text-accent font-bold mb-4">
               פער של 3% במחיר
             </p>
-            <p className="text-display-md font-sans font-black text-foreground tabular-nums leading-none mb-4">
+            <p className="text-heading font-bold text-foreground tabular-nums leading-none mb-4">
               <span className="whitespace-nowrap">
                 <bdi dir="ltr">
                   <span className="text-accent">₪</span>60,000
                 </bdi>
               </span>
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-label text-muted-foreground leading-relaxed">
               חלשים במשא ומתן? פער של 3% במחיר הדירה מוביל להבדל של
               60,000&nbsp;₪ בעסקה של 2&nbsp;מיליון. הידע הזה הוא חובה.
             </p>
@@ -57,14 +57,14 @@ const MistakeCards = () => {
         {/* Card B — the mortgage mix */}
         <Arrive i={1} progress={scrollYProgress} still={still}>
           <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
-            <p className="text-eyebrow text-accent font-bold mb-4">
+            <p className="text-label text-accent font-bold mb-4">
               תמהיל משכנתא שגוי
             </p>
-            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
+            <p className="text-title font-bold text-foreground leading-snug mb-4">
               אותו סכום, אותו בנק, תמהיל אחר — וההפרש לאורך חיי ההלוואה נמדד
               בעשרות אלפי שקלים.
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-label text-muted-foreground leading-relaxed">
               הבנק לא יתקן אתכם. זו לא העבודה שלו.
             </p>
           </article>
@@ -73,14 +73,14 @@ const MistakeCards = () => {
         {/* Card C — urban-renewal potential */}
         <Arrive i={2} progress={scrollYProgress} still={still}>
           <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
-            <p className="text-eyebrow text-accent font-bold mb-4">
+            <p className="text-label text-accent font-bold mb-4">
               פוטנציאל פינוי בינוי
             </p>
-            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
+            <p className="text-title font-bold text-foreground leading-snug mb-4">
               דירה בבניין עם פרויקט התחדשות מתקדם שווה מאות אלפי שקלים יותר —
               ומי שלא יודע לבדוק את הסטטוס, קונה (או מוכר) במחיר הלא נכון.
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-label text-muted-foreground leading-relaxed">
               את הבדיקה הזאת עושים לפני ההצעה, לא אחריה.
             </p>
           </article>
@@ -88,14 +88,14 @@ const MistakeCards = () => {
         {/* Card D — 2026's own trap: the developer financing deal */}
         <Arrive i={3} progress={scrollYProgress} still={still}>
           <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
-            <p className="text-eyebrow text-accent font-bold mb-4">
+            <p className="text-label text-accent font-bold mb-4">
               מבצע 20/80 של קבלן
             </p>
-            <p className="font-serif text-xl font-bold text-foreground leading-snug mb-4">
+            <p className="text-title font-bold text-foreground leading-snug mb-4">
               מחיר המחירון נשאר — ההנחה מסתתרת במימון. מי שלא יודע לחשב, משווה
               מחירים שאי אפשר להשוות.
             </p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-label text-muted-foreground leading-relaxed">
               לפי סקירת הכלכלן הראשי באוצר (מרץ 2026), דירה של 2&nbsp;מיליון&nbsp;₪
               במבצע 80/20 שווה בערך נוכחי כ-1.75–1.8 מיליון&nbsp;₪.
             </p>

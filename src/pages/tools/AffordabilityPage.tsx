@@ -81,7 +81,7 @@ const AffordabilityPage = () => (
             <Reveal delay={0.05}>
               <div className="rounded-3xl border border-border bg-secondary/50 p-6">
                 <p className="font-bold text-foreground mb-3">איך הבנק מחשב, לפי בנק ישראל</p>
-                <ul className="space-y-3 text-[0.9375rem] text-foreground/85 leading-relaxed list-disc pr-5">
+                <ul className="space-y-3 text-body text-foreground/85 leading-relaxed list-disc pr-5">
                   <li>
                     מימון: עד {pct(ltv.single)} מהמחיר לדירה יחידה, {pct(ltv.replacement)} למשפרי דיור ו-
                     {pct(ltv.additional)} לדירה נוספת.
@@ -102,12 +102,12 @@ const AffordabilityPage = () => (
                 rel="noopener noreferrer"
                 className="group block rounded-3xl border border-accent/40 bg-accent/5 p-6 transition-colors hover:border-accent"
               >
-                <p className="text-sm font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
+                <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
                 <p className="font-bold text-foreground leading-snug mb-2">יש תקציב. איפה הוא קונה דירה?</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-label text-muted-foreground leading-relaxed mb-3">
                   מחיר חציוני, מחיר למ״ר ועסקאות אחרונות — עיר אחר עיר, מנתוני רשות המסים.
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                <span className="inline-flex items-center gap-1.5 text-label font-bold text-primary">
                   למחירים לפי עיר
                   <ExternalLink size={14} aria-hidden />
                   <span className="sr-only">(נפתח בחלון חדש)</span>
@@ -120,7 +120,7 @@ const AffordabilityPage = () => (
                 className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground mb-1">המדריך המלא</span>
+                  <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>
                   <span className="font-bold text-foreground leading-snug">איך קונים דירה ראשונה: המדריך המלא, שלב אחר שלב</span>
                 </span>
                 <ArrowLeft size={18} aria-hidden className="shrink-0 text-primary transition-transform group-hover:-translate-x-1" />

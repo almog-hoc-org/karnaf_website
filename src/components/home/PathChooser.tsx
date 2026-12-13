@@ -57,9 +57,9 @@ export const PathChooser = () => {
           <div className="text-center mb-12 lg:mb-16">
             <SplitReveal
               text="איך תרצו להגיע לדירה?"
-              className="text-display-md md:text-display-lg text-foreground mb-4"
+              className="text-heading text-foreground mb-4"
             />
-            <p className="text-body-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lead text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               לומדים לבד עם הקורס הדיגיטלי — או הולכים יחד, יד ביד,
               עם אנליסט אישי עד המפתח. בלי בלבול: זה כל מה שקרנף מציעה.
             </p>
@@ -76,17 +76,17 @@ export const PathChooser = () => {
               <div className="absolute top-0 inset-x-0 h-1 bg-accent" />
               <div className="relative flex flex-col h-full">
                 <div className="flex items-center justify-between mb-6">
-                  <span className="inline-flex items-center gap-2 text-eyebrow text-accent font-bold">
+                  <span className="inline-flex items-center gap-2 text-label text-accent font-bold">
                     <GraduationCap size={16} />
                     עצמאי · דיגיטלי
                   </span>
                 </div>
-                <h3 className="text-2xl md:text-3xl text-white leading-tight mb-3">
+                <h3 className="text-heading text-white leading-tight mb-3">
                   המדריך המעשי לרכישת דירה — הקורס הדיגיטלי
                 </h3>
                 <p
-                  className="text-base leading-relaxed mb-6"
-                  style={{ color: "hsl(36 33% 95% / 0.75)" }}
+                  className="text-body leading-relaxed mb-6"
+                  style={{ color: "hsl(0 0% 100% / 0.75)" }}
                 >
                   כל הדרך לדירה, מהתקציב ועד החתימה. לומדים לבד, בקצב שלכם —
                   עם כל הכלים לקבל החלטה מבוססת נתונים.
@@ -95,8 +95,8 @@ export const PathChooser = () => {
                   {courseBullets.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm"
-                      style={{ color: "hsl(36 33% 95% / 0.88)" }}
+                      className="flex items-start gap-3 text-label"
+                      style={{ color: "hsl(0 0% 100% / 0.88)" }}
                     >
                       <Check size={16} className="text-accent mt-0.5 shrink-0" />
                       <span>{item}</span>
@@ -106,17 +106,17 @@ export const PathChooser = () => {
                 {/* The price, up front — a cold visitor should not have to
                     click through to learn it costs less than a lawyer's hour. */}
                 <div className="flex items-baseline gap-3 mb-6 mt-auto" dir="rtl">
-                  <span className="text-display-sm font-sans font-black text-white leading-none tabular-nums">
+                  <span className="text-title font-bold text-white leading-none tabular-nums">
                     ₪{COURSE_PRICE.toLocaleString("he-IL")}
                   </span>
-                  <span className="text-sm" style={{ color: "hsl(36 33% 95% / 0.65)" }}>
+                  <span className="text-label" style={{ color: "hsl(0 0% 100% / 0.65)" }}>
                     {COURSE_INSTALLMENTS_LABEL} · גישה מיידית ל-{COURSE_ACCESS_LABEL}
                   </span>
                 </div>
                 <Link to="/course" className="block">
                   <Button
                     size="lg"
-                    className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all"
+                    className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body px-8 py-6 rounded-full gap-2 transition-all"
                   >
                     לפרטים ולרכישה
                     <span
@@ -137,15 +137,15 @@ export const PathChooser = () => {
               <div className="absolute top-0 inset-x-0 h-1 bg-primary" />
               <div className="relative flex flex-col h-full">
                 <div className="flex items-center justify-between mb-6">
-                  <span className="inline-flex items-center gap-2 text-eyebrow text-primary font-bold">
+                  <span className="inline-flex items-center gap-2 text-label text-primary font-bold">
                     <Users size={16} />
                     אישי · 1:1
                   </span>
                 </div>
-                <h3 className="text-2xl md:text-3xl text-foreground leading-tight mb-3">
+                <h3 className="text-heading text-foreground leading-tight mb-3">
                   ליווי משקיעים פרימיום
                 </h3>
-                <p className="text-base text-muted-foreground leading-relaxed mb-6">
+                <p className="text-body text-muted-foreground leading-relaxed mb-6">
                   אנליסט אישי שעובר איתכם את כל הדרך — אסטרטגיה, איתור עסקאות,
                   בדיקות ומשא ומתן — עד שאתם חותמים על נכס משלכם.
                 </p>
@@ -153,7 +153,7 @@ export const PathChooser = () => {
                   {premiumBullets.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm text-foreground"
+                      className="flex items-start gap-3 text-label text-foreground"
                     >
                       <Check size={16} className="text-primary mt-0.5 shrink-0" />
                       <span>{item}</span>
@@ -161,7 +161,7 @@ export const PathChooser = () => {
                   ))}
                 </ul>
                 <div className="flex items-baseline gap-3 mb-6 mt-auto" dir="rtl">
-                  <span className="text-display-sm text-foreground leading-none">
+                  <span className="text-title text-foreground leading-none">
                     בסוף התהליך — דירה.
                   </span>
                 </div>
@@ -169,7 +169,7 @@ export const PathChooser = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="group w-full border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all"
+                    className="group w-full border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-bold text-body px-8 py-6 rounded-full gap-2 transition-all"
                   >
                     לתיאום שיחת היכרות · חינם
                     <ArrowLeft

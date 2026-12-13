@@ -66,10 +66,10 @@ const [OLEH_EXEMPT, OLEH_BAND] = PURCHASE_TAX_OLEH.value.brackets;
 const BracketTable = ({ caption, brackets }: { caption: string; brackets: TaxBracket[] }) => {
   let from = 0;
   return (
-    <table className="w-full text-sm">
+    <table className="w-full text-label">
       <caption className="text-right font-bold text-foreground mb-3">{caption}</caption>
       <thead>
-        <tr className="text-muted-foreground text-xs">
+        <tr className="text-muted-foreground text-label">
           <th scope="col" className="text-right font-semibold pb-2">חלק מהמחיר</th>
           <th scope="col" className="text-left font-semibold pb-2">שיעור</th>
         </tr>
@@ -141,7 +141,7 @@ const PurchaseTaxPage = () => (
             <Reveal delay={0.05}>
               <div className="rounded-3xl border border-border bg-secondary/50 p-6">
                 <p className="font-bold text-foreground mb-3">שלושה דברים שמשנים את החשבון ב-2026</p>
-                <ul className="space-y-3 text-[0.9375rem] text-foreground/85 leading-relaxed list-disc pr-5">
+                <ul className="space-y-3 text-body text-foreground/85 leading-relaxed list-disc pr-5">
                   <li>מדרגות דירה יחידה קפואות עד 15 בינואר 2028, אז יותר דירות נכנסות למדרגה של 5%.</li>
                   <li>על דירה נוספת משלמים 8% מהשקל הראשון — הוראת שעה עד סוף 2026.</li>
                   <li>משפרי דיור משלמים כמו דירה יחידה, אם הדירה הקודמת נמכרת בזמן.</li>
@@ -155,14 +155,14 @@ const PurchaseTaxPage = () => (
                 rel="noopener noreferrer"
                 className="group block rounded-3xl border border-accent/40 bg-accent/5 p-6 transition-colors hover:border-accent"
               >
-                <p className="text-sm font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
+                <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
                 <p className="font-bold text-foreground leading-snug mb-2">
                   המס תלוי במחיר. בדקתם שהמחיר עצמו הוגן?
                 </p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-label text-muted-foreground leading-relaxed mb-3">
                   השוו את המחיר שמבקשים מכם לעסקאות שדווחו לרשות המסים באותו רחוב ובאותה שכונה.
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                <span className="inline-flex items-center gap-1.5 text-label font-bold text-primary">
                   לבדיקת המחיר
                   <ExternalLink size={14} aria-hidden />
                   <span className="sr-only">(נפתח בחלון חדש)</span>
@@ -175,7 +175,7 @@ const PurchaseTaxPage = () => (
                 className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground mb-1">המדריך המלא</span>
+                  <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>
                   <span className="font-bold text-foreground leading-snug">
                     מס רכישה 2026: כמה תשלמו, מתי משלמים, ואיפה טועים
                   </span>
@@ -190,14 +190,14 @@ const PurchaseTaxPage = () => (
 
     <section className="py-section-md bg-card border-y border-border" aria-labelledby="brackets">
       <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-        <h2 id="brackets" className="text-display-sm text-foreground mb-8">
+        <h2 id="brackets" className="text-title text-foreground mb-8">
           מדרגות מס רכישה 2026
         </h2>
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           <BracketTable caption="דירה יחידה (וגם משפרי דיור שמוכרים בזמן)" brackets={PURCHASE_TAX_SINGLE.value} />
           <div>
             <BracketTable caption="דירה נוספת" brackets={PURCHASE_TAX_ADDITIONAL.value} />
-            <p className="mt-6 text-sm text-muted-foreground leading-relaxed">
+            <p className="mt-6 text-label text-muted-foreground leading-relaxed">
               עולים חדשים: {formatPercent(OLEH_BAND.rate * 100, 1)} על החלק שבין{" "}
               <span dir="ltr">{formatILS(OLEH_EXEMPT.upTo)}</span> ל-<span dir="ltr">{formatILS(OLEH_BAND.upTo)}</span>,
               והמדרגות הרגילות מעל. ההטבה לא חלה על דירה ששוויה

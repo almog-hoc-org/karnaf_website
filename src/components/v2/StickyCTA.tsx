@@ -75,7 +75,7 @@ export const StickyCTA = ({
         className="surface-dark pointer-events-auto"
         style={{
           backgroundColor: "hsl(217 50% 8% / 0.97)",
-          color: "hsl(36 33% 95%)",
+          color: "hsl(0 0% 100%)",
           backdropFilter: "blur(12px)",
         }}
       >
@@ -86,11 +86,11 @@ export const StickyCTA = ({
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: "hsl(var(--accent))" }}
             />
-            <span className="text-eyebrow text-white/75">
+            <span className="text-label text-white/75">
               {label}
             </span>
           </div>
-          <div className="md:hidden text-sm font-semibold text-white/85">
+          <div className="md:hidden text-label font-semibold text-white/85">
             {label.split("·")[0].trim()}
           </div>
           <div className="flex items-center gap-3">
@@ -98,12 +98,12 @@ export const StickyCTA = ({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex text-sm font-semibold text-white/80 hover:text-accent transition-colors px-3 py-2"
+              className="hidden sm:inline-flex text-label font-semibold text-white/80 hover:text-accent transition-colors px-3 py-2"
             >
               וואטסאפ
             </a>
             <Link to={ctaHref} className="inline-block">
-              <button className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm md:text-base px-5 md:px-7 min-h-[44px] py-2.5 md:py-3 rounded-full hover:bg-accent-hover transition-colors active:scale-[0.98]">
+              <button className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-label md:text-body px-5 md:px-7 min-h-[44px] py-2.5 md:py-3 rounded-full hover:bg-accent-hover transition-colors active:scale-[0.98]">
                 {ctaLabel}
                 <span aria-hidden>←</span>
               </button>

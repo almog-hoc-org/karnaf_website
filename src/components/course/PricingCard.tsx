@@ -71,7 +71,7 @@ const PricingCard = () => {
       <div className="absolute top-0 inset-x-0 h-1 bg-accent" />
       <div className="text-center relative z-10">
         <GraduationCap size={36} className="text-accent mx-auto mb-4" />
-        <h3 className="text-display-sm md:text-display-md text-foreground mb-2">
+        <h3 className="text-heading text-foreground mb-2">
           המדריך המעשי לרכישת דירה: הקורס המלא
         </h3>
         {personalized ? (
@@ -87,14 +87,14 @@ const PricingCard = () => {
         {/* One clean price. The anchor is the mistake, not an old tag. */}
         <div className="mb-8">
           <div className="flex items-baseline justify-center" dir="rtl">
-            <span className="text-display-lg font-sans font-black text-accent tabular-nums leading-none">
+            <span className="text-heading font-bold text-accent tabular-nums leading-none">
               ₪{COURSE_PRICE.toLocaleString("he-IL")}
             </span>
           </div>
           <p className="text-foreground font-bold mt-3">
             {COURSE_INSTALLMENTS_LABEL} · בלי מנוי · בלי אותיות קטנות
           </p>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-label text-muted-foreground mt-1">
             גישה מלאה ל-{COURSE_ACCESS_LABEL}, מיד אחרי התשלום
           </p>
         </div>
@@ -110,12 +110,12 @@ const PricingCard = () => {
 
         {/* Proof at the decision point */}
         <figure className="max-w-sm mx-auto mb-8 text-center">
-          <blockquote className="font-serif text-lg text-foreground/85 leading-relaxed">
+          <blockquote className="text-lead text-foreground/85 leading-relaxed">
             {personalized
               ? personalized.testimonial.quote
               : "״רכשתי דירה מתחת למחיר השוק בזכות מה שלמדתי בתוכנית.״"}
           </blockquote>
-          <figcaption className="text-xs font-bold text-muted-foreground mt-2">
+          <figcaption className="text-label font-bold text-muted-foreground mt-2">
             {personalized ? personalized.testimonial.author : "— נועם ד., בוגר הקורס"}
           </figcaption>
         </figure>
@@ -133,7 +133,7 @@ const PricingCard = () => {
         >
           <Button
             size="lg"
-            className="group bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 w-full sm:w-auto gap-3 mb-4 rounded-full transition-all active:scale-[0.98]"
+            className="group bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 w-full sm:w-auto gap-3 mb-4 rounded-full transition-all active:scale-[0.98]"
           >
             מתחילים עכשיו · גישה מיידית
             <span
@@ -144,7 +144,7 @@ const PricingCard = () => {
             </span>
           </Button>
         </a>
-        <p className="text-xs text-muted-foreground mb-2">
+        <p className="text-label text-muted-foreground mb-2">
           תשלום מאובטח · מעבר לדף הסליקה של הקורס
         </p>
 
@@ -153,7 +153,7 @@ const PricingCard = () => {
             href={chatLink("course-question")}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-3 px-3 min-h-[44px]"
+            className="mt-2 inline-flex items-center gap-2 text-label text-muted-foreground hover:text-accent transition-colors underline-offset-4 hover:underline py-3 px-3 min-h-[44px]"
           >
             <MessageCircle size={14} />
             יש שאלות? דברו איתנו בוואטסאפ ←
@@ -162,16 +162,16 @@ const PricingCard = () => {
 
         {/* What happens after you join — removes the fear of the unknown. */}
         <div className="mt-8 pt-6 border-t border-border text-right max-w-sm mx-auto">
-          <p className="text-eyebrow text-muted-foreground mb-4 text-center">
+          <p className="text-label text-muted-foreground mb-4 text-center">
             מה קורה אחרי הרכישה?
           </p>
           <ol className="space-y-3">
             {nextSteps.map((step) => (
               <li key={step.num} className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-accent/10 text-accent text-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-accent/10 text-accent text-label font-bold flex items-center justify-center flex-shrink-0 mt-0.5">
                   {step.num}
                 </span>
-                <span className="text-sm text-foreground leading-relaxed">
+                <span className="text-label text-foreground leading-relaxed">
                   {step.text}
                 </span>
               </li>

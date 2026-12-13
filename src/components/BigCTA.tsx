@@ -21,12 +21,12 @@ const BigCTA = () => {
             <SplitReveal
               text="הדירה הבאה מתחילה במספרים."
               highlight={["במספרים"]}
-              className="text-display-md md:text-display-xl mb-6 text-white"
+              className="text-display mb-6 text-white"
             />
             <Reveal delay={0.1}>
               <p
-                className="text-body-lg max-w-xl mx-auto mb-10 leading-relaxed"
-                style={{ color: "hsl(36 33% 95% / 0.72)" }}
+                className="text-lead max-w-xl mx-auto mb-10 leading-relaxed"
+                style={{ color: "hsl(0 0% 100% / 0.72)" }}
               >
                 לפני המודעה, המתווך והבנק — לומדים לבדוק מחיר, לקרוא מבצע מימון ולנהל
                 משא ומתן. קורס דיגיטלי, גישה מיידית, בקצב שלכם.
@@ -37,7 +37,7 @@ const BigCTA = () => {
                 <Link to="/course" className="inline-block w-full sm:w-auto">
                   <Button
                     size="lg"
-                    className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all shadow-glow-accent"
+                    className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 rounded-full transition-all shadow-glow-accent"
                   >
                     {TO_COURSE_LABEL} · ₪{COURSE_PRICE.toLocaleString("he-IL")}
                     <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>

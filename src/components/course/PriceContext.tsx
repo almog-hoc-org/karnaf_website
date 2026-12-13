@@ -30,10 +30,10 @@ const PriceContext = () => {
   return (
     <div className="max-w-3xl mx-auto text-center mb-10">
       <Reveal>
-        <h2 className="text-display-md md:text-display-lg text-foreground mb-4">
+        <h2 className="text-heading text-foreground mb-4">
           כמה עולה מקצוענות בעסקת&nbsp;נדל״ן?
         </h2>
-        <p className="text-body-lg text-muted-foreground leading-relaxed max-w-xl mx-auto mb-10">
+        <p className="text-lead text-muted-foreground leading-relaxed max-w-xl mx-auto mb-10">
           אלה המחירים המקובלים בשוק לליווי מקצועי סביב עסקה אחת:
         </p>
       </Reveal>
@@ -45,13 +45,13 @@ const PriceContext = () => {
               key={ref.label}
               className="rounded-2xl border border-border bg-background p-5 text-right flex flex-col"
             >
-              <p className="text-sm text-muted-foreground mb-2 leading-snug">
+              <p className="text-label text-muted-foreground mb-2 leading-snug">
                 {ref.label}
               </p>
-              <p className="font-black text-lg text-foreground tabular-nums mb-2">
+              <p className="font-bold text-lead text-foreground tabular-nums mb-2">
                 {ref.value}
               </p>
-              <p className="text-xs text-muted-foreground leading-relaxed mt-auto">
+              <p className="text-label text-muted-foreground leading-relaxed mt-auto">
                 {ref.note}
               </p>
             </div>
@@ -60,7 +60,7 @@ const PriceContext = () => {
       </Reveal>
 
       <Reveal delay={0.14}>
-        <p className="text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10">
+        <p className="text-label text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10">
           ונאמר את זה בבירור: אנחנו בעד אנשי המקצוע האלה, וכל אחד מהם שווה את
           שכרו. הקורס לא מחליף אף אחד מהם — הוא דואג שתגיעו אליהם מוכנים,
           תשאלו את השאלות הנכונות, ותשלמו רק על מה שבאמת נדרש.
@@ -68,7 +68,7 @@ const PriceContext = () => {
       </Reveal>
 
       <Reveal delay={0.2}>
-        <p className="font-serif text-xl md:text-2xl font-bold text-foreground leading-snug max-w-2xl mx-auto">
+        <p className="text-title font-bold text-foreground leading-snug max-w-2xl mx-auto">
           בעסקה של 2 מיליון&nbsp;₪, ההכנה הזאת עולה{" "}
           <span className="text-accent">0.05%</span> מהמחיר.
           <br className="hidden md:block" />

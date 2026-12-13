@@ -15,10 +15,10 @@ import {
 const CountStat = ({ value, label }: { value: number; label: string }) => {
   return (
     <div>
-      <div className="text-display-md font-sans font-black text-accent tabular-nums leading-none mb-1">
+      <div className="text-heading font-bold text-accent tabular-nums leading-none mb-1">
         {value}+
       </div>
-      <div className="text-eyebrow text-muted-foreground">{label}</div>
+      <div className="text-label text-muted-foreground">{label}</div>
     </div>
   );
 };
@@ -41,18 +41,18 @@ const About = () => {
           <div>
             <SplitReveal
               text="הצוות שמלווה אתכם לדירה הנכונה"
-              className="text-display-md md:text-display-lg text-foreground mb-6"
+              className="text-heading text-foreground mb-6"
             />
 
             <Reveal delay={0.08}>
-              <p className="text-body-lg text-muted-foreground leading-[1.85] mb-6 max-w-[60ch]">
+              <p className="text-lead text-muted-foreground leading-[1.85] mb-6 max-w-[60ch]">
                 אנחנו כאן ללמד אתכם לקנות חכם. קרנף נדל״ן מלווה רוכשי דירות
                 ראשונות ומשקיעים בשיטה מבוססת נתונים — צעד אחר צעד, עם כלים, ידע וליווי שמביא תוצאות.
               </p>
             </Reveal>
 
             <Reveal delay={0.16}>
-              <p className="text-body-lg text-muted-foreground leading-[1.85] mb-10 max-w-[60ch]">
+              <p className="text-lead text-muted-foreground leading-[1.85] mb-10 max-w-[60ch]">
                 בראש הצוות עומדים{" "}
                 <span className="text-foreground font-semibold">איתמר נחליאל</span> ו
                 <span className="text-foreground font-semibold">אלמוג חכמה</span> —

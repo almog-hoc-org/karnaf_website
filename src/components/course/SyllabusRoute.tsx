@@ -39,34 +39,34 @@ const PartCard = ({ part }: { part: (typeof courseParts)[number] }) => (
   <div className="snap-start shrink-0 w-[72vw] sm:w-[17rem] lg:w-[16rem] min-h-[19rem] lg:min-h-[21rem] rounded-3xl bg-accent text-accent-foreground p-7 flex flex-col">
     <span
       aria-hidden
-      className="font-black leading-none text-[6rem] tabular-nums text-transparent [-webkit-text-stroke:2px_hsl(var(--accent-foreground)/0.55)]"
+      className="font-bold leading-none text-display tabular-nums text-transparent [-webkit-text-stroke:2px_hsl(var(--accent-foreground)/0.55)]"
     >
       {pad(part.id)}
     </span>
-    <p className="mt-auto text-eyebrow font-bold">חלק {part.id}</p>
-    <h3 className="text-2xl lg:text-[1.7rem] leading-tight mt-1">{part.title}</h3>
-    <p className="text-sm mt-2 leading-snug">{part.subtitle}</p>
-    <p className="text-sm font-bold mt-4">{part.modules.length} פרקים ←</p>
+    <p className="mt-auto text-label font-bold">חלק {part.id}</p>
+    <h3 className="text-title leading-tight mt-1">{part.title}</h3>
+    <p className="text-label mt-2 leading-snug">{part.subtitle}</p>
+    <p className="text-label font-bold mt-4">{part.modules.length} פרקים ←</p>
   </div>
 );
 
 const ChapterCard = ({ stop }: { stop: Extract<Stop, { kind: "chapter" }> }) => (
   <article data-chapter={stop.num} className="snap-start shrink-0 w-[78vw] sm:w-[19rem] lg:w-[20rem] min-h-[19rem] lg:min-h-[21rem] rounded-3xl border border-white/15 bg-white/[0.045] p-6 lg:p-7 flex flex-col">
     <div className="flex items-baseline justify-between">
-      <span className="text-accent font-bold tabular-nums text-sm">
+      <span className="text-accent font-bold tabular-nums text-label">
         פרק {pad(stop.num)}
       </span>
-      <span className="text-xs text-white/70 font-semibold">חלק {stop.partId}</span>
+      <span className="text-label text-white/70 font-semibold">חלק {stop.partId}</span>
     </div>
-    <h4 className="mt-4 text-xl lg:text-[1.35rem] text-white leading-snug">
+    <h4 className="mt-4 text-title text-white leading-snug">
       {stop.title}
     </h4>
     {stop.lessons.length > 0 && (
       <div className="mt-6 pt-5 border-t border-white/10">
-        <p className="text-xs text-white/70 font-semibold mb-3">בין השיעורים:</p>
+        <p className="text-label text-white/70 font-semibold mb-3">בין השיעורים:</p>
         <ul className="space-y-2.5">
           {stop.lessons.map((l) => (
-            <li key={l} className="flex items-start gap-2.5 text-sm text-white/85 leading-snug">
+            <li key={l} className="flex items-start gap-2.5 text-label text-white/85 leading-snug">
               <span className="mt-0.5 inline-flex w-5 h-5 rounded-full bg-accent/15 items-center justify-center shrink-0">
                 <Check size={12} className="text-accent" aria-hidden />
               </span>
@@ -180,7 +180,7 @@ const SyllabusRoute = () => {
         {/* Where you are on the route */}
         <div className="container mx-auto px-5 md:px-6 max-w-6xl mb-6 lg:mb-8">
           <div className="flex items-end justify-between gap-4 mb-3">
-            <p className="text-sm text-white/70" aria-live="off">
+            <p className="text-label text-white/70" aria-live="off">
               <span className="font-bold text-white">{currentPart.title}</span>
               <span className="text-white/70"> · </span>
               <span className="tabular-nums text-accent font-bold">
@@ -188,8 +188,8 @@ const SyllabusRoute = () => {
               </span>
               <span className="text-white/60 tabular-nums"> / {TOTAL_CHAPTERS}</span>
             </p>
-            <p className="text-xs text-white/70 lg:hidden">החליקו לצד ←</p>
-            <p className="text-xs text-white/70 hidden lg:block">{live ? "גללו — המסלול זז איתכם" : "גללו לצד ←"}</p>
+            <p className="text-label text-white/70 lg:hidden">החליקו לצד ←</p>
+            <p className="text-label text-white/70 hidden lg:block">{live ? "גללו — המסלול זז איתכם" : "גללו לצד ←"}</p>
           </div>
           <div className="relative h-1 rounded-full bg-white/10 overflow-hidden">
             <motion.div
@@ -198,7 +198,7 @@ const SyllabusRoute = () => {
             />
           </div>
           {/* Part boundaries, proportional to their chapter counts */}
-          <div className="flex mt-2 text-xs text-white/70 font-semibold">
+          <div className="flex mt-2 text-label text-white/70 font-semibold">
             {courseParts.map((p) => (
               <span key={p.id} style={{ flexGrow: p.modules.length }} className="truncate">
                 {p.title}

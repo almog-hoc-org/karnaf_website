@@ -100,7 +100,7 @@ const RentVsBuyPage = () => (
             <Reveal delay={0.05}>
               <div className="rounded-3xl border border-border bg-secondary/50 p-6">
                 <p className="font-bold text-foreground mb-3">שלושה דברים שמכריעים את ההשוואה</p>
-                <ul className="space-y-3 text-[0.9375rem] text-foreground/85 leading-relaxed list-disc pr-5">
+                <ul className="space-y-3 text-body text-foreground/85 leading-relaxed list-disc pr-5">
                   <li>
                     תשואת השכירות. ביולי 2026 היא נעה בערים שנבדקו בין <bdi dir="ltr">{y(yLow)}</bdi> ל-
                     <bdi dir="ltr">{y(yHigh)}</bdi> — פחות מריבית המשכנתא.
@@ -117,12 +117,12 @@ const RentVsBuyPage = () => (
                 rel="noopener noreferrer"
                 className="group block rounded-3xl border border-accent/40 bg-accent/5 p-6 transition-colors hover:border-accent"
               >
-                <p className="text-sm font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
+                <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
                 <p className="font-bold text-foreground leading-snug mb-2">מה עשו המחירים בעיר שלכם?</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-label text-muted-foreground leading-relaxed mb-3">
                   מחיר חציוני, מגמות ועסקאות אחרונות — עיר אחר עיר, מנתוני רשות המסים.
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                <span className="inline-flex items-center gap-1.5 text-label font-bold text-primary">
                   למחירים לפי עיר
                   <ExternalLink size={14} aria-hidden />
                   <span className="sr-only">(נפתח בחלון חדש)</span>
@@ -135,7 +135,7 @@ const RentVsBuyPage = () => (
                 className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground mb-1">החלטתם לקנות?</span>
+                  <span className="block text-label text-muted-foreground mb-1">החלטתם לקנות?</span>
                   <span className="font-bold text-foreground leading-snug">כמה דירה אתם יכולים להרשות לעצמכם</span>
                 </span>
                 <ArrowLeft size={18} aria-hidden className="shrink-0 text-primary transition-transform group-hover:-translate-x-1" />

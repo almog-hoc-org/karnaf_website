@@ -29,11 +29,11 @@ const MarketingConsent = ({ checked, onChange, dark = false, className = "" }: M
           aria-describedby={noteId}
           className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded accent-[hsl(var(--accent))]"
         />
-        <span className={`text-sm leading-relaxed ${dark ? "text-white/85" : "text-foreground/85"}`}>
+        <span className={`text-label leading-relaxed ${dark ? "text-white/85" : "text-foreground/85"}`}>
           {MARKETING_CONSENT_TEXT}
         </span>
       </label>
-      <p id={noteId} className={`text-xs leading-relaxed ps-8 ${dark ? "text-white/70" : "text-muted-foreground"}`}>
+      <p id={noteId} className={`text-label leading-relaxed ps-8 ${dark ? "text-white/70" : "text-muted-foreground"}`}>
         {MARKETING_CONSENT_NOTE}{" "}
         <Link
           to="/privacy"

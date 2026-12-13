@@ -13,7 +13,7 @@ export const CategoryTag = ({
   category: ArticleCategory;
   className?: string;
 }) => (
-  <span className={`inline-flex items-center gap-2 text-[0.8125rem] font-bold tracking-[0.02em] text-primary ${className}`}>
+  <span className={`inline-flex items-center gap-2 text-label font-bold text-primary ${className}`}>
     <span className="block h-[2px] w-4 rounded-full bg-accent" aria-hidden />
     {CATEGORY_LABELS[category]}
   </span>
@@ -23,7 +23,7 @@ export const CategoryTag = ({
 export const ArticleMeta = ({ article, className = "" }: { article: ArticleSummary; className?: string }) => {
   const iso = lastUpdated(article);
   return (
-    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground ${className}`}>
+    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-label text-muted-foreground ${className}`}>
       <span>
         {wasUpdated(article) ? "עודכן " : ""}
         <time dateTime={iso}>{formatHebrewDate(iso)}</time>
@@ -75,7 +75,7 @@ export const ArticleCard = ({
         <CategoryTag category={article.category} className={c ? "sm:mt-5" : "mt-5"} />
         <Heading
           className={`text-primary ${
-            c ?"mt-1.5 text-[1.0625rem] leading-snug sm:mt-2.5 sm:text-[1.3125rem] sm:leading-[1.3]" :"mt-2.5 text-[1.3125rem] leading-[1.3]"
+            c ?"mt-1.5 text-body leading-snug sm:mt-2.5 sm:text-lead sm:leading-[1.3]" :"mt-2.5 text-lead leading-[1.3]"
           }`}
         >
           <Link
@@ -86,7 +86,7 @@ export const ArticleCard = ({
           </Link>
         </Heading>
         <p
-          className={`mt-2.5 line-clamp-3 text-[0.9375rem] leading-relaxed text-muted-foreground ${
+          className={`mt-2.5 line-clamp-3 text-body leading-relaxed text-muted-foreground ${
             c ? "hidden sm:block" : ""
           }`}
         >
@@ -105,28 +105,28 @@ export const LeadStory = ({ article }: { article: ArticleSummary }) => (
       article={article}
       priority
       size="lg"
-      className="-mx-5 aspect-[16/10] sm:mx-0 sm:rounded-editorial lg:col-span-7 sm:shadow-depth-2"
+      className="-mx-5 aspect-[16/10] sm:mx-0 sm:rounded-3xl lg:col-span-7 sm:shadow-depth-2"
       imgClassName="transition-transform duration-700 ease-smooth group-hover:scale-[1.03]"
     />
     <div className="lg:col-span-5">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground">
+        <span className="rounded-full bg-accent px-3 py-1 text-label font-bold text-accent-foreground">
           {article.featured ? "המאמר המוביל" : "חדש בבלוג"}
         </span>
         <CategoryTag category={article.category} />
       </div>
       <h2
         id="lead-story-title"
-        className="mt-5 text-[1.875rem] leading-[1.12] text-primary md:text-[2.375rem] lg:text-[2.5rem]"
+        className="mt-5 text-heading leading-[1.12] text-primary md:text-heading lg:text-heading"
       >
         <Link
           to={`/blog/${article.slug}`}
-          className={`decoration-accent decoration-[3px] underline-offset-[8px] group-hover:underline ${stretchedLink} after:rounded-editorial`}
+          className={`decoration-accent decoration-[3px] underline-offset-[8px] group-hover:underline ${stretchedLink} after:rounded-3xl`}
         >
           {article.title}
         </Link>
       </h2>
-      <p className="mt-4 text-lg leading-relaxed text-muted-foreground md:text-xl">{article.excerpt}</p>
+      <p className="mt-4 text-lead leading-relaxed text-muted-foreground md:text-title">{article.excerpt}</p>
       <ArticleMeta article={article} className="mt-5" />
       <span className="mt-6 inline-flex items-center gap-2 font-bold text-primary" aria-hidden>
         לקריאת המאמר

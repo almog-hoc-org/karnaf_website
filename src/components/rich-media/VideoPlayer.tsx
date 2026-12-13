@@ -26,7 +26,7 @@ const VideoPlayer = ({ url, title, thumbnail, ratio = 16 / 9 }: VideoPlayerProps
     return (
       <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-xl">
         <VimeoEmbed videoId={video.id} title={label} aspectPercent={100 / ratio} />
-        {title && <p className="p-4 text-sm font-medium text-foreground">{title}</p>}
+        {title && <p className="p-4 text-label font-normal text-foreground">{title}</p>}
       </div>
     );
   }
@@ -40,7 +40,7 @@ const VideoPlayer = ({ url, title, thumbnail, ratio = 16 / 9 }: VideoPlayerProps
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+      className="inline-flex items-center gap-2 text-label font-semibold text-accent hover:underline"
     >
       <Play size={16} aria-hidden /> לצפייה בווידאו{title ? `: ${title}` : ""}
     </a>
@@ -92,7 +92,7 @@ const YouTubeFacade = ({
           </button>
         )}
       </AspectRatio>
-      {title && <p className="p-4 text-sm font-medium text-foreground">{title}</p>}
+      {title && <p className="p-4 text-label font-normal text-foreground">{title}</p>}
     </div>
   );
 };

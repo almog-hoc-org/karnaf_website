@@ -33,10 +33,10 @@ const RateGapCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">
+        <h3 className="text-title font-bold text-foreground leading-snug">
           אותה משכנתא, שתי ריביות
         </h3>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           דוגמה להמחשה
         </span>
       </div>
@@ -44,10 +44,10 @@ const RateGapCalculator = () => {
       <div className="space-y-7">
         <div>
           <div className="flex items-baseline justify-between gap-3 mb-1">
-            <label htmlFor={amountId} className="text-sm font-semibold text-foreground">
+            <label htmlFor={amountId} className="text-label font-semibold text-foreground">
               סכום המשכנתא
             </label>
-            <span dir="ltr" className="font-black text-lg text-foreground tabular-nums">
+            <span dir="ltr" className="font-bold text-lead text-foreground tabular-nums">
               {ils(amount)}
             </span>
           </div>
@@ -65,7 +65,7 @@ const RateGapCalculator = () => {
             aria-valuetext={ils(amount)}
             className="block w-full h-11 cursor-pointer accent-[hsl(var(--primary))]"
           />
-          <div className="flex justify-between text-xs text-muted-foreground tabular-nums -mt-1">
+          <div className="flex justify-between text-label text-muted-foreground tabular-nums -mt-1">
             <span dir="ltr">₪400K</span>
             <span dir="ltr">₪2.5M</span>
           </div>
@@ -87,13 +87,13 @@ const RateGapCalculator = () => {
         />
       </div>
 
-      <p className="mt-8 mb-2.5 text-sm font-semibold text-foreground">החזר חודשי</p>
-      <div className="grid grid-cols-2 gap-3 text-sm">
+      <p className="mt-8 mb-2.5 text-label font-semibold text-foreground">החזר חודשי</p>
+      <div className="grid grid-cols-2 gap-3 text-label">
         <div className="rounded-2xl bg-secondary/60 p-4">
           <p className="text-muted-foreground mb-1">
             ריבית <span dir="ltr">{BASE_RATE}%</span>
           </p>
-          <p dir="ltr" className="font-bold text-foreground text-lg tabular-nums text-right">
+          <p dir="ltr" className="font-bold text-foreground text-lead tabular-nums text-right">
             {ils(r.low)}
           </p>
         </div>
@@ -101,7 +101,7 @@ const RateGapCalculator = () => {
           <p className="text-muted-foreground mb-1">
             ריבית <span dir="ltr">{BASE_RATE + gap}%</span>
           </p>
-          <p dir="ltr" className="font-bold text-foreground text-lg tabular-nums text-right">
+          <p dir="ltr" className="font-bold text-foreground text-lead tabular-nums text-right">
             {ils(r.high)}
           </p>
         </div>
@@ -112,18 +112,18 @@ const RateGapCalculator = () => {
         aria-live="polite"
         aria-atomic="true"
       >
-        <p className="text-sm" style={{ color: "hsl(36 33% 95% / 0.72)" }}>
+        <p className="text-label" style={{ color: "hsl(0 0% 100% / 0.72)" }}>
           ההפרש לאורך {years} שנה
         </p>
-        <p dir="ltr" className="text-accent font-black text-4xl md:text-5xl tabular-nums leading-tight text-right">
+        <p dir="ltr" className="text-accent font-bold text-display tabular-nums leading-tight text-right">
           {ils(r.total)}
         </p>
-        <p className="text-sm mt-1" style={{ color: "hsl(36 33% 95% / 0.72)" }}>
+        <p className="text-label mt-1" style={{ color: "hsl(0 0% 100% / 0.72)" }}>
           כ-<span dir="ltr" className="tabular-nums font-bold text-white">{ils(r.monthly)}</span> בכל חודש
         </p>
       </div>
 
-      <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-5 text-label text-muted-foreground leading-relaxed">
         חישוב שפיצר בריבית קבועה לכל התקופה, בלי הצמדה למדד ובלי עמלות. ריבית
         הבסיס (<span dir="ltr">{BASE_RATE}%</span>) היא ריבית הפריים נכון ל-{BASE_RATE_AS_OF},
         כנקודת ייחוס להמחשה בלבד — לא הצעה ולא תחזית. משכנתא אמיתית בנויה מכמה

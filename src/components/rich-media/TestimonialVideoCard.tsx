@@ -42,12 +42,12 @@ const TestimonialVideoCard = ({ testimonial, index = 0 }: TestimonialVideoCardPr
         {/* The concrete outcome leads, in the customer's own terms — no
             star row: nobody gave us a score, so we don't show one. */}
         {testimonial.metric && (
-          <p className="relative font-serif text-xl font-bold text-foreground leading-snug mb-3">
+          <p className="relative text-title font-bold text-foreground leading-snug mb-3">
             {testimonial.metric}
           </p>
         )}
 
-        <blockquote className="relative text-foreground text-sm leading-relaxed mb-6 flex-1">
+        <blockquote className="relative text-foreground text-label leading-relaxed mb-6 flex-1">
           ״{testimonial.quote}״
         </blockquote>
 
@@ -63,17 +63,17 @@ const TestimonialVideoCard = ({ testimonial, index = 0 }: TestimonialVideoCardPr
           ) : (
             <span
               aria-hidden
-              className="w-11 h-11 rounded-full shrink-0 flex items-center justify-center font-bold text-sm bg-primary/10 text-primary"
+              className="w-11 h-11 rounded-full shrink-0 flex items-center justify-center font-bold text-label bg-primary/10 text-primary"
             >
               {initialsOf(testimonial.name)}
             </span>
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="text-foreground font-bold text-sm truncate">
+            <p className="text-foreground font-bold text-label truncate">
               {testimonial.name}
             </p>
-            <p className="text-muted-foreground text-xs truncate">
+            <p className="text-muted-foreground text-label truncate">
               {testimonial.role}
               {testimonial.location && ` · ${testimonial.location}`}
             </p>

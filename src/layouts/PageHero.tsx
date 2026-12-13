@@ -92,10 +92,10 @@ const PageHero = ({
       text={highlight ? `${title} ${highlight}` : title}
       highlight={[...accentWords, ...(highlight ? highlight.split(" ") : [])]}
       stagger={0.05}
-      className={`text-display-lg ${titleSize === "xl" ? "md:text-display-xl" : ""} mb-6 text-balance`}
+      className="text-display mb-6 text-balance"
     />
   ) : (
-    <h1 className="text-display-lg md:text-display-xl mb-6">
+    <h1 className="text-display mb-6">
       {title}
       {highlight && <> {highlight}</>}
     </h1>
@@ -106,10 +106,10 @@ const PageHero = ({
       {tag &&
         block(0,
           <div
-            className="text-eyebrow mb-5 flex items-center gap-3"
+            className="text-label mb-5 flex items-center gap-3"
             style={{
               color: dark
-                ? "hsl(36 33% 95% / 0.7)"
+                ? "hsl(0 0% 100% / 0.7)"
                 : splitTitle
                   ? "hsl(var(--foreground) / 0.8)" // amber text fails AA at 12px on cream
                   : "hsl(var(--accent-ink))", // bright amber is 2.8:1 on cream
@@ -121,16 +121,16 @@ const PageHero = ({
         )}
 
       {splitTitle ? (
-        <div style={{ color: dark ? "hsl(36 33% 95%)" : "hsl(var(--foreground))" }}>{heading}</div>
+        <div style={{ color: dark ? "hsl(0 0% 100%)" : "hsl(var(--foreground))" }}>{heading}</div>
       ) : (
         <Rise d={0.06}>
-          <div style={{ color: dark ? "hsl(36 33% 95%)" : "hsl(var(--foreground))" }}>{heading}</div>
+          <div style={{ color: dark ? "hsl(0 0% 100%)" : "hsl(var(--foreground))" }}>{heading}</div>
         </Rise>
       )}
 
       {badge &&
         block(1,
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 text-accent font-bold text-sm px-5 py-2 rounded-full mb-5">
+          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 text-accent font-bold text-label px-5 py-2 rounded-full mb-5">
             {badge}
           </div>
         )}
@@ -138,9 +138,9 @@ const PageHero = ({
       {subtitle &&
         block(2,
           <SubtitleTag
-            className="text-body-lg lg:text-xl max-w-3xl leading-relaxed"
+            className="text-lead lg:text-title max-w-3xl leading-relaxed"
             style={{
-              color: dark ? "hsl(36 33% 95% / 0.78)" : "hsl(var(--muted-foreground))",
+              color: dark ? "hsl(0 0% 100% / 0.78)" : "hsl(var(--muted-foreground))",
             }}
           >
             {subtitle}
@@ -157,8 +157,8 @@ const PageHero = ({
       {footnote &&
         block(4,
           <div
-            className="mt-6 text-sm leading-relaxed"
-            style={{ color: dark ? "hsl(36 33% 95% / 0.62)" : "hsl(var(--muted-foreground))" }}
+            className="mt-6 text-label leading-relaxed"
+            style={{ color: dark ? "hsl(0 0% 100% / 0.62)" : "hsl(var(--muted-foreground))" }}
           >
             {footnote}
           </div>

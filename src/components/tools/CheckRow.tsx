@@ -23,8 +23,8 @@ export const CheckRow = ({ label, hint, checked, onChange, disabled }: CheckRowP
       className="mt-0.5 h-5 w-5 shrink-0 rounded accent-[hsl(var(--primary))]"
     />
     <span className="min-w-0">
-      <span className="block text-sm font-semibold text-foreground leading-snug">{label}</span>
-      {hint && <span className="block text-xs text-muted-foreground leading-relaxed mt-0.5">{hint}</span>}
+      <span className="block text-label font-semibold text-foreground leading-snug">{label}</span>
+      {hint && <span className="block text-label text-muted-foreground leading-relaxed mt-0.5">{hint}</span>}
     </span>
   </label>
 );

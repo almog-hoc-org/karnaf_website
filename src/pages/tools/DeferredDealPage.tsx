@@ -101,7 +101,7 @@ const DeferredDealPage = () => (
             <Reveal delay={0.05}>
               <div className="rounded-3xl border border-border bg-secondary/50 p-6">
                 <p className="font-bold text-foreground mb-3">שלוש שאלות לקבלן לפני החתימה</p>
-                <ul className="space-y-3 text-[0.9375rem] text-foreground/85 leading-relaxed list-disc pr-5">
+                <ul className="space-y-3 text-body text-foreground/85 leading-relaxed list-disc pr-5">
                   <li>מה המחיר לאותה דירה בלוח תשלומים רגיל, ומה במזומן? בלי מחיר ייחוס אי אפשר לדעת כמה המבצע שווה.</li>
                   <li>האם התשלום הנדחה צמוד? איזה חלק, ומאיזה מדד בסיס?</li>
                   <li>
@@ -118,12 +118,12 @@ const DeferredDealPage = () => (
                 rel="noopener noreferrer"
                 className="group block rounded-3xl border border-accent/40 bg-accent/5 p-6 transition-colors hover:border-accent"
               >
-                <p className="text-sm font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
+                <p className="text-label font-bold text-accent mb-1.5">קרנף אנליסט · חינם</p>
                 <p className="font-bold text-foreground leading-snug mb-2">אין מחיר רגיל להשוות אליו?</p>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                <p className="text-label text-muted-foreground leading-relaxed mb-3">
                   השוו את המחיר לעסקאות שדווחו לרשות המסים באותה שכונה ובפרויקטים דומים.
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                <span className="inline-flex items-center gap-1.5 text-label font-bold text-primary">
                   לבדיקת המחיר
                   <ExternalLink size={14} aria-hidden />
                   <span className="sr-only">(נפתח בחלון חדש)</span>
@@ -136,7 +136,7 @@ const DeferredDealPage = () => (
                 className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
               >
                 <span>
-                  <span className="block text-sm text-muted-foreground mb-1">המדריך המלא</span>
+                  <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>
                   <span className="font-bold text-foreground leading-snug">
                     מבצעי מימון של קבלנים ב-2026: כמה באמת עולה דירה ב-20/80
                   </span>

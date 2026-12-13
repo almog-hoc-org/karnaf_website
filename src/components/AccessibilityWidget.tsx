@@ -199,7 +199,7 @@ const AccessibilityWidget = () => {
               <div className="sticky top-0 bg-card z-10 flex items-center justify-between p-4 border-b border-border">
                 <div className="flex items-center gap-2">
                   <Accessibility className="w-5 h-5 text-accent" />
-                  <h2 className="text-lg font-bold text-foreground">תפריט נגישות</h2>
+                  <h2 className="text-lead font-bold text-foreground">תפריט נגישות</h2>
                 </div>
                 <button
                   onClick={() => setIsOpen(false)}
@@ -215,7 +215,7 @@ const AccessibilityWidget = () => {
                 {hasActiveSettings && (
                   <button
                     onClick={resetAll}
-                    className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-destructive/30 text-destructive hover:bg-destructive/10 transition-colors text-sm font-medium"
+                    className="w-full flex items-center justify-center gap-2 py-2 rounded-lg border border-destructive/30 text-destructive hover:bg-destructive/10 transition-colors text-label font-normal"
                   >
                     <RotateCcw className="w-4 h-4" />
                     איפוס כל ההגדרות
@@ -232,7 +232,7 @@ const AccessibilityWidget = () => {
                       onClick={() => update("fontSize", Math.max(0, settings.fontSize - 1))}
                       disabled={settings.fontSize <= 0}
                     />
-                    <span className="flex-1 text-center text-sm text-muted-foreground">
+                    <span className="flex-1 text-center text-label text-muted-foreground">
                       גודל טקסט {settings.fontSize > 0 ? `+${settings.fontSize}` : "רגיל"}
                     </span>
                     <ToggleButton
@@ -329,13 +329,13 @@ const AccessibilityWidget = () => {
                     setShowStatement(true);
                     setIsOpen(false);
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-muted hover:bg-muted/80 transition-colors text-sm font-medium text-foreground"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-muted hover:bg-muted/80 transition-colors text-label font-normal text-foreground"
                 >
                   <FileText className="w-4 h-4" />
                   הצהרת נגישות
                 </button>
 
-                <p className="text-xs text-muted-foreground text-center">
+                <p className="text-label text-muted-foreground text-center">
                   תקן IS 5568 | WCAG 2.1 AA
                 </p>
               </div>
@@ -358,7 +358,7 @@ const AccessibilityWidget = () => {
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <div>
-    <h3 className="text-sm text-muted-foreground mb-2">{title}</h3>
+    <h3 className="text-label text-muted-foreground mb-2">{title}</h3>
     <div className="space-y-2">{children}</div>
   </div>
 );
@@ -376,7 +376,7 @@ const ToggleRow = ({
 }) => (
   <button
     onClick={onClick}
-    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-all text-sm font-medium focus:outline-none focus:ring-2 focus:ring-ring ${
+    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-all text-label font-normal focus:outline-none focus:ring-2 focus:ring-ring ${
       active
         ? "border-primary bg-primary/10 text-primary"
         : "border-border bg-card text-foreground hover:bg-muted"

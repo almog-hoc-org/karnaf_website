@@ -25,7 +25,7 @@ export function ChipGroup<T extends string | number>({
   const id = useId();
   return (
     <div role="group" aria-labelledby={id}>
-      <p id={id} className="text-sm font-semibold text-foreground mb-2.5">
+      <p id={id} className="text-label font-semibold text-foreground mb-2.5">
         {label}
       </p>
       <div className={`grid ${columns} gap-2`}>
@@ -37,7 +37,7 @@ export function ChipGroup<T extends string | number>({
               type="button"
               aria-pressed={on}
               onClick={() => onChange(o)}
-              className={`min-h-[44px] rounded-full border px-3 text-sm font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+              className={`min-h-[44px] rounded-full border px-3 text-label font-bold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                 on
                   ? "bg-primary text-primary-foreground border-primary"
                   : "bg-background text-foreground border-border hover:border-primary/40"

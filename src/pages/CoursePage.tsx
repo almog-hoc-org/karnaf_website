@@ -117,7 +117,7 @@ const CheckoutCta = ({
       >
         <Button
           size="lg"
-          className="group bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base px-8 py-6 rounded-full gap-2 transition-all w-full sm:w-auto active:scale-[0.98]"
+          className="group bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body px-8 py-6 rounded-full gap-2 transition-all w-full sm:w-auto active:scale-[0.98]"
         >
           {label}
           <span
@@ -177,7 +177,7 @@ const CoursePage = () => {
               {/* One approved headline — each line nowrap so the split stays
                   exactly two lines; the narrow-viewport size guard keeps the
                   longer first line on one row. */}
-              <h1 className="text-display-lg max-[380px]:text-[2rem] md:text-display-xl text-foreground mb-7">
+              <h1 className="text-heading max-[380px]:text-heading md:text-display text-foreground mb-7">
                 <span className="whitespace-nowrap">לעסקה הגדולה בחיים</span>
                 <br />
                 <span className="text-accent whitespace-nowrap">מגיעים מוכנים</span>
@@ -185,7 +185,7 @@ const CoursePage = () => {
             </div>
 
             <div className="rise-in" style={{ "--d": "0.1s" } as CSSProperties}>
-              <p className="text-body-lg lg:text-xl leading-relaxed max-w-2xl mx-auto mb-8 text-foreground/85">
+              <p className="text-lead lg:text-title leading-relaxed max-w-2xl mx-auto mb-8 text-foreground/85">
                 ב-2026 כוח המיקוח עבר לקונים — אבל רק למי שיודע לבדוק מחיר, לקרוא
                 מבצע מימון ולהתמקח עם מספרים. ״המדריך המעשי לרכישת דירה״ מכניס
                 אתכם לחדר עם הידע, השיטה והביטחון של הצד שהגיע מוכן.
@@ -206,13 +206,13 @@ const CoursePage = () => {
               >
                 <Button
                   size="lg"
-                  className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-10 py-6 rounded-full transition-all w-full sm:w-auto active:scale-[0.98]"
+                  className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-10 py-6 rounded-full transition-all w-full sm:w-auto active:scale-[0.98]"
                 >
                   קחו אותי לקורס
                   <span aria-hidden className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                 </Button>
               </a>
-              <p className="text-sm mt-4 text-muted-foreground">
+              <p className="text-label mt-4 text-muted-foreground">
                 <bdi dir="ltr" className="tabular-nums">₪{COURSE_PRICE.toLocaleString("en-US")}</bdi> {COURSE_INSTALLMENTS_LABEL} · {TOTAL_PARTS} חלקים, {TOTAL_CHAPTERS} פרקים · גישה מלאה ל-{COURSE_ACCESS_LABEL}
               </p>
               <a
@@ -233,7 +233,7 @@ const CoursePage = () => {
       <section className="bg-background pb-section-md">
         <div className="container mx-auto px-6 max-w-4xl">
           <Reveal>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-3">
+            <h2 className="text-heading font-bold text-foreground text-center mb-3">
               רגע לפני שממשיכים, צפו בזה
             </h2>
             <p
@@ -254,7 +254,7 @@ const CoursePage = () => {
       <SectionDark id="program" size="md" glow="top-end" className="pb-4 md:pb-6">
         <div ref={curriculumRef} className="container mx-auto px-6 max-w-5xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-white mb-5 text-center">
+            <h2 className="text-heading text-white mb-5 text-center">
               <span className="whitespace-nowrap">{TOTAL_PARTS} חלקים.</span>{" "}
               <span className="whitespace-nowrap">{TOTAL_CHAPTERS} פרקים.</span>
               <br />
@@ -263,8 +263,8 @@ const CoursePage = () => {
           </Reveal>
           <Reveal delay={0.08}>
             <p
-              className="text-body-lg mb-10 leading-relaxed text-center max-w-2xl mx-auto"
-              style={{ color: "hsl(36 33% 95% / 0.72)" }}
+              className="text-lead mb-10 leading-relaxed text-center max-w-2xl mx-auto"
+              style={{ color: "hsl(0 0% 100% / 0.72)" }}
             >
               כל שלב בדרך מכוסה לעומק — מהתקציב, דרך החיפוש, הבדיקות והמשא
               ומתן, ועד המפתח — בשיעורים קצרים וחדים של 3 עד 10 דקות.
@@ -278,11 +278,11 @@ const CoursePage = () => {
               {featureStrip.map((f) => (
                 <div
                   key={f.text}
-                  className="flex flex-col items-center text-center gap-3 rounded-xl px-4 py-4 border text-sm leading-snug"
+                  className="flex flex-col items-center text-center gap-3 rounded-xl px-4 py-4 border text-label leading-snug"
                   style={{
-                    backgroundColor: "hsl(36 33% 95% / 0.04)",
-                    borderColor: "hsl(36 33% 95% / 0.12)",
-                    color: "hsl(36 33% 95% / 0.85)",
+                    backgroundColor: "hsl(0 0% 100% / 0.04)",
+                    borderColor: "hsl(0 0% 100% / 0.12)",
+                    color: "hsl(0 0% 100% / 0.85)",
                   }}
                 >
                   <f.icon size={18} className="text-accent shrink-0" />
@@ -308,14 +308,14 @@ const CoursePage = () => {
       <section ref={mistakeRef} className="py-section-md bg-background">
         <div className="container mx-auto px-6 max-w-5xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-5 text-center max-w-3xl mx-auto">
+            <h2 className="text-heading text-foreground mb-5 text-center max-w-3xl mx-auto">
               טעות בדירה לא מרגישים ביום&nbsp;החתימה.
               <br />
               <span className="text-accent">מרגישים אותה עשר שנים.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="text-body-lg text-muted-foreground mb-10 leading-relaxed text-center max-w-2xl mx-auto">
+            <p className="text-lead text-muted-foreground mb-10 leading-relaxed text-center max-w-2xl mx-auto">
               אף אחד לא מתכנן לשלם 100,000&nbsp;₪ מיותרים. זה פשוט קורה — למי שלא
               ידע מה לבדוק.
             </p>
@@ -339,14 +339,14 @@ const CoursePage = () => {
       <SectionDark size="md" glow="bottom">
         <div ref={storyRef} className="container mx-auto px-6 max-w-3xl text-center">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-white mb-6">
+            <h2 className="text-heading text-white mb-6">
               את הניסיון הזה צברנו בשטח — עסקה אחרי&nbsp;עסקה.
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p
-              className="text-body-lg leading-relaxed mb-6 max-w-2xl mx-auto"
-              style={{ color: "hsl(36 33% 95% / 0.78)" }}
+              className="text-lead leading-relaxed mb-6 max-w-2xl mx-auto"
+              style={{ color: "hsl(0 0% 100% / 0.78)" }}
             >
               אנחנו בתוך שוק הנדל״ן מאז {ACTIVE_SINCE} — מהעסקה הראשונה שעשינו בעצמנו
               ועד {TOTAL_CLIENTS_STAT} הלקוחות והתלמידים שעברו אצלנו. אחרי מאות ליוויים
@@ -358,7 +358,7 @@ const CoursePage = () => {
             </p>
           </Reveal>
           <Reveal delay={0.18}>
-            <p className="text-lg font-bold text-accent mb-10 max-w-2xl mx-auto">
+            <p className="text-lead font-bold text-accent mb-10 max-w-2xl mx-auto">
               ולמה דווקא קרנף? עור עבה, רגליים יציבות על הקרקע, וקרן
               אחת שמכוונת רק קדימה. מאיים למי שמולו — הגנה למי שלצידו.
             </p>
@@ -375,8 +375,8 @@ const CoursePage = () => {
                 decoding="async"
               />
               <figcaption
-                className="text-center text-sm mt-3"
-                style={{ color: "hsl(36 33% 95% / 0.6)" }}
+                className="text-center text-label mt-3"
+                style={{ color: "hsl(0 0% 100% / 0.6)" }}
               >
                 איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן
               </figcaption>
@@ -408,13 +408,13 @@ const CoursePage = () => {
       <section className="py-section-sm bg-card border-y border-border">
         <div className="container mx-auto px-6">
           <Reveal>
-            <p className="font-serif text-2xl md:text-[2rem] leading-snug text-foreground text-center text-balance max-w-3xl mx-auto">
+            <p className="text-heading leading-snug text-foreground text-center text-balance max-w-3xl mx-auto">
               <strong className="tabular-nums">{TOTAL_CLIENTS_STAT}</strong> {TOTAL_CLIENTS_LABEL},{" "}
               <strong className="tabular-nums">{COURSE_STUDENTS_STAT}</strong> {COURSE_STUDENTS_LABEL}, ו-
               <strong className="tabular-nums">{YEARS_EXPERIENCE_STAT}</strong> {YEARS_EXPERIENCE_LABEL} — מאז {ACTIVE_SINCE}.
             </p>
           </Reveal>
-          <p className="text-center text-sm font-bold text-muted-foreground mt-6">
+          <p className="text-center text-label font-bold text-muted-foreground mt-6">
             מספרים, לא תחושות.
           </p>
         </div>
@@ -424,12 +424,12 @@ const CoursePage = () => {
       <section ref={testimonialsRef} className="py-section-md bg-background">
         <div className="container mx-auto px-6 max-w-5xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-4 text-center">
+            <h2 className="text-heading text-foreground mb-4 text-center">
               הם היו בדיוק במקום שלכם.
             </h2>
           </Reveal>
           <Reveal delay={0.06}>
-            <p className="text-body-lg text-muted-foreground mb-10 leading-relaxed text-center max-w-xl mx-auto">
+            <p className="text-lead text-muted-foreground mb-10 leading-relaxed text-center max-w-xl mx-auto">
               בוגרי הקורס, במילים שלהם.
             </p>
           </Reveal>
@@ -442,7 +442,7 @@ const CoursePage = () => {
           {/* Honesty guard — accompaniment outcomes are labeled as such and
               never presented as results of the self-serve course. */}
           <Reveal delay={0.12}>
-            <p className="text-eyebrow text-muted-foreground text-center mt-10 mb-6">
+            <p className="text-label text-muted-foreground text-center mt-10 mb-6">
               ומהלקוחות שליווינו יד ביד בליווי האישי:
             </p>
           </Reveal>
@@ -459,12 +459,12 @@ const CoursePage = () => {
       <section ref={quizRef} className="py-section-md bg-card border-y border-border">
         <div className="container mx-auto px-6 max-w-4xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-4 text-center">
+            <h2 className="text-heading text-foreground mb-4 text-center">
               הקורס מתאים לכם עכשיו?
             </h2>
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="text-body-lg text-muted-foreground mb-8 leading-relaxed text-center max-w-2xl mx-auto">
+            <p className="text-lead text-muted-foreground mb-8 leading-relaxed text-center max-w-2xl mx-auto">
               ארבע שאלות, חצי דקה. בסוף תקבלו תשובה כנה — גם אם היא ״עוד מוקדם לכם״.
             </p>
           </Reveal>
@@ -475,7 +475,7 @@ const CoursePage = () => {
           </Reveal>
           <Reveal delay={0.2}>
             <div className="max-w-2xl mx-auto mt-10 rounded-2xl border border-dashed border-border bg-background p-6 text-center">
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-label text-muted-foreground leading-relaxed">
                 <span className="font-bold text-foreground">למי זה לא מתאים:</span>{" "}
                 אם אתם לא מתכננים לקנות בשנתיים הקרובות — תעקבו אחרינו בינתיים,
                 זה מספיק. ואם אתם מעדיפים שמישהו יעשה את הדרך בשבילכם —{" "}
@@ -514,7 +514,7 @@ const CoursePage = () => {
       <section className="py-section-md bg-background">
         <div className="container mx-auto px-6 max-w-3xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-10 text-center">
+            <h2 className="text-heading text-foreground mb-10 text-center">
               שאלות נפוצות
             </h2>
           </Reveal>
@@ -536,10 +536,10 @@ const CoursePage = () => {
                   value={`faq-${i}`}
                   className="border border-border rounded-xl px-5 bg-card"
                 >
-                  <AccordionTrigger className="text-base font-bold text-foreground hover:no-underline hover:text-accent">
+                  <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-accent">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground leading-relaxed">
+                  <AccordionContent className="text-body text-muted-foreground leading-relaxed">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>

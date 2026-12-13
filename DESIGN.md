@@ -2,47 +2,49 @@
 
 ## Theme
 
-**Editorial cream — a book on buying a home: cream page, navy ink, serif headlines, one amber accent.** Dark ink sections are islands (at most one or two per page), never the front door.
+**White, ink and one orange. One typeface, six sizes, three weights.** The site sells two things — ליווי משקיעים and the digital courses — and the design steps back so they read clearly: a lot of air, short centred headings, a light-grey section alternating with white, at most one dark section per page.
 
-הסצנה הפיזית: ישראלי בן 32 גולש בלילה לפני שינה במיטה, אחרי יום עבודה ארוך, מחפש "האם כדאי לי קורס נדל״ן". האתר צריך להרגיש כמו ספר נדל״ן עם cover מעוצב — לא כמו "buy now!" landing page. מצב הנפש: שקט-מהורהר, לא pitch-energetic. לכן: light cream background as default, dark cinematic sections כאיים של drama (CTA, course content), אבל לא הtext מוצף בdark mode.
+הסצנה: ישראלי בן 32 בודק מהנייד אם יש על מי לסמוך לפני עסקה של מיליוני שקלים. האתר צריך להרגיש כמו מוצר של חברה רצינית ומסודרת, לא כמו דף נחיתה. שקט, מדויק, מספרים אמיתיים.
 
 ## Color Palette
 
-OKLCH-equivalent (HSL with low chroma at extremes per impeccable laws):
-
-The source of truth is `src/index.css`. Key committed values:
+The source of truth is `src/index.css`.
 
 ```css
 :root {
-  --background: 36 33% 95%;       /* tinted cream — chroma toward warm */
-  --foreground: 215 26% 23%;      /* navy ink */
-  --primary: 217 42% 15%;         /* deep navy, not #000 */
-  --primary-foreground: 36 33% 95%;
-  --accent: 24 80% 52%;           /* warm amber — single committed accent */
-  --accent-foreground: 217 42% 15%; /* navy on amber — ~5.1:1, AA for all text */
-  --muted-foreground: 215 16% 44%;  /* 4.75:1+ on cream — WCAG AA body text */
-  --card: 0 0% 100%;
-  --ink: 217 50% 8%;              /* cinematic dark sections */
+  --background: 0 0% 100%;        /* white */
+  --foreground: 240 3% 12%;       /* #1d1d1f ink */
+  --secondary: 240 11% 96%;       /* #f5f5f7 — alternating section, card fill on white */
+  --muted-foreground: 240 2% 44%; /* #6e6e73 — 5.0:1 on white, 4.6:1 on the grey */
+  --border: 240 6% 83%;           /* #d2d2d7 hairline */
+  --primary: 217 40% 11%;         /* blue-black: the dark section, dark buttons */
+  --ink: 217 50% 7%;
+  --accent: 24 80% 52%;           /* brand orange: the primary button, links */
+  --accent-foreground: 240 3% 12%;/* ink on orange — AA at any size (white is 3.1:1) */
 }
 ```
 
-**Color strategy: Restrained.** Tinted neutrals (cream + navy with amber accent ≤10% surface). Not Drenched, not Full-palette. The amber is the only saturated color and it earns each appearance — primarily on CTAs and key pricing numbers.
-
-Pure `#000` and `#fff` are forbidden. Cream is `36 33% 95%` (warm tint). White cards are HSL `0 0% 100%` only inside cream context where they read as white-on-cream not white-on-white.
+Orange appears on the primary action, on links and on the one number a section is about. Nothing else is coloured. Orange as text follows the surface (`text-accent`, see CLAUDE.md).
 
 ## Typography
 
-- **Two voices, both self-hosted** (no Google Fonts `<link>`):
-  - **Headings — Frank Ruhl Libre Variable** (`@fontsource-variable/frank-ruhl-libre`, Hebrew cut preloaded). Every `h1`–`h4` and every `text-display-*` size, always weight 700 — one base rule in `index.css`. No per-heading weight, family or negative tracking. Heading-like statements in a `<p>` (a card's one-line claim, a pull quote): `font-serif font-bold`.
-  - **Text, UI & numbers — Rubik Variable**: body, labels, buttons, forms, calculators. Big numbers (prices, stats) are Rubik 900 with `tabular-nums`, even at display size (`font-sans font-black`).
-- **Body weight:** 400-500.
-- **Eyebrow (`text-eyebrow`):** 13px / 700 / 0.02em — Hebrew has no capitals: never `uppercase` or wide tracking. And no kicker above a heading unless it carries information (a part number); the heading speaks for itself.
-- **Hierarchy ratio:** ≥1.4 between scale steps. Display-xl is 6rem max, body is 1rem; not flat.
+- **One typeface, self-hosted: Heebo Variable** (`@fontsource-variable/heebo`, Hebrew + Latin preloaded). No second family, no serif, no mono — `font-serif`/`font-sans`/`font-mono` do not exist.
+- **Six sizes, and only these** (`tailwind.config.ts` replaces Tailwind's scale, so `text-sm`, `text-2xl` or `text-[1.3rem]` produce nothing and fail `src/lib/typography.test.ts`):
 
-Sizes live in `tailwind.config.ts` (`fontSize`): display-xl `clamp(3rem, 7vw, 6rem)` / 1.02, display-lg `clamp(2.25rem, 4vw, 3.75rem)` / 1.08, display-md `clamp(1.75rem, 3vw, 2.75rem)` / 1.15 — the serif needs a little more leading than the old black sans.
+| Class | Size | Use |
+|---|---|---|
+| `text-display` | `clamp(2.5rem, 6vw, 4.5rem)` / 1.1 / 700 | the page H1, one closing statement |
+| `text-heading` | `clamp(1.75rem, 3.5vw, 2.75rem)` / 1.15 / 700 | section headings |
+| `text-title` | 1.375rem / 1.3 | card titles (h3/h4 are 600) |
+| `text-lead` | 1.25rem / 1.5 | the paragraph under a heading |
+| `text-body` | 1.0625rem / 1.6 | text (also the `body` default) |
+| `text-label` | 0.875rem / 1.45 | labels, captions, small print |
 
-Body line-height 1.85 (Hebrew RTL needs more than 1.5 — diacritics/letters take vertical space).
-Body line-length capped at ~70ch via `max-w-2xl` containers.
+- **Three weights:** 400 text, 600 card titles / labels / buttons (`font-semibold`), 700 headings and numbers (`font-bold`). `h1`/`h2` are 700 and `h3`/`h4` 600 from `index.css` — no weight class on a heading. 500, 800 and 900 do not exist.
+- **No letter-spacing** anywhere (`tracking-*` fails the test). Hebrew has no capitals: no `uppercase`.
+- Numbers: same typeface, `font-bold tabular-nums`.
+- No kicker above a heading unless it carries information.
+- Line length: `max-w-[60ch]` or narrower for paragraphs.
 
 ## Layout
 
@@ -57,24 +59,17 @@ Body line-length capped at ~70ch via `max-w-2xl` containers.
 
 **Cadence rule:** Index page לא יותר מ-3 sections רצופים באותו size. Mix md and lg.
 
-**Container:** `max-w-7xl mx-auto px-5 md:px-6`. Inner content `max-w-3xl` for prose, `max-w-5xl` for grids.
+**Container:** one content width — `max-w-6xl mx-auto px-5 md:px-6` (the nav and footer use it too). Prose narrows to `max-w-3xl`.
 
-**Cards:** Cream-on-cream cards with warm `--border` (`36 22% 85%`) hairlines. Internal `p-6 md:p-8`. No nested cards.
+**Cards:** 24px radius (`rounded-2xl`/`rounded-3xl` are both 1.5rem). On white a card is the grey fill (`bg-secondary`) with no border; on the grey section it is white. Internal `p-6 md:p-8`. No nested cards, no double frames.
+
+**Buttons — two kinds only:** `.btn-primary` (filled orange pill, ink label) and `.btn-link` (text link with an arrow). One primary per screen.
 
 **No glassmorphism, no side-stripe borders, no card-grid-of-three repeating endlessly.** Where 3-up grid exists (Services, Properties), each card has different content shape (number eyebrow, title, body, list, optional badge) — not identical icon-heading-text template.
 
 ## Elevation / Shadows
 
-```css
-.shadow-depth-1  /* subtle, default cards */
-.shadow-depth-2  /* hover state */
-.shadow-depth-3  /* prominent CTA cards (pricing) */
-.shadow-depth-4  /* modals */
-
-.shadow-glow-accent  /* amber-glow under primary CTA */
-```
-
-Glow shadows used sparingly (פעם 1-2 בעמוד). Not on every card.
+`shadow-depth-1…4` — neutral ink, low opacity. Menus and popovers only; cards separate by fill, not by shadow.
 
 ## Motion
 
@@ -127,9 +122,9 @@ Lucide React only. No emoji as icons. Standard sizes 16/18/24/32 (4px-grid). Str
 
 ## Imagery
 
-- Heroes are type and a working tool, not photography: the home hero pairs the serif H1 with a live cost check (`components/home/HeroCostCheck.tsx`). No stock or generated city photos — real photography of the team or real deals only, when it exists.
+- Heroes are type and a working tool, not photography: the home page carries a live cost check (`components/home/HeroCostCheck.tsx`). No stock or generated city photos — real photography of the team or real deals only, when it exists.
 - OG image: 1200×630, rendered from the site's own fonts and palette by `scripts/og-image.mjs` (run by hand, commit `public/og-image.jpg`).
-- Mascot (קרנף): consistent generated style, 3-quarter pose, cream background.
+- Mascot (קרנף): the logo mark only.
 - No founder stock photos. Real photoshoot or none.
 
 ## RTL Hebrew Specifics

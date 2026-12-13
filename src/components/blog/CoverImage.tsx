@@ -18,9 +18,9 @@ interface CoverImageProps {
 
 /* "sm" is a phone thumbnail that grows back into a card from `sm` up. */
 const FALLBACK = {
-  sm: { label: "text-sm sm:text-xl md:text-2xl", pad: "p-3 sm:p-5 md:p-6", mark: "hidden sm:block" },
-  md: { label: "text-xl md:text-2xl", pad: "p-5 md:p-6", mark: "" },
-  lg: { label: "text-2xl md:text-4xl", pad: "p-5 md:p-6", mark: "" },
+  sm: { label: "text-label sm:text-title md:text-title", pad: "p-3 sm:p-5 md:p-6", mark: "hidden sm:block" },
+  md: { label: "text-title", pad: "p-5 md:p-6", mark: "" },
+  lg: { label: "text-heading", pad: "p-5 md:p-6", mark: "" },
 } as const;
 
 /**
@@ -52,7 +52,7 @@ export const CoverImage = ({
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to right, hsl(36 33% 95% / 0.07) 1px, transparent 1px), linear-gradient(to bottom, hsl(36 33% 95% / 0.07) 1px, transparent 1px)",
+              "linear-gradient(to right, hsl(0 0% 100% / 0.07) 1px, transparent 1px), linear-gradient(to bottom, hsl(0 0% 100% / 0.07) 1px, transparent 1px)",
             backgroundSize: "44px 44px",
             WebkitMaskImage: "linear-gradient(200deg, black 10%, transparent 85%)",
             maskImage: "linear-gradient(200deg, black 10%, transparent 85%)",
@@ -67,13 +67,13 @@ export const CoverImage = ({
         />
         <div className="absolute inset-0 grain-texture" />
         <span
-          className={`absolute top-4 start-5 text-xs font-bold text-[hsl(var(--ink-foreground)/0.6)] ${FALLBACK[size].mark}`}
+          className={`absolute top-4 start-5 text-label font-bold text-[hsl(var(--ink-foreground)/0.6)] ${FALLBACK[size].mark}`}
         >
           קרנף נדל״ן · ידע
         </span>
         <div className={`absolute inset-x-0 bottom-0 ${FALLBACK[size].pad}`}>
           <span className="mb-2 block h-[2px] w-8 rounded-full bg-accent sm:mb-3" />
-          <span className={`block font-black leading-tight tracking-[-0.02em] ${FALLBACK[size].label}`}>
+          <span className={`block font-bold leading-tight ${FALLBACK[size].label}`}>
             {CATEGORY_LABELS[category]}
           </span>
         </div>

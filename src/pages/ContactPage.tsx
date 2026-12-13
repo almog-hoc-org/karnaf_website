@@ -93,7 +93,7 @@ const ContactPage = () => {
             <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors shadow-glow-accent"
+                className="group w-full sm:w-auto inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors shadow-glow-accent"
               >
                 <MessageCircle size={20} aria-hidden />
                 כתבו לנו בוואטסאפ
@@ -139,7 +139,7 @@ const ContactPage = () => {
                   <Reveal delay={i * 0.05} y={14}>
                     <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-3 md:gap-10 items-center py-6 md:py-7">
                       <div>
-                        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug mb-1">
+                        <h2 className="text-title font-bold text-foreground leading-snug mb-1">
                           {r.title}
                         </h2>
                         <p className="text-muted-foreground leading-relaxed">
@@ -187,7 +187,7 @@ const ContactPage = () => {
               <SplitReveal
                 text="השאירו פרטים ונחזור אליכם."
                 highlight={["נחזור", "אליכם."]}
-                className="text-display-sm md:text-display-md font-bold text-foreground mb-3"
+                className="text-heading font-bold text-foreground mb-3"
               />
               <Reveal delay={0.06}>
                 <p className="text-muted-foreground mb-8">{RESPONSE}, בשעות הפעילות.</p>
@@ -199,7 +199,7 @@ const ContactPage = () => {
 
             <Reveal delay={0.12}>
               <div className="rounded-3xl bg-background border border-border p-6 md:p-8">
-                <h2 className="text-lg font-bold text-foreground mb-5">או ישירות</h2>
+                <h2 className="text-lead font-bold text-foreground mb-5">או ישירות</h2>
                 <ul className="space-y-1">
                   {[
                     {
@@ -224,7 +224,7 @@ const ContactPage = () => {
                         <span className="min-w-0">
                           <span className="block font-bold text-foreground">{c.label}</span>
                           <span
-                            className="block text-sm text-muted-foreground truncate"
+                            className="block text-label text-muted-foreground truncate"
                             {...(c.ltr ? { dir: "ltr", style: { textAlign: "right" } } : {})}
                           >
                             {c.value}
@@ -234,7 +234,7 @@ const ContactPage = () => {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 pt-5 border-t border-border space-y-3 text-sm text-muted-foreground">
+                <div className="mt-5 pt-5 border-t border-border space-y-3 text-label text-muted-foreground">
                   <p className="flex items-start gap-3">
                     <Clock size={18} aria-hidden className="shrink-0 mt-0.5 text-primary" />
                     <span>
@@ -258,7 +258,7 @@ const ContactPage = () => {
       <section className="py-section-md bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-3xl">
           <Reveal>
-            <h2 className="text-display-sm md:text-display-md text-foreground mb-8 md:mb-10 text-center">
+            <h2 className="text-heading text-foreground mb-8 md:mb-10 text-center">
               שאלות נפוצות
             </h2>
           </Reveal>
@@ -270,10 +270,10 @@ const ContactPage = () => {
                   value={`faq-${i}`}
                   className="border border-border rounded-xl px-5 bg-card"
                 >
-                  <AccordionTrigger className="text-base font-bold text-foreground hover:no-underline hover:text-primary text-right min-h-[44px]">
+                  <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-primary text-right min-h-[44px]">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground leading-[1.85]">
+                  <AccordionContent className="text-body text-muted-foreground leading-[1.85]">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>

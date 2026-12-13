@@ -124,8 +124,8 @@ const RentVsBuyCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">לקנות או לשכור את אותה דירה</h2>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <h2 className="text-title font-bold text-foreground leading-snug">לקנות או לשכור את אותה דירה</h2>
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           נתוני 2026
         </span>
       </div>
@@ -189,7 +189,7 @@ const RentVsBuyCalculator = () => {
         />
 
         <fieldset className="rounded-2xl border border-border p-4 md:p-5 space-y-5">
-          <legend className="px-1 text-sm font-semibold text-foreground">הנחות — שנו לפי המצב שלכם</legend>
+          <legend className="px-1 text-label font-semibold text-foreground">הנחות — שנו לפי המצב שלכם</legend>
           <div>
             <ChipGroup<number>
               label="ריבית המשכנתא"
@@ -202,7 +202,7 @@ const RentVsBuyCalculator = () => {
               format={(v) => formatPercent(v)}
               columns="grid-cols-3"
             />
-            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-2 text-label text-muted-foreground leading-relaxed">
               <bdi dir="ltr">{formatPercent(PRIME_RATE.value)}</bdi> הוא הפריים היום. משכנתא ל-
               {PAYMENT_TO_INCOME.value.maxYears} שנה.
             </p>
@@ -219,7 +219,7 @@ const RentVsBuyCalculator = () => {
               format={(v) => formatPercent(v)}
               columns="grid-cols-3"
             />
-            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-2 text-label text-muted-foreground leading-relaxed">
               בשנה האחרונה: <bdi dir="ltr">{formatPercent(RENT_CHANGE_12M.value.renewals)}</bdi> למי שחידש חוזה,{" "}
               <bdi dir="ltr">{formatPercent(RENT_CHANGE_12M.value.newTenants)}</bdi> לשוכרים חדשים; האינפלציה{" "}
               <bdi dir="ltr">{formatPercent(INFLATION_12M.value)}</bdi>.
@@ -237,7 +237,7 @@ const RentVsBuyCalculator = () => {
               format={(v) => formatPercent(v)}
               columns="grid-cols-3"
             />
-            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            <p className="mt-2 text-label text-muted-foreground leading-relaxed">
               <bdi dir="ltr">{formatPercent(BOI_RATE.value)}</bdi> היא ריבית בנק ישראל. לפני מס; המס, 25% מהרווח
               הריאלי, מחושב בסוף.
             </p>
@@ -258,14 +258,14 @@ const RentVsBuyCalculator = () => {
 
       {!base.feasible ? (
         <div className="mt-7 rounded-2xl border border-accent/40 bg-accent/5 p-5" aria-live="polite">
-          <p className="text-sm font-bold text-foreground mb-1">ההון העצמי לא מספיק לקנייה במחיר הזה</p>
-          <p className="text-sm text-foreground/85 leading-relaxed">
+          <p className="text-label font-bold text-foreground mb-1">ההון העצמי לא מספיק לקנייה במחיר הזה</p>
+          <p className="text-label text-foreground/85 leading-relaxed">
             צריך לפחות <ILS n={base.minEquity} className="font-semibold" />: 25% מהמחיר, ועוד מס הרכישה ועלויות
             הקנייה. שנו את המחיר או את ההון העצמי.
           </p>
           <Link
             to={`/tools/affordability?equity=${equity}`}
-            className="group mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-primary"
+            className="group mt-2 inline-flex min-h-[44px] items-center gap-2 text-label font-bold text-primary"
           >
             עד איזה מחיר אתם יכולים להגיע
             <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />
@@ -293,12 +293,12 @@ const RentVsBuyCalculator = () => {
             )}
           </ResultPanel>
 
-          <table className="mt-6 w-full text-sm">
-            <caption className="text-right text-sm font-semibold text-foreground mb-2">
+          <table className="mt-6 w-full text-label">
+            <caption className="text-right text-label font-semibold text-foreground mb-2">
               השווי הנקי שלכם בעוד {yearsLabel(years)}, אחרי מס ועלויות מכירה
             </caption>
             <thead>
-              <tr className="text-muted-foreground text-xs">
+              <tr className="text-muted-foreground text-label">
                 <th scope="col" className="text-right font-semibold pb-2">
                   מחירים בשנה
                 </th>
@@ -331,8 +331,8 @@ const RentVsBuyCalculator = () => {
           </table>
 
           <div className="mt-5 rounded-2xl border border-accent/40 bg-accent/5 p-5">
-            <p className="text-sm font-bold text-foreground mb-1">בחודש הראשון</p>
-            <p className="text-sm text-foreground/85 leading-relaxed">
+            <p className="text-label font-bold text-foreground mb-1">בחודש הראשון</p>
+            <p className="text-label text-foreground/85 leading-relaxed">
               קונים: <ILS n={base.ownerMonthly} className="font-semibold" /> — משכנתא של{" "}
               <ILS n={base.monthlyPayment} /> על <ILS n={base.loan} />
               {upkeep > 0 && (
@@ -348,7 +348,7 @@ const RentVsBuyCalculator = () => {
         </>
       )}
 
-      <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-5 text-label text-muted-foreground leading-relaxed">
         הנחות החישוב: דירה יחידה מיד שנייה דרך מתווך, עם עלויות קנייה באמצע טווחי השוק ומקדמה מכל ההון העצמי;
         במכירה — תיווך ועורך דין באמצע הטווח, ופטור ממס שבח על דירה יחידה. ההשקעה מחויבת במס של{" "}
         {formatPercent(CAPITAL_GAINS_TAX.value * 100, 0)} על הרווח הריאלי. ארנונה וועד בית לא נכללים, כי משלמים

@@ -74,8 +74,8 @@ const PurchaseTaxCalculator = () => {
   return (
     <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
-        <h2 className="text-xl md:text-2xl font-bold text-foreground leading-snug">כמה מס רכישה תשלמו</h2>
-        <span className="shrink-0 text-xs font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
+        <h2 className="text-title font-bold text-foreground leading-snug">כמה מס רכישה תשלמו</h2>
+        <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">
           מדרגות 2026
         </span>
       </div>
@@ -126,15 +126,15 @@ const PurchaseTaxCalculator = () => {
         )}
       </ResultPanel>
 
-      <p className="mt-4 text-sm text-foreground/85 leading-relaxed">
+      <p className="mt-4 text-label text-foreground/85 leading-relaxed">
         <StatusNote status={status} price={price} overCap={r.olehOverCap} />
       </p>
 
       {r.lines.length > 0 && (
-        <table className="mt-6 w-full text-sm">
-          <caption className="text-right text-sm font-semibold text-foreground mb-2">איך זה מחושב</caption>
+        <table className="mt-6 w-full text-label">
+          <caption className="text-right text-label font-semibold text-foreground mb-2">איך זה מחושב</caption>
           <thead>
-            <tr className="text-muted-foreground text-xs">
+            <tr className="text-muted-foreground text-label">
               <th scope="col" className="text-right font-semibold pb-2">חלק מהמחיר</th>
               <th scope="col" className="text-center font-semibold pb-2">שיעור</th>
               <th scope="col" className="text-left font-semibold pb-2">מס</th>
@@ -158,7 +158,7 @@ const PurchaseTaxCalculator = () => {
         </table>
       )}
 
-      <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+      <p className="mt-5 text-label text-muted-foreground leading-relaxed">
         לפי מדרגות סעיף 9 לחוק מיסוי מקרקעין, נכון ל-{formatDateDots(PURCHASE_TAX_ADDITIONAL.asOf)}. החישוב לדירת
         מגורים ואינו ייעוץ מס: הסטטוס שלכם נקבע לפי כל התא המשפחתי ביום הרכישה, ועורך הדין מגיש את
         ההצהרה. לאימות:{" "}

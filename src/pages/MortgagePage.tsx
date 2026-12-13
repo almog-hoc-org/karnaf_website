@@ -160,7 +160,7 @@ const MortgagePage = () => {
             <a href="#contact" className="inline-block w-full sm:w-auto">
               <Button
                 size="lg"
-                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
+                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
               >
                 לבדיקת המשכנתא שלי
                 <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
@@ -180,7 +180,7 @@ const MortgagePage = () => {
         footnote="שיחת היכרות ראשונה ללא עלות וללא התחייבות"
         aside={
           <div className="hidden lg:block rounded-3xl border border-white/12 bg-white/[0.04] p-7">
-            <p className="text-eyebrow text-white/60 mb-5">
+            <p className="text-label text-white/60 mb-5">
               מה יוצא לכם מהשיחה הראשונה
             </p>
             <ul className="space-y-4">
@@ -205,10 +205,10 @@ const MortgagePage = () => {
               <SplitReveal
                 text="חצי אחוז נשמע קטן. על 25 שנה הוא לא."
                 highlight={["הוא", "לא."]}
-                className="text-display-md md:text-display-lg text-foreground leading-[1.02] mb-6"
+                className="text-heading text-foreground leading-[1.02] mb-6"
               />
               <Reveal delay={0.08}>
-                <p className="text-body-lg text-muted-foreground leading-[1.85] max-w-[54ch] mb-5">
+                <p className="text-lead text-muted-foreground leading-[1.85] max-w-[54ch] mb-5">
                   משכנתא נמשכת עשרים ושלושים שנה, ורוב הרוכשים חותמים על ההצעה הראשונה
                   שקיבלו. שחקו עם המספרים: אותה הלוואה, שתי ריביות — וההפרש הוא בדיוק
                   הכסף שמכרז בין בנקים ותמהיל נכון נלחמים עליו.
@@ -235,7 +235,7 @@ const MortgagePage = () => {
             <SplitReveal
               text="הריבית זזה. התמהיל צריך לזוז איתה."
               highlight={["לזוז", "איתה."]}
-              className="text-display-md md:text-display-lg text-foreground leading-[1.02]"
+              className="text-heading text-foreground leading-[1.02]"
             />
           </div>
           <ol className="grid md:grid-cols-3 gap-x-10 lg:gap-x-14">
@@ -245,10 +245,10 @@ const MortgagePage = () => {
                   delay={i * 0.08}
                   className="h-full border-t border-primary/15 pt-6 pb-8 md:pb-0"
                 >
-                  <span className="block text-sm font-bold text-accent tabular-nums mb-3">
+                  <span className="block text-label font-bold text-accent tabular-nums mb-3">
                     {s.num}
                   </span>
-                  <h3 className="text-xl md:text-2xl font-bold text-foreground mb-2 leading-snug">
+                  <h3 className="text-title font-bold text-foreground mb-2 leading-snug">
                     {s.title}
                   </h3>
                   <p className="text-muted-foreground leading-[1.85]">{s.body}</p>
@@ -266,7 +266,7 @@ const MortgagePage = () => {
             <SplitReveal
               text="מהאבחון ועד הכסף בחשבון."
               highlight={["בחשבון."]}
-              className="text-display-md md:text-display-lg text-white leading-[1.02]"
+              className="text-heading text-white leading-[1.02]"
             />
           </div>
           <StepRail steps={journey} dark />
@@ -283,18 +283,18 @@ const MortgagePage = () => {
             as="h2"
             text="יועץ משכנתא רגיל רואה את ההלוואה. אנחנו רואים את כל העסקה — ובונים את המימון סביבה."
             highlight={["כל", "העסקה"]}
-            className="text-display-md md:text-display-lg text-foreground leading-[1.15]"
+            className="text-heading text-foreground leading-[1.15]"
           />
           <div className="grid sm:grid-cols-2 gap-8 mt-12 pt-10 border-t border-primary/15">
             <Reveal>
-              <h3 className="font-bold text-foreground text-lg mb-2">מספרים, לא תחושות</h3>
+              <h3 className="font-bold text-foreground text-lead mb-2">מספרים, לא תחושות</h3>
               <p className="text-muted-foreground leading-[1.85]">
                 כל המלצה מגובה בסימולציה: כמה תשלמו בכל תרחיש ריבית, מה עלות הפירעון
                 המוקדם, ואיפה הסיכון.
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <h3 className="font-bold text-foreground text-lg mb-2">האינטרס שלנו = שלכם</h3>
+              <h3 className="font-bold text-foreground text-lead mb-2">האינטרס שלנו = שלכם</h3>
               <p className="text-muted-foreground leading-[1.85]">
                 אנחנו עובדים בשבילכם, לא בשביל בנק. ההצלחה שלנו נמדדת בתנאים שהשגנו
                 לכם — ובזה בלבד.
@@ -308,7 +308,7 @@ const MortgagePage = () => {
       <section className="py-section-lg bg-card border-y border-border">
         <div className="container mx-auto px-5 md:px-6 max-w-3xl">
           <Reveal>
-            <h2 className="text-display-md md:text-display-lg text-foreground mb-10 md:mb-12 text-center">
+            <h2 className="text-heading text-foreground mb-10 md:mb-12 text-center">
               שאלות נפוצות
             </h2>
           </Reveal>
@@ -320,10 +320,10 @@ const MortgagePage = () => {
                   value={`faq-${i}`}
                   className="border border-border rounded-xl px-5 bg-background"
                 >
-                  <AccordionTrigger className="text-base font-bold text-foreground hover:no-underline hover:text-primary text-right min-h-[44px]">
+                  <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-primary text-right min-h-[44px]">
                     {item.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground leading-[1.85]">
+                  <AccordionContent className="text-body text-muted-foreground leading-[1.85]">
                     {item.answer}
                   </AccordionContent>
                 </AccordionItem>
@@ -343,12 +343,12 @@ const MortgagePage = () => {
                   <SplitReveal
                     text="נבדוק יחד כמה אפשר לחסוך לכם."
                     highlight={["לחסוך"]}
-                    className="text-display-md md:text-display-lg text-white leading-[1.02] mb-5"
+                    className="text-heading text-white leading-[1.02] mb-5"
                   />
                   <Reveal delay={0.08}>
                     <p
-                      className="text-body-lg leading-[1.85] mb-8 max-w-[52ch]"
-                      style={{ color: "hsl(36 33% 95% / 0.78)" }}
+                      className="text-lead leading-[1.85] mb-8 max-w-[52ch]"
+                      style={{ color: "hsl(0 0% 100% / 0.78)" }}
                     >
                       שיחה ראשונה — ללא עלות וללא התחייבות. מספרים על המצב, מקבלים תמונה
                       ישרה של מה אפשרי, ומחליטים אם ממשיכים יחד. יש כבר הצעה מהבנק? הביאו
@@ -372,8 +372,8 @@ const MortgagePage = () => {
                 </div>
                 <Reveal delay={0.1}>
                   <div className="bg-background rounded-3xl p-6 md:p-8 border border-border shadow-depth-3">
-                    <h3 className="text-xl font-bold text-foreground mb-1">השאירו פרטים</h3>
-                    <p className="text-muted-foreground text-sm mb-6">
+                    <h3 className="text-title font-bold text-foreground mb-1">השאירו פרטים</h3>
+                    <p className="text-muted-foreground text-label mb-6">
                       נחזור אליכם תוך יום עסקים, בשעות הפעילות.
                     </p>
                     <ContactForm

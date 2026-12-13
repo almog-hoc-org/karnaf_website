@@ -34,7 +34,7 @@ const AssuranceBlock = () => {
   return (
     <div className="max-w-4xl mx-auto">
       <Reveal>
-        <h2 className="text-2xl md:text-3xl text-foreground text-center leading-tight mb-10">
+        <h2 className="text-heading text-foreground text-center leading-tight mb-10">
           הסיכון הכי קטן בכל תהליך הרכישה.
         </h2>
       </Reveal>
@@ -45,7 +45,7 @@ const AssuranceBlock = () => {
             <div className="h-full rounded-2xl border border-border bg-card p-6 text-center">
               <item.icon size={20} className="text-accent mb-3 mx-auto" />
               <h3 className="font-bold text-foreground mb-2">{item.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-label text-muted-foreground leading-relaxed">
                 {item.body}
               </p>
               {item.href === "whatsapp" && (
@@ -53,7 +53,7 @@ const AssuranceBlock = () => {
                   href={chatLink("course-question")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-accent mt-2 py-3 min-h-[44px] underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-label font-bold text-accent mt-2 py-3 min-h-[44px] underline-offset-4 hover:underline"
                 >
                   לשאלה בוואטסאפ ←
                 </a>
@@ -64,7 +64,7 @@ const AssuranceBlock = () => {
       </div>
 
       <Reveal delay={0.2}>
-        <p className="text-center text-sm text-muted-foreground">
+        <p className="text-center text-label text-muted-foreground">
           מעדיפים שמישהו יעשה את הדרך איתכם, יד ביד עד המפתח?{" "}
           <Link
             to="/premium"

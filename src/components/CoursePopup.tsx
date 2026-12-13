@@ -188,12 +188,12 @@ const CoursePopup = () => {
             </div>
 
             <div className="px-7 pb-8 pt-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-eyebrow font-bold text-accent">
+              <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/25 px-3.5 py-1.5 text-label font-bold text-accent">
                 <PlayCircle size={14} />
                 הקורס הדיגיטלי לרכישת דירה
               </span>
 
-              <h2 className="mt-4 text-2xl md:text-3xl text-foreground leading-tight">
+              <h2 className="mt-4 text-heading text-foreground leading-tight">
                 רוצים לראות איך זה נראה{" "}
                 <span className="text-accent">מבפנים?</span>
               </h2>
@@ -209,7 +209,7 @@ const CoursePopup = () => {
               <Link
                 to="/course"
                 onClick={accept}
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-base md:text-lg h-14 px-5 whitespace-nowrap shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
+                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead h-14 px-5 whitespace-nowrap shadow-[0_0_50px_hsl(var(--accent)/0.4)] transition-all active:scale-[0.98]"
               >
                 לצפייה בסילבוס המלא
                 <ArrowLeft
@@ -220,7 +220,7 @@ const CoursePopup = () => {
 
               <button
                 onClick={dismiss}
-                className="mt-3 text-sm text-muted-foreground/70 hover:text-foreground transition-colors"
+                className="mt-3 text-label text-muted-foreground/70 hover:text-foreground transition-colors"
               >
                 לא עכשיו
               </button>
