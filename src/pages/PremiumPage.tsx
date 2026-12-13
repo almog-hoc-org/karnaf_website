@@ -1,32 +1,32 @@
-import { useId, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Check, CheckCircle, MessageCircle, Phone, Quote, Send, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, Check, MessageCircle, Phone, X } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PageHero from "@/layouts/PageHero";
 import { SectionDark } from "@/components/v2/Section";
 import { Reveal } from "@/components/v2/Reveal";
-import { ExpandOnScroll, SplitReveal } from "@/components/v2/scroll";
-import { Kicker } from "@/components/service/Kicker";
 import { StepRail, type RailStep } from "@/components/service/StepRail";
 import DealRead from "@/components/premium/DealRead";
+import LeadForm, { CTA_LABEL, LEAD_FORM_ID } from "@/components/premium/LeadForm";
 import DealLedger from "@/components/home/DealLedger";
-import { useToast } from "@/hooks/use-toast";
-import { submitWebsiteLead } from "@/lib/leadSubmission";
-import { isValidIsraeliPhone, PHONE_ERROR_MESSAGE } from "@/lib/validation";
 import { premiumLink } from "@/lib/whatsapp";
 import { PHONE_NUMBER, WHATSAPP_BUSINESS_NUMBER } from "@/lib/constants";
 import { testimonials, type Testimonial } from "@/data/testimonials";
-import SEOHead, { organizationSchema, premiumServiceSchema, breadcrumbSchema } from "@/components/SEOHead";
+import { faqData } from "@/data/faq";
+import SEOHead, {
+  organizationSchema,
+  premiumServiceSchema,
+  breadcrumbSchema,
+  faqPageSchema,
+} from "@/components/SEOHead";
 import foundersImg from "@/assets/team/itamar-almog-about.webp";
-import MarketingConsent from "@/components/MarketingConsent";
 
-/* CRM classification for this funnel — change here if the CRM expects
-   a different value for investor-guidance leads. */
-const LEAD_SOURCE = "premium-investors";
-const LEAD_SERVICE = "premium";
+/**
+ * /premium — the page for "ליווי משקיעים". What it is and who it is for →
+ * where a buyer loses money alone → the five steps → one deal read the way
+ * the analyst reads it → clients → founders → questions → the form.
+ * The form is the shared LeadForm (also on the home page and on the
+ * campaign page /lp/premium). No price is published: it is set per deal
+ * and given in the intro call.
+ */
 
 /* Every WhatsApp link on /premium opens the business line with the 1:1 opener. */
 const WA_LINK = premiumLink();
@@ -121,270 +121,24 @@ const notFor = [
   "רוצים ״דיל חם״ בלי לבדוק אותו — אנחנו נבדוק, וגם נגיד כשלא כדאי",
 ];
 
-/** Equity brackets — ₪250K steps, as agreed with the accompaniment partner. */
-const EQUITY_OPTIONS = [
-  "עד 250 אלף ₪",
-  "250–500 אלף ₪",
-  "500–750 אלף ₪",
-  "750 אלף – מיליון ₪",
-  "מעל מיליון ₪",
-];
+const FORM_HREF = `#${LEAD_FORM_ID}`;
 
-const isValidEmail = (raw: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw.trim());
-
-const fieldClass =
-  "bg-white/95 border-white/10 text-foreground placeholder:text-muted-foreground h-14 text-right rounded-full px-6";
-
-/**
- * Two required fields (name + phone). Email and equity bracket help the
- * analyst arrive prepared, so they are asked — but a cold visitor who
- * skips them still becomes a lead instead of a bounce.
- */
-const InvestorForm = () => {
-  const honeypotId = useId();
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [equity, setEquity] = useState("");
-  const [company, setCompany] = useState(""); // honeypot
-  const [consent, setConsent] = useState(false); // marketing opt-in, never pre-checked
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const { toast } = useToast();
-  const navigate = useNavigate();
-  const thankYou = `/thank-you?src=${LEAD_SOURCE}&service=${LEAD_SERVICE}`;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !phone.trim()) {
-      toast({ title: "נא למלא שם וטלפון", variant: "destructive" });
-      return;
-    }
-    if (!isValidIsraeliPhone(phone)) {
-      toast({ title: PHONE_ERROR_MESSAGE, variant: "destructive" });
-      return;
-    }
-    if (email.trim() && !isValidEmail(email)) {
-      toast({ title: "כתובת המייל לא נראית תקינה — בדקו ונסו שוב", variant: "destructive" });
-      return;
-    }
-    if (company) {
-      // Honeypot filled — bot. Pretend success, submit nothing.
-      setIsSubmitted(true);
-      return;
-    }
-    setIsSubmitting(true);
-    try {
-      await submitWebsiteLead({
-        name,
-        phone,
-        email: email.trim() || undefined,
-        equity: equity || undefined,
-        service: LEAD_SERVICE,
-        source: LEAD_SOURCE,
-        message: "מהות הפנייה: תיאום פגישת היכרות ללא התחייבות — ליווי משקיעים פרימיום",
-        marketingConsent: consent,
-      });
-      setIsSubmitted(true);
-      navigate(thankYou);
-    } catch {
-      // Keep what they typed — a failed send must not wipe four fields.
-      toast({ title: "שגיאה בשליחה", description: "נסו שוב או דברו איתנו בוואטסאפ.", variant: "destructive" });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  if (isSubmitted) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center gap-3 py-10 text-center"
-        role="status"
-      >
-        <CheckCircle className="w-14 h-14 text-accent" aria-hidden />
-        <p className="text-white text-title font-bold">קיבלנו — תודה!</p>
-        <p className="text-white/70">נחזור אליכם לתיאום שיחת היכרות — ללא התחייבות.</p>
-      </motion.div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Input
-        autoComplete="name"
-        placeholder="שם מלא"
-        aria-label="שם מלא"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-        className={fieldClass}
-      />
-      <Input
-        type="tel"
-        autoComplete="tel"
-        inputMode="tel"
-        dir="ltr"
-        placeholder="טלפון לחזרה"
-        aria-label="מספר טלפון לחזרה"
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-        required
-        className={fieldClass}
-      />
-      <Input
-        type="email"
-        autoComplete="email"
-        inputMode="email"
-        dir="ltr"
-        placeholder="מייל (לא חובה)"
-        aria-label="כתובת מייל (לא חובה)"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className={fieldClass}
-      />
-      <Select value={equity} onValueChange={setEquity}>
-        <SelectTrigger
-          aria-label="הון עצמי זמין להשקעה (לא חובה)"
-          dir="rtl"
-          className="bg-white/95 border-white/10 text-foreground h-14 text-right rounded-full px-6"
-        >
-          <SelectValue placeholder="הון עצמי זמין (לא חובה)" />
-        </SelectTrigger>
-        <SelectContent>
-          {EQUITY_OPTIONS.map((option) => (
-            <SelectItem key={option} value={option}>
-              {option}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      {/* Honeypot — invisible to humans, catnip for bots */}
-      <div className="absolute -z-10 opacity-0 pointer-events-none" aria-hidden="true">
-        <label htmlFor={honeypotId}>חברה</label>
-        <input
-          id={honeypotId}
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={company}
-          onChange={(e) => setCompany(e.target.value)}
-        />
-      </div>
-      <MarketingConsent checked={consent} onChange={setConsent} dark />
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold h-14 text-lead gap-2 rounded-full"
-      >
-        {isSubmitting ? (
-          <span className="w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" aria-label="שולח" />
-        ) : (
-          <>
-            <Send size={18} aria-hidden />
-            לתיאום שיחת היכרות
-          </>
-        )}
-      </Button>
-      <p className="text-center text-label text-white/60 leading-relaxed">
-        ללא עלות וללא התחייבות · חוזרים תוך 24 שעות
-        <br />
-        ההון העצמי עוזר לאנליסט להגיע לשיחה מוכן.
-      </p>
-    </form>
-  );
-};
-
-/** The capture block — once right after the market read, once at the close. */
-const LeadCapture = ({
-  id,
-  title,
-  accent,
-  body,
-}: {
-  id: string;
-  title: string;
-  accent: string[];
-  body: string;
-}) => (
-  <SectionDark id={id} size="lg" glow="bottom">
-    <div className="container mx-auto px-5 md:px-6">
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-5xl mx-auto">
-        <div>
-          <SplitReveal
-            text={title}
-            highlight={accent}
-            className="text-heading text-white leading-[1.02] mb-5"
-          />
-          <Reveal delay={0.08}>
-            <p className="text-lead leading-[1.9] mb-8" style={{ color: "hsl(0 0% 100% / 0.78)" }}>
-              {body}
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="flex flex-col gap-3">
-              <a
-                href={WA_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 text-white font-semibold hover:text-accent transition-colors group min-h-[44px]"
-              >
-                <span className="inline-flex w-11 h-11 rounded-full bg-[hsl(var(--whatsapp-deep))] items-center justify-center text-white shrink-0">
-                  <MessageCircle size={20} aria-hidden />
-                </span>
-                מעדיפים וואטסאפ? כתבו לנו עכשיו
-                <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />
-              </a>
-              <a
-                href={TEL_LINK}
-                className="inline-flex items-center gap-3 text-white/85 font-semibold hover:text-accent transition-colors min-h-[44px]"
-              >
-                <span className="inline-flex w-11 h-11 rounded-full bg-white/10 items-center justify-center text-white shrink-0">
-                  <Phone size={18} aria-hidden />
-                </span>
-                <span dir="ltr" className="tabular-nums">
-                  {PHONE_NUMBER}
-                </span>
-              </a>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.1}>
-          <div className="bg-white/[0.04] border border-white/10 rounded-3xl p-6 md:p-8">
-            <InvestorForm />
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  </SectionDark>
+/** The one heading style for a section: centred, with an optional lead. */
+const SectionHead = ({ title, lead, light = false }: { title: string; lead?: string; light?: boolean }) => (
+  <Reveal className="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
+    <h2 className={`text-heading text-balance ${light ? "text-white" : "text-foreground"}`}>{title}</h2>
+    {lead && (
+      <p className={`mx-auto mt-5 max-w-[60ch] text-lead ${light ? "text-white/75" : "text-muted-foreground"}`}>{lead}</p>
+    )}
+  </Reveal>
 );
 
-/** Track label on every story — accompaniment results are never read as course results. */
-const TrackTag = ({ dark = false }: { dark?: boolean }) => (
-  <span
-    className={`inline-block text-label border rounded-full px-3 py-1 ${
-      dark ? "border-white/20 text-white/70" : "border-border text-muted-foreground"
-    }`}
-  >
-    ליווי אישי 1:1
-  </span>
-);
-
-const StoryCard = ({ t }: { t: Testimonial }) => (
-  <figure className="h-full flex flex-col bg-card border border-border rounded-2xl p-6 md:p-7 shadow-depth-1">
-    <div className="flex items-center justify-between gap-3 mb-4">
-      <TrackTag />
-      {t.metric && (
-        <span className="text-label font-bold px-2.5 py-1 rounded-full bg-accent/10 text-primary whitespace-nowrap">
-          {t.metric}
-        </span>
-      )}
-    </div>
-    <blockquote className="text-foreground leading-[1.8] flex-1">״{t.quote}״</blockquote>
-    <figcaption className="mt-5 pt-4 border-t border-border">
-      <span className="font-bold text-foreground block">{t.name}</span>
+const StoryCard = ({ t, onGrey = false }: { t: Testimonial; onGrey?: boolean }) => (
+  <figure className={`flex h-full flex-col rounded-3xl p-7 md:p-8 ${onGrey ? "bg-card" : "bg-secondary"}`}>
+    {t.metric && <p className="mb-4 text-title font-bold text-accent tabular-nums">{t.metric}</p>}
+    <blockquote className="flex-1 text-body text-foreground">״{t.quote}״</blockquote>
+    <figcaption className="mt-6">
+      <span className="block font-semibold text-foreground">{t.name}</span>
       <span className="text-label text-muted-foreground">{t.role}</span>
     </figcaption>
   </figure>
@@ -394,13 +148,14 @@ const PremiumPage = () => {
   return (
     <>
       <SEOHead
-        title="ליווי משקיעים 1:1 — אנליסט בצד שלכם עד החתימה | קרנף נדל״ן"
-        description="ליווי אישי לרכישת נכס להשקעה או למגורים: אסטרטגיה, איתור וניתוח עסקאות, בדיקת נאותות של כל תנאי העסקה, משא ומתן וליווי עד החתימה. שיחת היכרות ללא עלות."
+        title="ליווי משקיעים בנדל״ן | מלווה אישי עד החתימה | קרנף נדל״ן"
+        description="ליווי משקיעים אישי 1:1 ברכישת נכס להשקעה או למגורים: אסטרטגיה, איתור וניתוח עסקאות, בדיקת נאותות, משא ומתן וליווי עד החתימה. שיחת היכרות ללא עלות וללא התחייבות."
         path="/premium"
-        keywords="ליווי משקיעים, ליווי השקעות נדל״ן, אנליסט נדל״ן אישי, ניתוח עסקאות נדל״ן, ליווי רכישת דירה להשקעה, מבצע 20/80, קרנף נדל״ן"
+        keywords="ליווי משקיעים, ליווי משקיעי נדל״ן, מלווה משקיעים, ליווי השקעות נדל״ן, ליווי רכישת דירה להשקעה, ניתוח עסקאות נדל״ן, קרנף נדל״ן"
         jsonLd={[
           organizationSchema,
           premiumServiceSchema,
+          faqPageSchema(faqData.premium),
           breadcrumbSchema([
             { name: "דף הבית", url: "/" },
             { name: "ליווי משקיעים", url: "/premium" },
@@ -409,90 +164,92 @@ const PremiumPage = () => {
       />
 
       <PageHero
-        tag="ליווי משקיעים 1:1"
-        title="מישהו בצד שלכם של השולחן."
-        accentWords={["בצד", "שלכם"]}
-        splitTitle
-        subtitle="המוכר, היזם, המתווך והבנק — לכל אחד מהם יש אינטרס בעסקה. בליווי האישי, אנליסט נדל״ן מהצוות שלנו עובד רק בשבילכם: מניתוח העסקה, דרך המשא ומתן, ועד החתימה על החוזה."
+        title="ליווי משקיעים"
+        subtitle="מישהו בצד שלכם של השולחן. למוכר, ליזם, למתווך ולבנק יש אינטרס בעסקה. בליווי האישי, אנליסט נדל״ן מהצוות שלנו עובד רק בשבילכם: מניתוח העסקה, דרך המשא ומתן, ועד החתימה על החוזה."
         actions={
           <>
-            <a href="#contact" className="inline-block w-full sm:w-auto">
-              <Button
-                size="lg"
-                className="group inline-flex items-center gap-3 bg-accent hover:bg-accent-hover text-accent-foreground font-bold text-body md:text-lead px-8 md:px-10 py-5 md:py-6 rounded-full transition-colors w-full sm:w-auto shadow-glow-accent"
-              >
-                לתיאום שיחת היכרות
-                <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
-              </Button>
+            <a href={FORM_HREF} className="btn-primary group w-full sm:w-auto">
+              {CTA_LABEL}
+              <ArrowLeft size={18} aria-hidden className="transition-transform group-hover:-translate-x-1" />
             </a>
-            <a
-              href={WA_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center sm:justify-start gap-2 text-foreground/85 hover:text-foreground font-semibold underline-offset-4 hover:underline min-h-[44px]"
-            >
-              <MessageCircle size={18} aria-hidden className="text-[hsl(var(--whatsapp))]" />
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn-link justify-center">
+              <MessageCircle size={18} aria-hidden />
               או בוואטסאפ, עכשיו
             </a>
           </>
         }
         footnote="שיחת היכרות ללא עלות וללא התחייבות · חוזרים תוך 24 שעות"
         aside={
-          <div className="hidden lg:block rounded-3xl border border-border bg-card p-7 shadow-depth-2">
-            <p className="text-title font-bold text-foreground mb-5">מי יושב סביב השולחן</p>
-            <ul className="space-y-3 mb-5">
+          <div className="hidden rounded-3xl bg-secondary p-8 lg:block">
+            <p className="mb-5 text-title font-semibold text-foreground">מי יושב סביב השולחן</p>
+            <ul className="mb-6 space-y-3">
               {table.map((row) => (
-                <li
-                  key={row.who}
-                  className="flex items-baseline justify-between gap-4 pb-3 border-b border-border"
-                >
-                  <span className="font-bold text-foreground">{row.who}</span>
+                <li key={row.who} className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
+                  <span className="font-semibold text-foreground">{row.who}</span>
                   <span className="text-label text-muted-foreground">{row.wants}</span>
                 </li>
               ))}
             </ul>
-            <p className="font-bold text-lead leading-tight text-foreground">
-              <span className="text-accent">אנחנו</span> — בצד שלכם.
+            <p className="text-lead font-bold text-foreground">
+              <span className="text-accent">אנחנו</span> בצד שלכם.
             </p>
-            <p className="text-label text-muted-foreground mt-1">בלי עמלה מיזם ובלי אינטרס בעסקה מסוימת.</p>
+            <p className="mt-1 text-label text-muted-foreground">בלי עמלה מיזם ובלי אינטרס בעסקה מסוימת.</p>
           </div>
         }
       />
 
-      {/* The 2026 market — why going alone costs more this year */}
-      <section className="py-section-lg bg-background">
-        <div className="container mx-auto px-5 md:px-6 max-w-6xl">
-          <div className="max-w-3xl mb-12 lg:mb-16">
-            <SplitReveal
-              text="הכוח עבר לקונים. רק צריך לדעת להשתמש בו."
-              highlight={["לקונים."]}
-              className="text-heading text-foreground leading-[1.02] mb-6"
-            />
-            <Reveal delay={0.08}>
-              <p className="text-lead text-muted-foreground leading-[1.9] max-w-[60ch]">
-                הרבה דירות חדשות מחכות לקונים והמחירים התקררו — על הנייר, זה שוק של
-                קונים. בפועל, היתרון הולך למי שיודע לקרוא עסקה. אלה המקומות שבהם הוא
-                הולך לאיבוד:
-              </p>
+      {/* What it is, and who it is for */}
+      <section className="bg-secondary py-section-md">
+        <div className="mx-auto max-w-6xl px-5 md:px-6">
+          <SectionHead
+            title="מה זה ליווי משקיעים?"
+            lead="ליווי אישי 1:1 ברכישת נכס, להשקעה או למגורים. אנליסט אחד שמכיר אתכם ואת המספרים שלכם, ועובר איתכם עסקה אמיתית מהשיחה הראשונה ועד החתימה. זה לא קורס ולא ייעוץ כללי."
+          />
+          <div className="grid gap-6 md:grid-cols-2">
+            <Reveal className="h-full">
+              <div className="h-full rounded-3xl bg-card p-7 md:p-9">
+                <h3 className="mb-6 text-title text-foreground">למי הליווי מתאים</h3>
+                <ul className="space-y-4">
+                  {fitFor.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-foreground">
+                      <Check size={20} aria-hidden className="mt-1 shrink-0 text-accent" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08} className="h-full">
+              <div className="h-full rounded-3xl bg-card p-7 md:p-9">
+                <h3 className="mb-6 text-title text-foreground">ולמי לא</h3>
+                <ul className="space-y-4">
+                  {notFor.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-muted-foreground">
+                      <X size={20} aria-hidden className="mt-1 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           </div>
+        </div>
+      </section>
 
-          <ol className="grid md:grid-cols-2 gap-x-12 lg:gap-x-20">
+      {/* Where a buyer loses the advantage alone */}
+      <section className="bg-background py-section-md">
+        <div className="mx-auto max-w-6xl px-5 md:px-6">
+          <SectionHead
+            title="הכוח עבר לקונים. רק צריך לדעת להשתמש בו."
+            lead="הרבה דירות חדשות מחכות לקונים והמחירים התקררו. על הנייר זה שוק של קונים; בפועל, היתרון הולך למי שיודע לקרוא עסקה. אלה המקומות שבהם הוא הולך לאיבוד:"
+          />
+          <ol className="grid gap-6 md:grid-cols-2">
             {marketTraps.map((trap, i) => (
               <li key={trap.num}>
-                <Reveal
-                  delay={(i % 2) * 0.08}
-                  className="h-full border-t border-primary/15 pt-6 pb-10 grid grid-cols-[3rem_minmax(0,1fr)] gap-4"
-                >
-                  <span className="text-label font-bold text-accent tabular-nums pt-1">
-                    {trap.num}
-                  </span>
-                  <div>
-                    <h3 className="text-title font-bold text-foreground mb-2 leading-snug">
-                      {trap.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-[1.85]">{trap.body}</p>
-                  </div>
+                <Reveal delay={(i % 2) * 0.08} className="h-full rounded-3xl bg-secondary p-7 md:p-9">
+                  <span className="text-label font-semibold text-accent tabular-nums">{trap.num}</span>
+                  <h3 className="mb-2 mt-3 text-title text-foreground">{trap.title}</h3>
+                  <p className="text-muted-foreground">{trap.body}</p>
                 </Reveal>
               </li>
             ))}
@@ -500,74 +257,28 @@ const PremiumPage = () => {
         </div>
       </section>
 
-      {/* The door — right after the problem, not seven sections later */}
-      <LeadCapture
-        id="contact"
-        title="בואו נבדוק אם הליווי מתאים לכם."
-        accent={["מתאים", "לכם."]}
-        body="השאירו שם וטלפון, ואנליסט מהצוות יחזור אליכם לשיחת היכרות קצרה. נבין איפה אתם עומדים — הון עצמי, יעד, לוח זמנים — ונגיד לכם בכנות אם ואיך נוכל לעזור."
-      />
-
-      {/* Show, don't tell — one illustrative deal, read the way the analyst reads it */}
-      <DealRead />
-
-      {/* The journey — a rail that fills as you read it */}
-      <SectionDark size="lg" glow="top-end">
-        <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-          <div className="max-w-3xl mb-12 lg:mb-16">
-            <SplitReveal
-              text="מהשיחה הראשונה ועד החתימה."
-              highlight={["החתימה."]}
-              className="text-heading text-white leading-[1.02] mb-6"
-            />
-            <Reveal delay={0.08}>
-              <p className="text-lead leading-[1.9]" style={{ color: "hsl(0 0% 100% / 0.78)" }}>
-                לא קורס ולא ייעוץ כללי: אנליסט אחד שמכיר אתכם ואת המספרים שלכם,
-                ועובר איתכם עסקה אמיתית — שלב אחרי שלב.
-              </p>
-            </Reveal>
-          </div>
+      {/* The five steps — the page's one dark section */}
+      <SectionDark size="md">
+        <div className="mx-auto max-w-5xl px-5 md:px-6">
+          <SectionHead
+            light
+            title="איך ליווי משקיעים עובד: חמישה שלבים"
+            lead="מהשיחה הראשונה ועד החתימה, שלב אחרי שלב, עם אותו אנליסט."
+          />
           <StepRail steps={journey} dark />
         </div>
       </SectionDark>
 
-      {/* Proof — the customers' own words, accompaniment outcomes only */}
-      <section className="py-section-lg bg-background">
-        <div className="container mx-auto px-5 md:px-6 max-w-6xl">
-          <div className="max-w-3xl mb-10 lg:mb-14">
-            <SplitReveal
-              text="הם הגיעו לבד. יצאו עם דירה."
-              highlight={["עם", "דירה."]}
-              className="text-heading text-foreground leading-[1.02]"
-            />
-          </div>
+      {/* One illustrative deal, read the way the analyst reads it */}
+      <DealRead />
 
-          {featuredStory && (
-            <Reveal>
-              <figure className="relative overflow-hidden rounded-3xl bg-[hsl(var(--ink))] text-white p-7 md:p-12 mb-6 grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)] gap-6 md:gap-12 shadow-depth-3">
-                <div className="flex flex-col">
-                  <TrackTag dark />
-                  {featuredStory.metric && (
-                    <p className="text-accent font-bold text-display tabular-nums leading-[1.05] mt-6">
-                      {featuredStory.metric}
-                    </p>
-                  )}
-                  <figcaption className="mt-auto pt-6 md:pt-10 border-t border-white/15">
-                    <span className="font-bold block">{featuredStory.name}</span>
-                    <span className="text-label text-white/65">{featuredStory.role}</span>
-                  </figcaption>
-                </div>
-                <blockquote className="text-lead md:text-title leading-[1.7] md:leading-[1.6] font-normal self-center">
-                  <Quote size={22} className="text-white/30 mb-3" aria-hidden />
-                  {featuredStory.quote}
-                </blockquote>
-              </figure>
-            </Reveal>
-          )}
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {otherStories.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08} className="h-full">
+      {/* Clients — accompaniment outcomes only */}
+      <section className="bg-background py-section-md">
+        <div className="mx-auto max-w-6xl px-5 md:px-6">
+          <SectionHead title="הם הגיעו לבד. יצאו עם דירה." />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[featuredStory, ...otherStories].filter(Boolean).map((t, i) => (
+              <Reveal key={t.name} delay={(i % 3) * 0.08} className="h-full">
                 <StoryCard t={t} />
               </Reveal>
             ))}
@@ -575,111 +286,91 @@ const PremiumPage = () => {
         </div>
       </section>
 
-      {/* Fit + price — the two questions a cold visitor asks before a form */}
-      <section className="py-section-lg bg-card border-y border-border">
-        <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-          <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
-            <Reveal>
-              <h2 className="text-heading text-foreground mb-6">למי הליווי מתאים</h2>
-              <ul className="space-y-4 mb-9">
-                {fitFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-foreground leading-relaxed">
-                    <span className="inline-flex w-7 h-7 rounded-full bg-accent/15 items-center justify-center text-primary shrink-0 mt-0.5">
-                      <Check size={16} aria-hidden />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-label text-muted-foreground mb-3">ולמי לא</p>
-              <ul className="space-y-3">
-                {notFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
-                    <span className="inline-flex w-7 h-7 rounded-full bg-muted items-center justify-center text-muted-foreground shrink-0 mt-0.5">
-                      <X size={14} aria-hidden />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="flex flex-col rounded-3xl border border-border bg-background p-7 md:p-9 shadow-depth-2">
-                <h3 className="text-heading font-bold text-foreground leading-tight mb-4">
-                  כמה זה עולה?
-                </h3>
-                <p className="text-muted-foreground leading-[1.85] mb-5">
-                  המחיר נקבע לפי העסקה — היקף, סוג הנכס ומה נדרש לבדוק — ונאמר בשיחת
-                  ההיכרות, בכתב ולפני כל התחייבות.
-                </p>
-                <p className="text-foreground leading-[1.85] mb-8">
-                  אין עמלות מיזמים ואין אינטרס בעסקה מסוימת, רק בעסקה הנכונה לכם.
-                </p>
-                <a href="#contact-end" className="inline-block w-full">
-                  <Button className="group w-full bg-accent hover:bg-accent-hover text-accent-foreground font-bold rounded-full h-14 text-body gap-2">
-                    לתיאום שיחת היכרות
-                    <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />
-                  </Button>
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* Signed deals — renders nothing until data/deals.ts has real ones */}
+      <DealLedger />
 
-      {/* Founders' note — authentic, first-person, eye-level */}
-      <section className="py-section-lg bg-background">
-        <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-          <div className="grid md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center">
+      {/* Founders' note */}
+      <section className="bg-secondary py-section-md">
+        <div className="mx-auto max-w-5xl px-5 md:px-6">
+          <div className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-14">
             <Reveal className="flex justify-center md:justify-start">
-              <div className="w-56 md:w-64 aspect-[4/5] rounded-3xl bg-card border border-border overflow-hidden flex items-end justify-center shadow-depth-2 shrink-0">
+              <div className="aspect-[4/5] w-56 shrink-0 overflow-hidden rounded-3xl bg-card md:w-64">
                 <img
                   src={foundersImg}
-                  alt="איתמר נחליאל ואלמוג חכמה — מייסדי קרנף נדל״ן"
-                  className="w-full h-full object-cover scale-[1.3] origin-[50%_70%]"
+                  alt="איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן"
+                  className="h-full w-full origin-[50%_70%] scale-[1.3] object-cover"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <Kicker className="mb-5">למה אנחנו עושים את זה</Kicker>
-              <div className="space-y-4 text-lead text-foreground/85 leading-[1.9]">
+              <h2 className="mb-6 text-heading text-foreground">למה אנחנו עושים את זה</h2>
+              <div className="space-y-4 text-lead text-foreground/85">
                 <p>
-                  ראינו יותר מדי אנשים טובים נכנסים לעסקה הכי גדולה בחיים שלהם — לבד.
-                  סומכים על תחושת בטן, על מודעה יפה, על ייעוץ כללי מהאינטרנט. ומשלמים
-                  על זה ביוקר.
+                  ראינו יותר מדי אנשים טובים נכנסים לעסקה הכי גדולה בחיים שלהם לבד. סומכים על תחושת בטן, על
+                  מודעה יפה, על ייעוץ כללי מהאינטרנט, ומשלמים על זה ביוקר.
                 </p>
                 <p>
-                  בשביל זה בנינו את הליווי האישי: אנליסט אחד שמכיר אתכם ואת המספרים
-                  שלכם, ונמצא איתכם מהשיחה הראשונה ועד החתימה. בלי למכור לכם עסקה,
-                  בלי לחץ — רק להביא אתכם להחלטה הנכונה, בעיניים פקוחות.
-                </p>
-                <p className="text-foreground font-semibold">
-                  זה לא שירות לכולם, וזה בסדר. אבל אם אתם רוצים מישהו מקצועי שבאמת
-                  בצד שלכם — אנחנו כאן.
+                  בשביל זה בנינו את הליווי האישי: אנליסט אחד שמכיר אתכם ואת המספרים שלכם, ונמצא איתכם מהשיחה
+                  הראשונה ועד החתימה. בלי למכור לכם עסקה ובלי לחץ.
                 </p>
               </div>
-              <p className="mt-6 text-foreground font-bold text-lead">— איתמר ואלמוג, קרנף נדל״ן</p>
+              <p className="mt-6 font-semibold text-foreground">איתמר ואלמוג, קרנף נדל״ן</p>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Signed deals — renders nothing until data/deals.ts has real ones */}
-      <DealLedger />
+      {/* Questions — also the page's FAQPage structured data */}
+      <section className="bg-background py-section-md">
+        <div className="mx-auto max-w-3xl px-5 md:px-6">
+          <SectionHead title="שאלות נפוצות על ליווי משקיעים" />
+          <Reveal>
+            <Accordion type="single" collapsible className="border-t border-border">
+              {faqData.premium.map((item, i) => (
+                <AccordionItem key={item.question} value={`faq-${i}`} className="border-b border-border">
+                  <AccordionTrigger className="min-h-[44px] py-5 text-right text-lead font-semibold text-foreground hover:no-underline">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-6 text-body text-muted-foreground">{item.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </Reveal>
+        </div>
+      </section>
 
-      {/* The door again — it opens to full width as it rises */}
-      <div className="bg-background">
-        <ExpandOnScroll inset={3} radius={32}>
-          <LeadCapture
-            id="contact-end"
-            title="העסקה הבאה — עם מישהו בצד שלכם."
-            accent={["בצד", "שלכם."]}
-            body="שיחה קצרה, בלי עלות ובלי התחייבות. תספרו לנו מה אתם מחפשים — ונגיד לכם ישר אם הליווי נכון לכם עכשיו, ומה הצעד הבא."
-          />
-        </ExpandOnScroll>
-      </div>
+      {/* The form. #contact is kept for links that already point at it. */}
+      <section id={LEAD_FORM_ID} className="scroll-mt-20 bg-secondary py-section-md">
+        <span id="contact" className="block scroll-mt-20" aria-hidden />
+        <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 md:px-6 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <h2 className="text-heading text-balance text-foreground">בואו נבדוק אם הליווי מתאים לכם</h2>
+            <p className="mt-5 max-w-[46ch] text-lead text-muted-foreground">
+              השאירו שם וטלפון, ומלווה משקיעים מהצוות יחזור אליכם לשיחת היכרות קצרה. נבין איפה אתם עומדים, ונגיד
+              לכם בכנות אם ואיך נוכל לעזור.
+            </p>
+            <div className="mt-8 flex flex-col gap-1">
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn-link">
+                <MessageCircle size={18} aria-hidden />
+                מעדיפים וואטסאפ? כתבו לנו עכשיו
+              </a>
+              <a href={TEL_LINK} className="btn-link">
+                <Phone size={18} aria-hidden />
+                <span dir="ltr" className="tabular-nums">
+                  {PHONE_NUMBER}
+                </span>
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="rounded-3xl bg-card p-6 md:p-8">
+              <LeadForm source="premium-investors" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 };
