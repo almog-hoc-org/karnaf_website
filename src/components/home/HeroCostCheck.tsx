@@ -10,7 +10,7 @@ import { gaToolUse } from "@/lib/analytics";
 const DEFAULT_PRICE = 2_000_000;
 
 /**
- * The homepage's first proof is a working number, not a claim: type a price
+ * The homepage's working number, not a claim: type a price
  * and see what the purchase really costs on top of it. The common case only
  * (a single home, second-hand, via an agent, with a mortgage) — the full
  * calculator on /tools/total-cost takes every other case, carrying the price.
@@ -47,14 +47,7 @@ const HeroCostCheck = () => {
   ];
 
   return (
-    <div className="rounded-3xl border border-border bg-card p-6 md:p-8 shadow-depth-2">
-      <h2 className="text-heading font-bold leading-tight text-foreground mb-1.5">
-        כמה באמת עולה הדירה?
-      </h2>
-      <p className="text-label text-muted-foreground leading-relaxed mb-6">
-        הקלידו מחיר. המספרים מתעדכנים לפי כללי 2026.
-      </p>
-
+    <div className="rounded-3xl bg-secondary p-6 md:p-8">
       <MoneyInput label="מחיר הדירה" value={price} onChange={onChange} max={50_000_000} />
 
       <dl className="mt-6 divide-y divide-border" aria-live="polite">
@@ -77,7 +70,7 @@ const HeroCostCheck = () => {
       </p>
       <Link
         to={`/tools/total-cost?price=${price}`}
-        className="group mt-5 inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline min-h-[44px]"
+        className="btn-link group mt-3"
       >
         לפירוט המלא ולמקרים אחרים
         <ArrowLeft size={16} aria-hidden className="transition-transform group-hover:-translate-x-1" />

@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { MessageCircle, ChevronDown, GraduationCap, Users, Landmark, CalendarClock } from "lucide-react";
+import { ChevronDown, GraduationCap, Users, Landmark, CalendarClock } from "lucide-react";
 import { useShellPathname } from "@/hooks/use-shell-pathname";
-import { useWhatsAppLink } from "@/hooks/use-whatsapp-link";
+import { LEAD_FORM_ID } from "@/components/premium/LeadForm";
 import { WEBINAR_URL } from "@/lib/constants";
 import karnafLogo from "@/assets/mascot/karnaf-logo.png";
 
@@ -63,8 +62,6 @@ const Navigation = () => {
   const location = useLocation();
   // What the chrome renders for — the real path, except while hydrating 404.html.
   const shellPath = useShellPathname();
-  // On /premium the "בואו נדבר" button opens the human line, not the bot.
-  const whatsappHref = useWhatsAppLink("general");
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 50);
@@ -264,14 +261,12 @@ const Navigation = () => {
           </div>
 
           <div className="hidden lg:block">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <Button
-                className="h-9 bg-accent hover:bg-accent-hover text-accent-foreground font-semibold gap-2 rounded-full px-5"
-              >
-                <MessageCircle size={15} />
-                בואו נדבר
-              </Button>
-            </a>
+            <Link
+              to={`/premium#${LEAD_FORM_ID}`}
+              className="inline-flex h-9 items-center rounded-full bg-accent px-5 text-label font-semibold text-accent-foreground transition-colors hover:bg-accent-hover"
+            >
+              שיחת היכרות
+            </Link>
           </div>
 
           {/* Hamburger — animated 3 lines */}
@@ -387,12 +382,9 @@ const Navigation = () => {
                 transition={{ delay: 0.45, duration: 0.4 }}
                 className="pt-4"
               >
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                  <Button className="h-12 bg-accent hover:bg-accent-hover text-accent-foreground font-semibold gap-2 rounded-full px-8 text-body">
-                    <MessageCircle size={18} />
-                    בואו נדבר
-                  </Button>
-                </a>
+                <Link to={`/premium#${LEAD_FORM_ID}`} onClick={() => setIsMenuOpen(false)} className="btn-primary">
+                  שיחת היכרות
+                </Link>
               </motion.div>
             </div>
           </motion.div>

@@ -1,89 +1,38 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import teamPhoto from "@/assets/team/itamar-almog-about.webp";
 import { Reveal } from "@/components/v2/Reveal";
-import { ParallaxImage, SplitReveal } from "@/components/v2/scroll";
-import {
-  TOTAL_CLIENTS,
-  TOTAL_CLIENTS_LABEL,
-  YEARS_EXPERIENCE,
-  YEARS_EXPERIENCE_LABEL,
-} from "@/data/companyStats";
+import { ACTIVE_SINCE } from "@/data/companyStats";
 
-/** A proof number, stated plainly — no count-up. */
-const CountStat = ({ value, label }: { value: number; label: string }) => {
-  return (
-    <div>
-      <div className="text-heading font-bold text-accent tabular-nums leading-none mb-1">
-        {value}+
-      </div>
-      <div className="text-label text-muted-foreground">{label}</div>
-    </div>
-  );
-};
-
-const About = () => {
-  return (
-    <section
-      id="about"
-      className="relative py-section-lg bg-background overflow-hidden"
-    >
-      <div className="container mx-auto px-5 md:px-6 relative z-10">
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-20 items-center">
-          <ParallaxImage
+/** Who stands behind it — short, with the door to the full story. */
+const About = () => (
+  <section id="about" className="bg-background py-section-md">
+    <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 md:grid-cols-[auto_1fr] md:gap-14 md:px-6">
+      <Reveal className="flex justify-center md:justify-start">
+        <div className="aspect-[4/5] w-56 shrink-0 overflow-hidden rounded-3xl bg-secondary md:w-72">
+          <img
             src={teamPhoto}
-            alt="איתמר ואלמוג — מייסדי קרנף"
-            ratio="aspect-[4/5]"
-            className="rounded-2xl shadow-depth-3 max-w-md w-full mx-auto lg:mx-0"
+            alt="איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן"
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
           />
-
-          <div>
-            <SplitReveal
-              text="הצוות שמלווה אתכם לדירה הנכונה"
-              className="text-heading text-foreground mb-6"
-            />
-
-            <Reveal delay={0.08}>
-              <p className="text-lead text-muted-foreground leading-[1.85] mb-6 max-w-[60ch]">
-                אנחנו כאן ללמד אתכם לקנות חכם. קרנף נדל״ן מלווה רוכשי דירות
-                ראשונות ומשקיעים בשיטה מבוססת נתונים — צעד אחר צעד, עם כלים, ידע וליווי שמביא תוצאות.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <p className="text-lead text-muted-foreground leading-[1.85] mb-10 max-w-[60ch]">
-                בראש הצוות עומדים{" "}
-                <span className="text-foreground font-semibold">איתמר נחליאל</span> ו
-                <span className="text-foreground font-semibold">אלמוג חכמה</span> —
-                מומחי נדל״ן עם ניסיון מוכח בליווי מאות רוכשים ומשקיעים.
-                המשימה שלנו: שתגיעו לעסקה הנכונה, בביטחון מלא.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.22}>
-              <div className="grid grid-cols-2 gap-6 max-w-md pt-6 border-t border-primary/15 mb-8">
-                <CountStat value={YEARS_EXPERIENCE} label={YEARS_EXPERIENCE_LABEL} />
-                <CountStat value={TOTAL_CLIENTS} label={TOTAL_CLIENTS_LABEL} />
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.28}>
-              <Link to="/about" className="inline-block">
-                <Button
-                  variant="outline"
-                  className="border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground font-bold gap-2 rounded-full px-7 py-5"
-                >
-                  קראו עוד על הסיפור שלנו
-                  <ArrowLeft size={16} />
-                </Button>
-              </Link>
-            </Reveal>
-          </div>
         </div>
-      </div>
-    </section>
-  );
-};
+      </Reveal>
+      <Reveal delay={0.08}>
+        <h2 className="text-heading text-balance text-foreground">מי עומד מאחורי קרנף נדל״ן</h2>
+        <p className="mt-5 max-w-[56ch] text-lead text-muted-foreground">
+          <span className="font-semibold text-foreground">איתמר נחליאל</span> ו
+          <span className="font-semibold text-foreground">אלמוג חכמה</span> משקיעים בנדל״ן מאז {ACTIVE_SINCE}, ומלווים
+          רוכשי דירות ומשקיעים בשיטה אחת: בודקים כל מספר לפני שחותמים.
+        </p>
+        <Link to="/about" className="btn-link mt-6">
+          הסיפור המלא
+          <ArrowLeft size={16} aria-hidden />
+        </Link>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default About;

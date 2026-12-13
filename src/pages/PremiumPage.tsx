@@ -1,14 +1,14 @@
-import { ArrowLeft, Check, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowLeft, Check, MessageCircle, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import PageHero from "@/layouts/PageHero";
 import { SectionDark } from "@/components/v2/Section";
 import { Reveal } from "@/components/v2/Reveal";
 import { StepRail, type RailStep } from "@/components/service/StepRail";
 import DealRead from "@/components/premium/DealRead";
-import LeadForm, { CTA_LABEL, LEAD_FORM_ID } from "@/components/premium/LeadForm";
+import { CTA_LABEL, LEAD_FORM_ID } from "@/components/premium/LeadForm";
+import LeadSection from "@/components/premium/LeadSection";
 import DealLedger from "@/components/home/DealLedger";
 import { premiumLink } from "@/lib/whatsapp";
-import { PHONE_NUMBER, WHATSAPP_BUSINESS_NUMBER } from "@/lib/constants";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 import { faqData } from "@/data/faq";
 import SEOHead, {
@@ -30,7 +30,6 @@ import foundersImg from "@/assets/team/itamar-almog-about.webp";
 
 /* Every WhatsApp link on /premium opens the business line with the 1:1 opener. */
 const WA_LINK = premiumLink();
-const TEL_LINK = `tel:+${WHATSAPP_BUSINESS_NUMBER}`;
 
 /* Accompaniment clients only — the ₪950 course never appears in this funnel. */
 const premiumTestimonials = testimonials.filter((t) => t.service === "premium");
@@ -341,36 +340,10 @@ const PremiumPage = () => {
         </div>
       </section>
 
-      {/* The form. #contact is kept for links that already point at it. */}
-      <section id={LEAD_FORM_ID} className="scroll-mt-20 bg-secondary py-section-md">
-        <span id="contact" className="block scroll-mt-20" aria-hidden />
-        <div className="mx-auto grid max-w-5xl items-center gap-12 px-5 md:px-6 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h2 className="text-heading text-balance text-foreground">בואו נבדוק אם הליווי מתאים לכם</h2>
-            <p className="mt-5 max-w-[46ch] text-lead text-muted-foreground">
-              השאירו שם וטלפון, ומלווה משקיעים מהצוות יחזור אליכם לשיחת היכרות קצרה. נבין איפה אתם עומדים, ונגיד
-              לכם בכנות אם ואיך נוכל לעזור.
-            </p>
-            <div className="mt-8 flex flex-col gap-1">
-              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn-link">
-                <MessageCircle size={18} aria-hidden />
-                מעדיפים וואטסאפ? כתבו לנו עכשיו
-              </a>
-              <a href={TEL_LINK} className="btn-link">
-                <Phone size={18} aria-hidden />
-                <span dir="ltr" className="tabular-nums">
-                  {PHONE_NUMBER}
-                </span>
-              </a>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div className="rounded-3xl bg-card p-6 md:p-8">
-              <LeadForm source="premium-investors" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <LeadSection
+        title="בואו נבדוק אם הליווי מתאים לכם"
+        body="השאירו שם וטלפון, ומלווה משקיעים מהצוות יחזור אליכם לשיחת היכרות קצרה. נבין איפה אתם עומדים, ונגיד לכם בכנות אם ואיך נוכל לעזור."
+      />
     </>
   );
 };

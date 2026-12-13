@@ -105,7 +105,7 @@ const LeadForm = ({ source }: { source: LeadFormSource }) => {
   };
 
   const field = (hasError?: string) =>
-    `block w-full h-[3.25rem] rounded-xl border bg-white px-4 text-body ${ink} placeholder:text-muted-foreground outline-none transition-[border-color,box-shadow] duration-150 ${
+    `block w-full h-[3.25rem] lg:h-12 rounded-xl border bg-white px-4 text-body ${ink} placeholder:text-muted-foreground outline-none transition-[border-color,box-shadow] duration-150 ${
       hasError
         ? "border-destructive focus:ring-4 focus:ring-destructive/15"
         : "border-border hover:border-foreground/40 focus:border-foreground focus:ring-4 focus:ring-foreground/10"
@@ -221,7 +221,7 @@ const LeadForm = ({ source }: { source: LeadFormSource }) => {
                 role="radio"
                 aria-checked={on}
                 onClick={() => setGoal(on ? "" : g)}
-                className={`h-[3.25rem] rounded-xl border text-body font-normal transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
+                className={`h-[3.25rem] lg:h-12 rounded-xl border text-body font-normal transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] ${
                   on
                     ? "border-foreground bg-foreground text-background"
                     : `border-border bg-white ${ink} hover:border-foreground/40`
