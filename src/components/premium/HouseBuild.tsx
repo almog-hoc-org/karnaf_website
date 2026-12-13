@@ -159,8 +159,8 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [still]);
 
-  const ink = "hsl(217 42% 18%)";
-  const green = "hsl(152 42% 30%)";
+  const ink = "hsl(240 3% 12%)";
+  const green = "hsl(24 90% 42%)";
 
   return (
     <section
@@ -175,7 +175,7 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
             : "sticky top-0 flex h-[100svh] flex-col items-center justify-center gap-5 px-5"
         }
       >
-        <h2 id="build-title" className="text-balance text-title font-bold leading-tight text-[hsl(217_42%_18%)] sm:text-heading">
+        <h2 id="build-title" className="text-balance text-heading text-foreground">
           הכול מתחיל בשיחה אחת
         </h2>
 
@@ -192,7 +192,7 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
             <rect data-block x={160} y={80} width={20} height={14} stroke={green} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
           </g>
           {WINDOWS.map(([x, y]) => (
-            <rect key={`${x}-${y}`} data-lite x={x} y={y} width={32} height={28} fill="hsl(28 82% 55%)" opacity={0.6} />
+            <rect key={`${x}-${y}`} data-lite x={x} y={y} width={32} height={28} fill="hsl(24 80% 52%)" opacity={0.6} />
           ))}
           {PARTS.map((part, i) => (
             <path
@@ -251,7 +251,7 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
                   key={s.title}
                   className="h-[7px] w-[7px] rounded-full transition-[background-color,transform] duration-200 ease-out"
                   style={{
-                    backgroundColor: i <= stage ? green : "hsl(150 10% 82%)",
+                    backgroundColor: i <= stage ? green : "hsl(240 6% 83%)",
                     transform: i === stage ? "scale(1.3)" : "none",
                   }}
                 />
@@ -266,11 +266,11 @@ const HouseBuild = ({ onProgress }: { onProgress?: (p: number) => void }) => {
 
 const Caption = ({ stage }: { stage: Stage }) => (
   <div className="text-center">
-    <span className="inline-block rounded-full bg-[hsl(150_32%_93%)] px-3 py-1 text-label font-semibold text-[hsl(152_45%_22%)]">
+    <span className="inline-block rounded-full bg-secondary px-3 py-1 text-label font-semibold text-foreground">
       {stage.now ? TAG_NOW : TAG_THEN}
     </span>
-    <h3 className="mt-2.5 text-lead text-[hsl(217_42%_18%)]">{stage.title}</h3>
-    <p className="mt-1.5 text-pretty leading-[1.7] text-[hsl(215_14%_40%)]">{stage.body}</p>
+    <h3 className="mt-2.5 text-title text-foreground">{stage.title}</h3>
+    <p className="mt-1.5 text-pretty leading-[1.7] text-muted-foreground">{stage.body}</p>
   </div>
 );
 
