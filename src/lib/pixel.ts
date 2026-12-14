@@ -58,15 +58,14 @@ export function setAdvancedMatching(user: {
 /** Human-readable Hebrew name for each page, by URL path. */
 export function pageNameFor(pathname: string): string {
   if (pathname === "/") return "דף הבית";
+  if (pathname.startsWith("/course/pinui-binui")) return "המדריך לעסקת פינוי בינוי — הקורס";
   if (pathname.startsWith("/course")) return "המדריך המעשי לרכישת דירה — הקורס";
   if (pathname.startsWith("/premium")) return "ליווי משקיעים פרימיום";
   if (pathname.startsWith("/lp/premium")) return "דף נחיתה — קמפיין ליווי משקיעים";
-  if (pathname.startsWith("/mortgage")) return "קרנף משכנתא — ייעוץ משכנתא";
   if (pathname.startsWith("/program")) return "המדריך המעשי לרכישת דירה — עמוד תוכנית";
   if (pathname.startsWith("/about")) return "אודות — סיפורו של קרנף";
   if (pathname.startsWith("/testimonials")) return "סיפורי הצלחה";
   if (pathname.startsWith("/contact")) return "צור קשר";
-  if (pathname.startsWith("/services")) return "השירותים שלנו";
   if (pathname.startsWith("/privacy")) return "מדיניות פרטיות";
   if (pathname.startsWith("/tools/")) return "מחשבון";
   if (pathname.startsWith("/tools")) return "מחשבונים וכלים";
@@ -150,16 +149,20 @@ export function trackLead(source: string, extra?: PixelParams): void {
 /** מעבר לסליקה — נשלח בלחיצה על כפתור הרכישה, לפני היציאה לדף התשלום.
  *  קהל "נוטשי סליקה" = מי שירה את האירוע הזה ולא ירה Purchase (שמגיע
  *  מ-Schooler דרך ה-CRM ב-Conversions API). */
-export function trackInitiateCheckout(ctaLocation?: string): void {
+export function trackInitiateCheckout(
+  ctaLocation?: string,
+  product?: { id: string; name: string; value: number },
+): void {
   fbq("track", "InitiateCheckout", {
-    content_name: `${COURSE_NAME} — ${COURSE_SHORT_NAME}`,
+    content_name: product?.name ?? `${COURSE_NAME} — ${COURSE_SHORT_NAME}`,
     content_category: "רכישה",
     // content_ids + content_type mirror the Purchase event fired on the
     // Schooler/Grow thank-you page, so both feed the same product audiences.
-    content_ids: [COURSE_CONTENT_ID],
+    // Another course passes its own id, name and price.
+    content_ids: [product?.id ?? COURSE_CONTENT_ID],
     content_type: "product",
     currency: "ILS",
-    value: COURSE_PRICE,
+    value: product?.value ?? COURSE_PRICE,
     ...(ctaLocation ? { cta_location: ctaLocation } : {}),
   });
 }

@@ -80,11 +80,12 @@ export type CheckoutCtaLocation =
   | "sticky_bar";
 
 /** Click on a purchase CTA (always hosted checkout). */
-export function gaBeginCheckout(location: CheckoutCtaLocation): void {
+export function gaBeginCheckout(location: CheckoutCtaLocation, product?: { id: string; value: number }): void {
   gtag("event", "begin_checkout", {
     currency: "ILS",
-    value: COURSE_PRICE,
+    value: product?.value ?? COURSE_PRICE,
     cta_location: location,
+    ...(product ? { item_id: product.id } : {}),
   });
 }
 

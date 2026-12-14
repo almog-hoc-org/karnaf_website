@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { pinuiCourse } from "@/data/courses";
 import SEOHead, {
   courseSchema,
   organizationSchema,
@@ -33,7 +34,6 @@ import WebinarCapture from "@/components/WebinarCapture";
 import { Reveal } from "@/components/v2/Reveal";
 import { SectionDark } from "@/components/v2/Section";
 import SyllabusRoute from "@/components/course/SyllabusRoute";
-import DealStory from "@/components/home/DealStory";
 import { useSectionView } from "@/hooks/use-section-view";
 import {
   gaFaqOpen,
@@ -53,17 +53,13 @@ import {
 } from "@/data/companyStats";
 
 /*
- * Sales page — product-first spine (owner round 3), told as a scroll
- * story (2026-09 round):
- * hero (cream, serif) → explainer video → the vehicle: the
- * syllabus as a route you travel (SyllabusRoute — pinned sideways travel
- * on desktop, swipe carousel on phones, real lesson titles) → amplification
- * (the four costs of the mistake, incl. 2026's financing-deal trap) →
- * relief (not your fault) → empathy+authority (our experience) → future
- * pacing played out on one deal (DealStory — the pinned stage from the
- * homepage, ending in checkout) → proof sentence → testimonials
- * → self-selection (quiz) → price choreography → safety → objections →
- * the keys. "מספרים, לא תחושות" is the texture of every beat.
+ * Sales page for the full course:
+ * hero → explainer video → the syllabus as a route you travel
+ * (SyllabusRoute, the page's one dark block and its one scroll effect) →
+ * the four costs of the mistake → relief (not your fault) → the founders →
+ * proof sentence → testimonials → self-selection (quiz) → price → safety →
+ * objections → the other two doors (pinui-binui course, accompaniment) →
+ * the close → the free webinar for whoever is not buying today.
  */
 
 /** Vimeo id of the program explainer shown right under the hero. */
@@ -142,7 +138,6 @@ const CoursePage = () => {
   const mistakeRef = useSectionView<HTMLElement>("mistake");
   const notYourFaultRef = useSectionView<HTMLElement>("not_your_fault");
   const storyRef = useSectionView<HTMLDivElement>("story");
-  const transformationRef = useSectionView<HTMLDivElement>("transformation");
   const curriculumRef = useSectionView<HTMLDivElement>("curriculum");
   const testimonialsRef = useSectionView<HTMLElement>("testimonials");
   const quizRef = useSectionView<HTMLElement>("quiz");
@@ -328,7 +323,7 @@ const CoursePage = () => {
           learnable skill. The bridge from fear to agency. */}
       <section
         ref={notYourFaultRef}
-        className="py-section-sm bg-card border-y border-border"
+        className="py-section-sm bg-secondary"
       >
         <div className="container mx-auto px-6 max-w-3xl">
           <NotYourFault />
@@ -336,76 +331,40 @@ const CoursePage = () => {
       </section>
 
       {/* S4 — the founders' story: empathy that earns authority */}
-      <SectionDark size="md" glow="bottom">
-        <div ref={storyRef} className="container mx-auto px-6 max-w-3xl text-center">
-          <Reveal>
-            <h2 className="text-heading text-white mb-6">
-              את הניסיון הזה צברנו בשטח — עסקה אחרי&nbsp;עסקה.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p
-              className="text-lead leading-relaxed mb-6 max-w-2xl mx-auto"
-              style={{ color: "hsl(0 0% 100% / 0.78)" }}
-            >
-              אנחנו בתוך שוק הנדל״ן מאז {ACTIVE_SINCE} — מהעסקה הראשונה שעשינו בעצמנו
-              ועד {TOTAL_CLIENTS_STAT} הלקוחות והתלמידים שעברו אצלנו. אחרי מאות ליוויים
-              וניתוחי עסקאות לומדים לזהות מהר
-              מחיר מנופח, תמהיל שגוי וסעיף בעייתי בחוזה — ולדעת בדיוק מה
-              בודקים לפני שחותמים. את כל הניסיון הזה ארזנו לשיטה אחת
-              שמבוססת על נתונים, לא על תחושות בטן — והיא כולה בתוך
-              ״המדריך המעשי לרכישת דירה״.
-            </p>
-          </Reveal>
-          <Reveal delay={0.18}>
-            <p className="text-lead font-bold text-accent mb-10 max-w-2xl mx-auto">
-              ולמה דווקא קרנף? עור עבה, רגליים יציבות על הקרקע, וקרן
-              אחת שמכוונת רק קדימה. מאיים למי שמולו — הגנה למי שלצידו.
-            </p>
-          </Reveal>
-          <Reveal delay={0.14}>
-            <figure className="max-w-sm mx-auto">
+      <section className="bg-secondary py-section-md">
+        <div ref={storyRef} className="mx-auto grid max-w-5xl items-center gap-10 px-5 md:grid-cols-[auto_1fr] md:gap-14 md:px-6">
+          <Reveal className="flex justify-center md:justify-start">
+            <figure className="w-56 shrink-0 md:w-72">
               <img
                 src={foundersImg}
                 alt="איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן"
                 width={1080}
                 height={1350}
-                className="rounded-2xl w-full h-auto shadow-depth-3"
+                className="h-auto w-full rounded-3xl"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption
-                className="text-center text-label mt-3"
-                style={{ color: "hsl(0 0% 100% / 0.6)" }}
-              >
+              <figcaption className="mt-3 text-center text-label text-muted-foreground">
                 איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן
               </figcaption>
             </figure>
           </Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="text-heading text-balance text-foreground">
+              את הניסיון הזה צברנו בשטח, עסקה אחרי&nbsp;עסקה.
+            </h2>
+            <p className="mt-5 max-w-[56ch] text-lead text-muted-foreground">
+              אנחנו בתוך שוק הנדל״ן מאז {ACTIVE_SINCE}: מהעסקה הראשונה שעשינו בעצמנו ועד {TOTAL_CLIENTS_STAT} הלקוחות
+              והתלמידים שעברו אצלנו. אחרי מאות ליוויים וניתוחי עסקאות לומדים לזהות מהר מחיר מנופח, תמהיל שגוי
+              וסעיף בעייתי בחוזה. את כל הניסיון הזה ארזנו לשיטה אחת, והיא כולה בתוך ״המדריך המעשי לרכישת דירה״.
+            </p>
+          </Reveal>
         </div>
-      </SectionDark>
-
-      {/* S5 — future pacing, played out on one deal: the pinned stage from
-          the homepage, ending in checkout instead of a link to this page. */}
-      <div ref={transformationRef}>
-        <DealStory
-          eyebrow="עכשיו דמיינו"
-          title="אותה עסקה — כשאתם הצד המוכן."
-          highlight={["הצד", "המוכן"]}
-          intro="אותה דירה, אותו מוכר, אותו בנקאי — רק שהפעם אתם מגיעים עם נתונים. גללו, והעסקה מתקדמת איתכם."
-          finalCta={
-            <CheckoutCta
-              label={`אני רוצה להגיע ככה לעסקה · ₪${COURSE_PRICE.toLocaleString("he-IL")}`}
-              location="transformation"
-              align="start"
-            />
-          }
-        />
-      </div>
+      </section>
 
       {/* Authority strip — the proof numbers, placed right before the
           human proof (testimonials) per the owner's direction. */}
-      <section className="py-section-sm bg-card border-y border-border">
+      <section className="py-section-sm bg-secondary">
         <div className="container mx-auto px-6">
           <Reveal>
             <p className="text-heading leading-snug text-foreground text-center text-balance max-w-3xl mx-auto">
@@ -456,7 +415,7 @@ const CoursePage = () => {
       </section>
 
       {/* S9 — self-selection: quiz + who it's NOT for */}
-      <section ref={quizRef} className="py-section-md bg-card border-y border-border">
+      <section ref={quizRef} className="py-section-md bg-secondary">
         <div className="container mx-auto px-6 max-w-4xl">
           <Reveal>
             <h2 className="text-heading text-foreground mb-4 text-center">
@@ -504,7 +463,7 @@ const CoursePage = () => {
       </section>
 
       {/* S11 — safety strip */}
-      <section className="py-section-md bg-card border-y border-border">
+      <section className="py-section-md bg-secondary">
         <div className="container mx-auto px-6">
           <AssuranceBlock />
         </div>
@@ -549,6 +508,37 @@ const CoursePage = () => {
         </div>
       </section>
 
+      {/* The other two doors: the focused course, and accompaniment */}
+      <section className="bg-background py-section-md">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 md:grid-cols-2 md:px-6">
+          <Reveal className="h-full">
+            <article className="flex h-full flex-col rounded-3xl bg-secondary p-8 md:p-10">
+              <h3 className="text-title text-foreground">{pinuiCourse.name}</h3>
+              <p className="mt-3 text-body text-muted-foreground">
+                שוקלים דירה להשקעה במתחם פינוי בינוי? קורס ממוקד: {pinuiCourse.chapters.length} פרקים,{" "}
+                {pinuiCourse.lessonCount} שיעורים.
+              </p>
+              <Link to={pinuiCourse.path} className="btn-link mt-6 lg:mt-auto lg:pt-6">
+                לקורס פינוי בינוי
+                <ArrowLeft size={16} aria-hidden />
+              </Link>
+            </article>
+          </Reveal>
+          <Reveal delay={0.08} className="h-full">
+            <article className="flex h-full flex-col rounded-3xl bg-secondary p-8 md:p-10">
+              <h3 className="text-title text-foreground">ליווי משקיעים</h3>
+              <p className="mt-3 text-body text-muted-foreground">
+                מעדיפים מישהו שיעבור איתכם את העסקה? אנליסט נדל״ן אחד, 1:1, מהאסטרטגיה ועד החתימה.
+              </p>
+              <Link to="/premium" className="btn-link mt-6 lg:mt-auto lg:pt-6">
+                לליווי משקיעים
+                <ArrowLeft size={16} aria-hidden />
+              </Link>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
       {/* S13 — the keys */}
       <div ref={closeRef}>
         <FinalClose />
@@ -557,7 +547,7 @@ const CoursePage = () => {
       {/* Safety net — after the close, never before it. A visitor who is
           not buying today leaves a lead for the free webinar instead of
           leaving nothing. */}
-      <section className="py-section-sm bg-card border-t border-border">
+      <section className="py-section-sm bg-secondary">
         <div className="container mx-auto px-6 max-w-4xl">
           <WebinarCapture
             source="course-not-today"

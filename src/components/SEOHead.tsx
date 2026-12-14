@@ -1,4 +1,5 @@
 import { Head } from "vite-react-ssg";
+import { pinuiCourse } from "@/data/courses";
 import { COURSE_PRICE } from "@/lib/constants";
 import { PARTS_LABEL, CHAPTERS_LABEL } from "@/data/courseStats";
 import { COURSE_ACCESS_LABEL } from "@/lib/constants";
@@ -211,6 +212,39 @@ export const courseSchema = {
     availability: "https://schema.org/InStock",
     url: `${SITE_URL}/course`,
     validFrom: "2026-07-01",
+    eligibleRegion: { "@type": "Country", name: "Israel" },
+  },
+};
+
+/** The pinui-binui course (data/courses.ts) — its own Course + Offer. */
+export const pinuiCourseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": `${SITE_URL}${pinuiCourse.path}#course`,
+  name: `${pinuiCourse.name} — קורס דיגיטלי`,
+  description: `קורס דיגיטלי לניתוח עסקת פינוי בינוי: ${pinuiCourse.chapters.length} פרקים ו-${pinuiCourse.lessonCount} שיעורים, מסלול עצמאי לחלוטין. ${pinuiCourse.audience}`,
+  url: `${SITE_URL}${pinuiCourse.path}`,
+  provider: {
+    "@type": "EducationalOrganization",
+    "@id": `${SITE_URL}/#organization`,
+  },
+  inLanguage: "he-IL",
+  about: ["פינוי בינוי", "התחדשות עירונית", "השקעה בנדל״ן"],
+  teaches: pinuiCourse.learn.join("; "),
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: ["Online", "Asynchronous"],
+    inLanguage: "he-IL",
+  },
+  offers: {
+    "@type": "Offer",
+    "@id": `${SITE_URL}${pinuiCourse.path}#offer`,
+    name: pinuiCourse.name,
+    category: "Online Course",
+    price: String(pinuiCourse.price),
+    priceCurrency: "ILS",
+    availability: "https://schema.org/InStock",
+    url: `${SITE_URL}${pinuiCourse.path}`,
     eligibleRegion: { "@type": "Country", name: "Israel" },
   },
 };

@@ -30,12 +30,13 @@ export function setCheckoutClientId(id: string | null): void {
  * which fear bought) and the GA4 client id for closed-loop purchase
  * reporting. Everything is added as query params only — the checkout
  * link's own path (Schooler's tracking segment, e.g. /t_JHrKI) and any
- * params baked into it are never touched. SSR-safe.
+ * params baked into it are never touched. SSR-safe. Defaults to the full
+ * course; another course passes its own checkout link and price.
  */
-export function buildCheckoutUrl(): string {
-  if (typeof window === "undefined") return CHECKOUT_URL;
+export function buildCheckoutUrl(checkoutUrl: string = CHECKOUT_URL, price: number = COURSE_PRICE): string {
+  if (typeof window === "undefined") return checkoutUrl;
   try {
-    const url = new URL(CHECKOUT_URL);
+    const url = new URL(checkoutUrl);
     const ctx = getLeadContext();
     const quiz = getQuizContext();
     const current = new URLSearchParams(window.location.search);
@@ -76,7 +77,7 @@ export function buildCheckoutUrl(): string {
     // Purchase value fallback for the thank-you page when the platform's
     // own order-total variable isn't available.
     if (!url.searchParams.has("karnaf_value")) {
-      url.searchParams.set("karnaf_value", String(COURSE_PRICE));
+      url.searchParams.set("karnaf_value", String(price));
     }
     if (!url.searchParams.has("currency")) url.searchParams.set("currency", "ILS");
 
@@ -88,6 +89,6 @@ export function buildCheckoutUrl(): string {
     if (gaClientId) url.searchParams.set("ga_cid", gaClientId);
     return url.toString();
   } catch {
-    return CHECKOUT_URL;
+    return checkoutUrl;
   }
 }
