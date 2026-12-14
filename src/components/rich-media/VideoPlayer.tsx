@@ -24,7 +24,7 @@ const VideoPlayer = ({ url, title, thumbnail, ratio = 16 / 9 }: VideoPlayerProps
 
   if (video.kind === "vimeo") {
     return (
-      <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-xl">
+      <div className="rounded-2xl overflow-hidden bg-secondary shadow-xl">
         <VimeoEmbed videoId={video.id} title={label} aspectPercent={100 / ratio} />
         {title && <p className="p-4 text-label font-normal text-foreground">{title}</p>}
       </div>
@@ -64,7 +64,7 @@ const YouTubeFacade = ({
   const poster = thumbnail || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-xl">
+    <div className="rounded-2xl overflow-hidden bg-secondary shadow-xl">
       <AspectRatio ratio={ratio}>
         {playing ? (
           <iframe

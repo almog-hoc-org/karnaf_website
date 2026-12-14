@@ -43,7 +43,7 @@ Orange appears on the primary action, on links and on the one number a section i
 - **Three weights:** 400 text, 600 card titles / labels / buttons (`font-semibold`), 700 headings and numbers (`font-bold`). `h1`/`h2` are 700 and `h3`/`h4` 600 from `index.css` — no weight class on a heading. 500, 800 and 900 do not exist.
 - **No letter-spacing** anywhere (`tracking-*` fails the test). Hebrew has no capitals: no `uppercase`.
 - Numbers: same typeface, `font-bold tabular-nums`.
-- No kicker above a heading unless it carries information.
+- No kicker above a heading unless it carries information. `PageHero` has no tag line: the H1 is the page's name, in the words people search for ("ליווי משקיעים", "קורס רכישת דירה").
 - Line length: `max-w-[60ch]` or narrower for paragraphs.
 
 ## Layout

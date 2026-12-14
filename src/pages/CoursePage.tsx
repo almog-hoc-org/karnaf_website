@@ -487,7 +487,7 @@ const CoursePage = () => {
                 <AccordionItem
                   key={i}
                   value={`faq-${i}`}
-                  className="border border-border rounded-xl px-5 bg-card"
+                  className="rounded-xl px-5 bg-card"
                 >
                   <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-accent">
                     {item.question}

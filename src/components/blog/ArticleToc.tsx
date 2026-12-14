@@ -92,7 +92,7 @@ export const ArticleTocCollapsible = ({ items }: { items: TocItem[] }) => {
 
   return (
     <nav aria-label="תוכן העניינים">
-      <details ref={ref} className="group rounded-2xl border border-border bg-card">
+      <details ref={ref} className="group rounded-2xl bg-secondary">
         <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-3 font-bold text-primary [&::-webkit-details-marker]:hidden">
           <ListOrdered size={18} className="text-accent shrink-0" aria-hidden />
           <span className="flex-1">תוכן העניינים</span>
