@@ -7,7 +7,6 @@ import { ResearchWaitlistStrip } from "@/components/ResearchWaitlist";
 import { SectionDark } from "@/components/v2/Section";
 import { Reveal } from "@/components/v2/Reveal";
 import { ExpandOnScroll, ScrollWords, SplitReveal } from "@/components/v2/scroll";
-import { Kicker } from "@/components/service/Kicker";
 import { StepRail, type RailStep } from "@/components/service/StepRail";
 import SEOHead, { organizationSchema, breadcrumbSchema } from "@/components/SEOHead";
 import { COURSE_PRICE } from "@/lib/constants";
@@ -111,7 +110,6 @@ const AboutPage = () => {
       <PageHero
         splitTitle
         titleSize="lg"
-        tag="אודות · איתמר נחליאל ואלמוג חכמה"
         title="למדנו את השוק עסקה אחרי עסקה."
         accentWords={["עסקה", "אחרי", "עסקה."]}
         subtitle={`שני קצינים בקבע ועסקה ראשונה ב-${ACTIVE_SINCE}: רכישה, שיפוץ ומכירה. מאז — השקעות בארץ ובחו״ל, התחדשות עירונית, קרקעות ויזמות. את קרנף נדל״ן הקמנו כדי שתקבלו את מה שלמדנו, בלי לשלם עליו שכר לימוד.`}
@@ -123,7 +121,7 @@ const AboutPage = () => {
         }
         aside={
           <figure className="rise-in max-w-sm mx-auto lg:max-w-none" style={{ "--d": "0.3s" } as React.CSSProperties}>
-            <div className="relative aspect-[4/5] rounded-3xl bg-card border border-border overflow-hidden shadow-depth-3">
+            <div className="relative aspect-[4/5] rounded-3xl bg-secondary overflow-hidden shadow-depth-3">
               <img
                 src={foundersImg}
                 alt="איתמר נחליאל ואלמוג חכמה, מייסדי קרנף נדל״ן"
@@ -142,9 +140,6 @@ const AboutPage = () => {
       {/* Why a rhino — one statement, lit as you read it */}
       <section className="py-section-lg bg-card border-y border-border">
         <div className="container mx-auto px-5 md:px-6 max-w-4xl">
-          <Reveal>
-            <Kicker className="mb-8">למה קרנף</Kicker>
-          </Reveal>
           <ScrollWords
             as="h2"
             text="קרנף נראה מאיים מבחוץ, אבל הוא מגן על העדר שלו. ככה אנחנו עובדים: קשוחים מול העסקה — ובצד שלכם של השולחן."
@@ -163,9 +158,6 @@ const AboutPage = () => {
       {/* How we work */}
       <section className="py-section-md bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-6xl">
-          <Reveal>
-            <Kicker className="mb-10">איך אנחנו עובדים</Kicker>
-          </Reveal>
           <ol className="grid md:grid-cols-3 gap-x-10 lg:gap-x-14">
             {principles.map((p, i) => (
               <li key={p.num}>
@@ -212,7 +204,7 @@ const AboutPage = () => {
           <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
             {team.map((member, i) => (
               <Reveal key={member.name} delay={i * 0.1} as="article" className="h-full">
-                <div className="h-full bg-card border border-border rounded-3xl overflow-hidden shadow-depth-1 flex flex-col">
+                <div className="h-full bg-secondary rounded-3xl overflow-hidden flex flex-col">
                   <div className="relative aspect-[5/4] overflow-hidden bg-card">
                     {member.image ? (
                       <img

@@ -159,7 +159,7 @@ const BlogArticlePage = () => {
               className="rise-in mt-8 flex items-center gap-3.5 border-t border-border pt-5"
               style={{ "--d": "0.14s" } as CSSProperties}
             >
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary">
                 <img src={karnafLogo} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
               </span>
               <div className="text-label leading-relaxed">

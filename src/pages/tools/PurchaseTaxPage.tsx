@@ -125,7 +125,6 @@ const PurchaseTaxPage = () => (
 
     <PageHero
       containerClassName="max-w-5xl"
-      tag="מחשבון · מס רכישה 2026"
       title="כמה מס רכישה תשלמו על הדירה?"
       subtitle="המס מחושב במדרגות, כמו מס הכנסה — לא אחוז אחד על כל המחיר. הקלידו את המחיר, בחרו את המצב שלכם, וקבלו את הסכום ואת הפירוט לכל מדרגה."
     />
@@ -172,7 +171,7 @@ const PurchaseTaxPage = () => (
             <Reveal delay={0.1}>
               <Link
                 to="/blog/purchase-tax-2026"
-                className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between gap-3 rounded-3xl bg-secondary p-6 transition-colors hover:border-primary/40"
               >
                 <span>
                   <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>

@@ -6,7 +6,6 @@ import PageHero from "@/layouts/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { Reveal } from "@/components/v2/Reveal";
 import { SplitReveal } from "@/components/v2/scroll";
-import { Kicker } from "@/components/service/Kicker";
 import { faqData } from "@/data/faq";
 import { PHONE_NUMBER, EMAIL, WHATSAPP_BUSINESS_NUMBER } from "@/lib/constants";
 import { chatLink } from "@/lib/whatsapp";
@@ -43,7 +42,7 @@ const routes: {
     sub: { label: "או לקרוא את כל הפרטים בדף הקורס", to: "/course" },
   },
   {
-    title: "ליווי אישי 1:1 בעסקת רכישה",
+    title: "ליווי משקיעים",
     body: "יש לכם הון עצמי ואתם רוצים אנליסט לצדכם — מהאסטרטגיה ועד החתימה.",
     cta: "לתיאום שיחת היכרות",
     to: "/premium#lead-form",
@@ -78,7 +77,6 @@ const ContactPage = () => {
       <PageHero
         containerClassName="max-w-5xl"
         splitTitle
-        tag="צור קשר"
         title="בואו נדבר."
         accentWords={["נדבר."]}
         subtitle="הדרך הכי מהירה היא וואטסאפ — עונים אנשים מהצוות, לא בוט. אפשר גם להתקשר, לכתוב מייל או להשאיר פרטים ונחזור אליכם."
@@ -116,9 +114,6 @@ const ContactPage = () => {
       {/* Router — each question to the door built for it */}
       <section className="pb-section-md bg-background">
         <div className="container mx-auto px-5 md:px-6 max-w-5xl">
-          <Reveal>
-            <Kicker className="mb-6">במה נוכל לעזור?</Kicker>
-          </Reveal>
           <ul className="border-t border-primary/15">
             {routes.map((r, i) => {
               const ext = r.href?.startsWith("http");
@@ -262,7 +257,7 @@ const ContactPage = () => {
                 <AccordionItem
                   key={item.question}
                   value={`faq-${i}`}
-                  className="border border-border rounded-xl px-5 bg-card"
+                  className="rounded-xl px-5 bg-secondary"
                 >
                   <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-primary text-right min-h-[44px]">
                     {item.question}

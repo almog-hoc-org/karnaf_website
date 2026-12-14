@@ -60,7 +60,7 @@ export function pageNameFor(pathname: string): string {
   if (pathname === "/") return "דף הבית";
   if (pathname.startsWith("/course/pinui-binui")) return "המדריך לעסקת פינוי בינוי — הקורס";
   if (pathname.startsWith("/course")) return "המדריך המעשי לרכישת דירה — הקורס";
-  if (pathname.startsWith("/premium")) return "ליווי משקיעים פרימיום";
+  if (pathname.startsWith("/premium")) return "ליווי משקיעים";
   if (pathname.startsWith("/lp/premium")) return "דף נחיתה — קמפיין ליווי משקיעים";
   if (pathname.startsWith("/program")) return "המדריך המעשי לרכישת דירה — עמוד תוכנית";
   if (pathname.startsWith("/about")) return "אודות — סיפורו של קרנף";
@@ -92,7 +92,7 @@ export function trackPageView(pathname: string): void {
 
 /** Which form was submitted — maps the technical source to a Hebrew label. */
 export const FORM_LABELS: Record<string, { name: string; category: string }> = {
-  "premium-investors": { name: "טופס ליווי משקיעים פרימיום", category: "ליווי משקיעים" },
+  "premium-investors": { name: "טופס ליווי משקיעים", category: "ליווי משקיעים" },
   "premium-campaign": { name: "קמפיין ליווי משקיעים (דף נחיתה)", category: "ליווי משקיעים" },
   "research-waitlist": { name: "רשימת המתנה — מערכת המחקר", category: "מערכת המחקר" },
   mortgage: { name: "טופס קרנף משכנתא", category: "ייעוץ משכנתא" },

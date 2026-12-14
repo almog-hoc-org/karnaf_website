@@ -147,10 +147,10 @@ const CoursePage = () => {
   return (
     <>
       <SEOHead
-        title="המדריך המעשי לרכישת דירה — קורס דיגיטלי מהתקציב ועד החתימה | קרנף נדל״ן"
-        description={`קורס דיגיטלי לרכישת דירה: 3 חלקים ו-15 פרקים שמכסים את כל הדרך, בשיעורים קצרים של 3-10 דקות. ₪950, גישה מיידית ל-${COURSE_ACCESS_LABEL} — לגמרי בקצב שלכם.`}
+        title="קורס רכישת דירה | המדריך המעשי לרכישת דירה | קרנף נדל״ן"
+        description={`קורס רכישת דירה דיגיטלי, מהתקציב ועד החתימה: 3 חלקים ו-15 פרקים שמכסים את כל הדרך, בשיעורים קצרים של 3-10 דקות. ₪950, גישה מיידית ל-${COURSE_ACCESS_LABEL} — לגמרי בקצב שלכם.`}
         path="/course"
-        keywords="קורס נדל״ן, קורס נדל״ן דיגיטלי, המדריך המעשי לרכישת דירה, הדרך לדירה, דירה ראשונה, מס רכישה, השקעה בנדל״ן"
+        keywords="קורס רכישת דירה, רכישת דירה, רכישת דירה ראשונה, קורס נדל״ן, קורס נדל״ן דיגיטלי, המדריך המעשי לרכישת דירה, קניית דירה"
         jsonLd={[
           organizationSchema,
           courseSchema,
@@ -169,19 +169,13 @@ const CoursePage = () => {
         <div className="container mx-auto px-5 md:px-6">
           <div className="max-w-4xl mx-auto text-center">
             <div className="rise-in" style={{ "--d": "0s" } as CSSProperties}>
-              {/* One approved headline — each line nowrap so the split stays
-                  exactly two lines; the narrow-viewport size guard keeps the
-                  longer first line on one row. */}
-              <h1 className="text-heading max-[380px]:text-heading md:text-display text-foreground mb-7">
-                <span className="whitespace-nowrap">לעסקה הגדולה בחיים</span>
-                <br />
-                <span className="text-accent whitespace-nowrap">מגיעים מוכנים</span>
-              </h1>
+              <h1 className="text-display text-balance text-foreground mb-7">קורס רכישת דירה</h1>
             </div>
 
             <div className="rise-in" style={{ "--d": "0.1s" } as CSSProperties}>
               <p className="text-lead lg:text-title leading-relaxed max-w-2xl mx-auto mb-8 text-foreground/85">
-                ב-2026 כוח המיקוח עבר לקונים — אבל רק למי שיודע לבדוק מחיר, לקרוא
+                <span className="font-semibold text-foreground">לעסקה הגדולה בחיים מגיעים מוכנים.</span> ב-2026
+                כוח המיקוח עבר לקונים, אבל רק למי שיודע לבדוק מחיר, לקרוא
                 מבצע מימון ולהתמקח עם מספרים. ״המדריך המעשי לרכישת דירה״ מכניס
                 אתכם לחדר עם הידע, השיטה והביטחון של הצד שהגיע מוכן.
               </p>
@@ -442,7 +436,7 @@ const CoursePage = () => {
                   to="/premium"
                   className="font-bold text-primary underline-offset-4 hover:underline inline-flex items-center gap-1"
                 >
-                  בשביל זה בדיוק יש את ליווי הפרימיום שלנו
+                  בשביל זה בדיוק יש את ליווי המשקיעים שלנו
                   <ArrowLeft size={12} />
                 </Link>
                 .
@@ -493,7 +487,7 @@ const CoursePage = () => {
                 <AccordionItem
                   key={i}
                   value={`faq-${i}`}
-                  className="border border-border rounded-xl px-5 bg-card"
+                  className="rounded-xl px-5 bg-card"
                 >
                   <AccordionTrigger className="text-body font-bold text-foreground hover:no-underline hover:text-accent">
                     {item.question}

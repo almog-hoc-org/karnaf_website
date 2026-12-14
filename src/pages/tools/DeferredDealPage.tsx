@@ -85,7 +85,6 @@ const DeferredDealPage = () => (
 
     <PageHero
       containerClassName="max-w-5xl"
-      tag="מחשבון · מבצעי מימון של קבלנים"
       title={`${TITLE}?`}
       subtitle="20% עכשיו והשאר במסירה נשמע כמו הנחה — ולפעמים הוא באמת הנחה. תרגמו את המבצע לכסף של היום, בדקו מה ההצמדה מוסיפה, וכמה תצטרכו להביא ביום המסירה."
     />
@@ -133,7 +132,7 @@ const DeferredDealPage = () => (
             <Reveal delay={0.1}>
               <Link
                 to="/blog/developer-financing-deals-2026"
-                className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between gap-3 rounded-3xl bg-secondary p-6 transition-colors hover:border-primary/40"
               >
                 <span>
                   <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>

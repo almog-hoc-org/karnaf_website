@@ -86,7 +86,6 @@ const PrivacyPage = () => (
     <PageHero
         containerClassName="max-w-5xl"
       splitTitle
-      tag="פרטיות"
       title="מדיניות פרטיות"
       subtitle="בשפה פשוטה: מה אנחנו שומרים, למה, ומה הזכויות שלכם."
       footnote="עודכן לאחרונה: ספטמבר 2026"
