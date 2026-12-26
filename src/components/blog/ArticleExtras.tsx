@@ -7,7 +7,7 @@ import { formatHebrewDate } from "./articleUtils";
 export const ArticleTakeaways = ({ items }: { items: string[] }) => (
   <section
     aria-labelledby="takeaways-title"
-    className="rounded-2xl border border-border bg-card p-6 shadow-depth-1 md:p-8"
+    className="rounded-2xl bg-secondary p-6 md:p-8"
   >
     <h2 id="takeaways-title" className="flex items-center gap-2.5 text-body text-primary">
       <span
@@ -43,7 +43,7 @@ export const ArticleFaq = ({ items }: { items: FaqItem[] }) => (
       {items.map((item, i) => (
         <details
           key={i}
-          className="group rounded-2xl border border-border bg-card transition-shadow open:shadow-depth-1"
+          className="group rounded-2xl bg-secondary transition-shadow open:shadow-depth-1"
         >
           <summary className="flex min-h-[56px] cursor-pointer list-none items-start gap-4 rounded-2xl px-5 py-4 text-body font-bold leading-snug text-primary md:px-6 [&::-webkit-details-marker]:hidden">
             <span className="flex-1 pt-0.5">{item.q}</span>

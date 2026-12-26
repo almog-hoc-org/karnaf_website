@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { SplitReveal } from "@/components/v2/scroll";
 
 interface PageHeroProps {
-  tag?: string;
   title: string;
   highlight?: string;
   subtitle?: ReactNode;
@@ -56,7 +55,6 @@ const Rise = ({ d, children, className = "" }: { d: number; children: ReactNode;
 );
 
 const PageHero = ({
-  tag,
   title,
   highlight,
   subtitle,
@@ -103,23 +101,6 @@ const PageHero = ({
 
   const copy = (
     <div className="max-w-4xl">
-      {tag &&
-        block(0,
-          <div
-            className="text-label mb-5 flex items-center gap-3"
-            style={{
-              color: dark
-                ? "hsl(0 0% 100% / 0.7)"
-                : splitTitle
-                  ? "hsl(var(--foreground) / 0.8)" // amber text fails AA at 12px on cream
-                  : "hsl(var(--accent-ink))", // bright amber is 2.8:1 on cream
-            }}
-          >
-            <span className="block w-10 h-px" style={{ backgroundColor: "hsl(var(--accent))" }} aria-hidden />
-            <span>{tag}</span>
-          </div>
-        )}
-
       {splitTitle ? (
         <div style={{ color: dark ? "hsl(0 0% 100%)" : "hsl(var(--foreground))" }}>{heading}</div>
       ) : (

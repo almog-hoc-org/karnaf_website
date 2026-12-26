@@ -50,7 +50,7 @@ function productFor(payload: WebsiteLeadPayload): { product: string; productLabe
     return { product: "mortgage", productLabel: "קרנף משכנתא" };
   }
   if (payload.source === "premium-investors" || payload.source === "premium-campaign" || payload.service === "premium") {
-    return { product: "premium", productLabel: "ליווי משקיעים פרימיום" };
+    return { product: "premium", productLabel: "ליווי משקיעים" };
   }
   if (payload.source === "research-waitlist") {
     return { product: "research", productLabel: "מערכת המחקר — רשימת המתנה" };

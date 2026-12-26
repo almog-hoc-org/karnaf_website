@@ -90,7 +90,6 @@ const TotalCostPage = () => (
 
     <PageHero
       containerClassName="max-w-5xl"
-      tag="מחשבון · עלויות רכישה 2026"
       title={`${TITLE}?`}
       subtitle="מעבר למחיר: מס רכישה, עורך דין, תיווך, שמאי, עמלות משכנתא ואגרות — וכמה הון עצמי צריך בפועל. הכול במקום אחד, עם מקור לכל מספר."
     />
@@ -141,7 +140,7 @@ const TotalCostPage = () => (
             <Reveal delay={0.1}>
               <Link
                 to="/tools/affordability"
-                className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between gap-3 rounded-3xl bg-secondary p-6 transition-colors hover:border-primary/40"
               >
                 <span>
                   <span className="block text-label text-muted-foreground mb-1">עוד לא יודעים מה התקציב?</span>

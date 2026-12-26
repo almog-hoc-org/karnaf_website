@@ -165,10 +165,10 @@ const BlogPage = () => {
                       type="button"
                       aria-pressed={active}
                       onClick={() => choose(c)}
-                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-label font-bold transition-colors ${
+                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-label font-bold transition-colors ${
                         active
                           ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-card text-foreground hover:border-primary/40"
+                          : "bg-secondary text-foreground hover:border-primary/40"
                       }`}
                     >
                       {c === "all" ? "הכל" : CATEGORY_LABELS[c]}

@@ -108,7 +108,7 @@ export const organizationSchema = {
   logo: `${SITE_URL}/favicon.png`,
   image: DEFAULT_IMAGE,
   description:
-    "חברת ידע והשקעות נדל״ן בישראל. הקורס הדיגיטלי ״המדריך המעשי לרכישת דירה״ לרכישה חכמה, וליווי משקיעים פרימיום 1:1 עד חתימה על נכס.",
+    "חברת ידע והשקעות נדל״ן בישראל. ליווי משקיעים אישי 1:1 עד חתימה על נכס, וקורסים דיגיטליים: ״המדריך המעשי לרכישת דירה״ ו״המדריך לעסקת פינוי בינוי״.",
   foundingDate: "2017",
   slogan: "מספרים, לא תחושות.",
   founders: [
@@ -147,7 +147,10 @@ export const organizationSchema = {
   },
   areaServed: { "@type": "Country", name: "Israel" },
   knowsAbout: [
+    "ליווי משקיעים",
+    "רכישת דירה",
     "רכישת דירה ראשונה",
+    "פינוי בינוי",
     "משכנתא",
     "מיסוי מקרקעין",
     "התחדשות עירונית",
@@ -462,8 +465,9 @@ export const premiumServiceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${SITE_URL}/premium#service`,
-  name: "ליווי משקיעים פרימיום",
-  serviceType: "Real estate investor accompaniment",
+  name: "ליווי משקיעים",
+  serviceType: "ליווי משקיעי נדל״ן",
+  alternateName: ["ליווי משקיעי נדל״ן", "מלווה משקיעים"],
   url: `${SITE_URL}/premium`,
   provider: { "@id": `${SITE_URL}/#organization` },
   areaServed: { "@type": "Country", name: "Israel" },

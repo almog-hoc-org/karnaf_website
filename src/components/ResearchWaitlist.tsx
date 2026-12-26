@@ -103,7 +103,7 @@ const ResearchWaitlistForm = () => {
 /** The full "coming soon" strip — headline + form. */
 export const ResearchWaitlistStrip = () => (
   <Reveal>
-    <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+    <div className="rounded-2xl border-dashed bg-secondary/60 px-6 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-3 text-center lg:text-right">
         <span className="hidden sm:inline-flex w-9 h-9 rounded-full bg-accent/10 items-center justify-center shrink-0">
           <Sparkles size={16} className="text-accent" />

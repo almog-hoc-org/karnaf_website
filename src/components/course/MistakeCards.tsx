@@ -36,7 +36,7 @@ const MistakeCards = () => {
       <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch">
         {/* Card A — the big number */}
         <Arrive i={0} progress={scrollYProgress} still={still}>
-          <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
+          <article className="h-full rounded-2xl p-6 md:p-8 bg-secondary text-center">
             <p className="text-label text-accent font-bold mb-4">
               פער של 3% במחיר
             </p>
@@ -56,7 +56,7 @@ const MistakeCards = () => {
 
         {/* Card B — the mortgage mix */}
         <Arrive i={1} progress={scrollYProgress} still={still}>
-          <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
+          <article className="h-full rounded-2xl p-6 md:p-8 bg-secondary text-center">
             <p className="text-label text-accent font-bold mb-4">
               תמהיל משכנתא שגוי
             </p>
@@ -72,7 +72,7 @@ const MistakeCards = () => {
 
         {/* Card C — urban-renewal potential */}
         <Arrive i={2} progress={scrollYProgress} still={still}>
-          <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
+          <article className="h-full rounded-2xl p-6 md:p-8 bg-secondary text-center">
             <p className="text-label text-accent font-bold mb-4">
               פוטנציאל פינוי בינוי
             </p>
@@ -87,7 +87,7 @@ const MistakeCards = () => {
         </Arrive>
         {/* Card D — 2026's own trap: the developer financing deal */}
         <Arrive i={3} progress={scrollYProgress} still={still}>
-          <article className="h-full rounded-2xl p-6 md:p-8 bg-card border border-border shadow-depth-1 text-center">
+          <article className="h-full rounded-2xl p-6 md:p-8 bg-secondary text-center">
             <p className="text-label text-accent font-bold mb-4">
               מבצע 20/80 של קבלן
             </p>

@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, GraduationCap, Users } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Reveal } from "@/components/v2/Reveal";
 import { COURSE_PRICE_LABEL, offerLineFor } from "./articleUtils";
 import type { Article } from "@/data/blog/types";
-import { COURSE_ACCESS_LABEL, COURSE_SHORT_NAME, TO_COURSE_LABEL } from "@/lib/constants";
+import { COURSE_ACCESS_LABEL } from "@/lib/constants";
+import { ACCESS_MONTHS, pinuiCourse } from "@/data/courses";
 
 /**
  * One commercial offer per article, declared by the article itself
  * (`article.offer`): buying, financing and checking a home point at the
- * self-serve course; investment / accompaniment topics point at the 1:1
- * track. The mid-article card and the end banner both read the same field,
+ * full course; the urban-renewal article at the pinui-binui course;
+ * investment / accompaniment topics at the 1:1 track. The link text names
+ * the product in the words people search for it. The mid-article card and the end banner both read the same field,
  * so an article never sends its reader to two different products.
  *
  * Course copy stays inside what the course is: a self-paced digital
@@ -19,47 +21,55 @@ import { COURSE_ACCESS_LABEL, COURSE_SHORT_NAME, TO_COURSE_LABEL } from "@/lib/c
 
 type OfferKind = Article["offer"];
 
-const DESTINATION: Record<OfferKind, string> = {
-  course: "/course",
-  premium: "/premium#lead-form",
+const PINUI_PRICE_LABEL = `₪${pinuiCourse.price.toLocaleString("he-IL")}`;
+
+const OFFER: Record<
+  OfferKind,
+  { to: string; label: string; inlineCta: string; note: string; title: string; bannerCta: string; price?: string; access?: string }
+> = {
+  course: {
+    to: "/course",
+    label: "קורס רכישת דירה",
+    inlineCta: `לקורס רכישת דירה · ${COURSE_PRICE_LABEL}`,
+    note: `גישה מיידית · ${COURSE_ACCESS_LABEL}`,
+    title: "רוצים ללמוד לעשות את זה נכון?",
+    bannerCta: "לקורס רכישת דירה",
+    price: COURSE_PRICE_LABEL,
+    access: COURSE_ACCESS_LABEL,
+  },
+  pinui: {
+    to: pinuiCourse.path,
+    label: "קורס פינוי בינוי",
+    inlineCta: `לקורס פינוי בינוי · ${PINUI_PRICE_LABEL}`,
+    note: `גישה מיידית · ${ACCESS_MONTHS} חודשים`,
+    title: "רוצים לדעת לנתח עסקת פינוי בינוי?",
+    bannerCta: "לקורס פינוי בינוי",
+    price: PINUI_PRICE_LABEL,
+    access: `${ACCESS_MONTHS} חודשים`,
+  },
+  premium: {
+    to: "/premium#lead-form",
+    label: "ליווי משקיעים",
+    inlineCta: "ליווי משקיעים: לשיחת היכרות",
+    note: "ללא עלות וללא התחייבות · חוזרים תוך 24 שעות",
+    title: "מעדיפים שמישהו יעבור את הדרך איתכם?",
+    bannerCta: "לשיחת היכרות על ליווי משקיעים",
+  },
 };
 
 /** Compact card set between the article's second and third sections. */
 export const ArticleInlineOffer = ({ article }: { article: Pick<Article, "offer" | "offerLine"> }) => {
-  const course = article.offer === "course";
-  const Icon = course ? GraduationCap : Users;
+  const o = OFFER[article.offer];
   return (
-    <aside
-      aria-label={course ? COURSE_SHORT_NAME : "ליווי משקיעים אישי"}
-      className="my-12 rounded-2xl border border-border bg-card p-6 md:p-7 shadow-depth-1"
-    >
-      <div className="flex items-start gap-4 md:gap-5">
-        <span
-          className="hidden sm:inline-flex w-11 h-11 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent"
-          aria-hidden
-        >
-          <Icon size={20} />
-        </span>
-        <div className="min-w-0">
-          <p className="mb-1.5 text-label font-bold text-muted-foreground">
-            {course ? "מהכתבה לקורס" : "מהכתבה לליווי אישי"}
-          </p>
-          <p className="text-body md:text-lead font-bold leading-relaxed text-primary">
-            {offerLineFor(article)}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link
-              to={DESTINATION[article.offer]}
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 text-label font-bold text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              {course ? `${TO_COURSE_LABEL} · ${COURSE_PRICE_LABEL}` : "לשיחת היכרות · חינם"}
-              <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
-            </Link>
-            <span className="text-label text-muted-foreground">
-              {course ? `גישה מיידית · ${COURSE_ACCESS_LABEL}` : "ללא התחייבות · חוזרים תוך 24 שעות"}
-            </span>
-          </div>
-        </div>
+    <aside aria-label={o.label} className="my-12 rounded-3xl bg-secondary p-6 md:p-8">
+      <p className="mb-2 text-label font-semibold text-muted-foreground">{o.label}</p>
+      <p className="text-lead font-semibold text-foreground">{offerLineFor(article)}</p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <Link to={o.to} className="btn-link group">
+          {o.inlineCta}
+          <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" aria-hidden />
+        </Link>
+        <span className="text-label text-muted-foreground">{o.note}</span>
       </div>
     </aside>
   );
@@ -70,42 +80,30 @@ interface OfferBannerProps {
   line: string;
   /** Overrides the default headline for the product. */
   title?: string;
-  eyebrow?: string;
   headingLevel?: "h2" | "h3";
 }
 
 /** Dark closing banner — one destination. Used at the end of an article and on the blog index. */
-export const OfferBanner = ({ offer, line, title, eyebrow, headingLevel = "h2" }: OfferBannerProps) => {
-  const course = offer === "course";
+export const OfferBanner = ({ offer, line, title, headingLevel = "h2" }: OfferBannerProps) => {
+  const o = OFFER[offer];
   const Heading = headingLevel;
   return (
     <Reveal blur={0}>
-      <div className="relative overflow-hidden rounded-3xl bg-[hsl(var(--ink))] text-[hsl(var(--ink-foreground))] p-7 md:p-12 grain-texture">
-        <div className="relative z-10 grid gap-7 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+      <div className="rounded-3xl bg-[hsl(var(--ink))] p-8 text-[hsl(var(--ink-foreground))] md:p-12">
+        <div className="grid gap-7 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex items-center gap-3 text-label font-bold text-accent">
-              <span className="block w-8 h-px bg-accent" aria-hidden />
-              {eyebrow ?? (course ? "המדריך המעשי לרכישת דירה" : "ליווי משקיעים 1:1")}
-            </p>
-            <Heading className="text-heading leading-[1.15] mb-4">
-              {title ?? (course ? "רוצים ללמוד לעשות את זה נכון?" : "מעדיפים שמישהו יעבור את הדרך איתכם?")}
-            </Heading>
-            <p className="text-body md:text-lead leading-relaxed text-[hsl(var(--ink-foreground)/0.75)]">{line}</p>
+            <p className="mb-3 text-label font-semibold text-white/70">{o.label}</p>
+            <Heading className="mb-4 text-heading">{title ?? o.title}</Heading>
+            <p className="text-lead text-white/75">{line}</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
-            {course && (
-              <p className="text-label text-[hsl(var(--ink-foreground)/0.7)]">
-                <span className="text-title font-bold text-[hsl(var(--ink-foreground))] tabular-nums">
-                  {COURSE_PRICE_LABEL}
-                </span>{" "}
-                · גישה מיידית ל-{COURSE_ACCESS_LABEL}
+            {o.price && (
+              <p className="text-label text-white/70">
+                <span className="text-title font-bold tabular-nums text-white">{o.price}</span> · גישה מיידית ל-{o.access}
               </p>
             )}
-            <Link
-              to={DESTINATION[offer]}
-              className="group inline-flex min-h-[52px] items-center gap-2 whitespace-nowrap rounded-full bg-accent px-7 font-bold text-accent-foreground shadow-glow-accent transition-colors hover:bg-accent-hover"
-            >
-              {course ? "לקורס המלא" : "לשיחת היכרות · חינם"}
+            <Link to={o.to} className="btn-primary group whitespace-nowrap">
+              {o.bannerCta}
               <ArrowLeft size={17} className="transition-transform group-hover:-translate-x-1" aria-hidden />
             </Link>
           </div>

@@ -83,7 +83,7 @@ const DeferredDealCalculator = () => {
   const discountShown = Math.abs(r.hiddenDiscount) >= 500;
 
   return (
-    <div className="bg-card rounded-3xl border border-border shadow-depth-3 p-6 md:p-9">
+    <div className="bg-secondary rounded-3xl shadow-depth-3 p-6 md:p-9">
       <div className="flex items-start justify-between gap-4 mb-7">
         <h2 className="text-title font-bold text-foreground leading-snug">כמה שווה המבצע בכסף של היום</h2>
         <span className="shrink-0 text-label font-semibold border border-dashed border-primary/30 text-muted-foreground rounded-full px-3 py-1">

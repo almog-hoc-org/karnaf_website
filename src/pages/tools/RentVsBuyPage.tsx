@@ -84,7 +84,6 @@ const RentVsBuyPage = () => (
 
     <PageHero
       containerClassName="max-w-5xl"
-      tag="מחשבון · שכירות מול קנייה"
       title={`${TITLE}?`}
       subtitle="שני משקי בית, אותו כסף: אחד קונה, השני שוכר ומשקיע את ההפרש. המחשבון מראה מאיזו עליית מחירים הקנייה משתלמת, ומה יהיה השווי הנקי של כל אחד."
     />
@@ -132,7 +131,7 @@ const RentVsBuyPage = () => (
             <Reveal delay={0.1}>
               <Link
                 to="/tools/affordability"
-                className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between gap-3 rounded-3xl bg-secondary p-6 transition-colors hover:border-primary/40"
               >
                 <span>
                   <span className="block text-label text-muted-foreground mb-1">החלטתם לקנות?</span>

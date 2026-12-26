@@ -37,8 +37,8 @@ const WebinarCapture = ({
 
   return (
     <div
-      className={`rounded-3xl border p-6 md:p-8 ${
-        dark ? "border-white/10 bg-white/[0.04]" : "border-border bg-card"
+      className={`rounded-3xl p-6 md:p-8 ${
+        dark ? "border-white/10 bg-white/[0.04]" : "bg-secondary"
       } ${strip ? "grid lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-center" : ""}`}
     >
       <div className={strip ? "" : "mb-5"}>

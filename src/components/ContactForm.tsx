@@ -104,7 +104,7 @@ const ContactForm = ({
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="flex flex-col items-center gap-4 py-12 bg-card/50 rounded-2xl border border-border"
+        className="flex flex-col items-center gap-4 py-12 bg-secondary/50 rounded-2xl "
       >
         <motion.div
           initial={{ scale: 0 }}

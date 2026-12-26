@@ -65,7 +65,6 @@ const AffordabilityPage = () => (
 
     <PageHero
       containerClassName="max-w-5xl"
-      tag="מחשבון · יכולת רכישה 2026"
       title={`${TITLE}?`}
       subtitle="שלושה דברים קובעים את התקרה: כמה הון עצמי יש לכם, כמה הבנק מוכן לממן, וכמה החזר חודשי ההכנסה שלכם נושאת. הקלידו את המספרים וגלו מה מגביל אתכם."
     />
@@ -117,7 +116,7 @@ const AffordabilityPage = () => (
             <Reveal delay={0.1}>
               <Link
                 to="/blog/first-apartment-guide"
-                className="group flex items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between gap-3 rounded-3xl bg-secondary p-6 transition-colors hover:border-primary/40"
               >
                 <span>
                   <span className="block text-label text-muted-foreground mb-1">המדריך המלא</span>

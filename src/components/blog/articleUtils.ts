@@ -1,4 +1,5 @@
 import type { Article, ArticleCategory, ArticleCover, ArticleSummary } from "@/data/blog/types";
+import { pinuiCourse } from "@/data/courses";
 import { CHAPTERS_LABEL, LESSON_MINUTES, PARTS_LABEL } from "@/data/courseStats";
 import { COURSE_PRICE } from "@/lib/constants";
 
@@ -88,6 +89,7 @@ export const COURSE_PRICE_LABEL = `₪${COURSE_PRICE.toLocaleString("he-IL")}`;
    program: no personal support, analyst, calculators or community. */
 const DEFAULT_OFFER_LINES: Record<Article["offer"], string> = {
   course: `${PARTS_LABEL} ו-${CHAPTERS_LABEL} בשיעורים של ${LESSON_MINUTES} דקות — מהיסודות, דרך המימון והמשא ומתן, ועד החתימה. בקצב שלכם.`,
+  pinui: `${pinuiCourse.name}: ${pinuiCourse.chapters.length} פרקים ו-${pinuiCourse.lessonCount} שיעורים על ניתוח עסקת פינוי בינוי. בקצב שלכם.`,
   premium:
     "אנליסט אישי שעובר איתכם את כל הדרך — מהאסטרטגיה, דרך בדיקת העסקה במספרים, ועד שאתם חותמים על נכס משלכם.",
 };

@@ -38,7 +38,7 @@ const DealLedger = ({ className = "" }: { className?: string }) => {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <div className="overflow-x-auto rounded-3xl border border-border bg-card" tabIndex={0} role="region" aria-label="עסקאות שנחתמו">
+          <div className="overflow-x-auto rounded-3xl bg-secondary" tabIndex={0} role="region" aria-label="עסקאות שנחתמו">
             <table className="w-full min-w-[36rem] text-right">
               <thead>
                 <tr className="border-b border-border text-label text-muted-foreground">

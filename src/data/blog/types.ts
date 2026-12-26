@@ -82,7 +82,7 @@ export interface Article {
   content: string;
   sources: ArticleSource[];
   /** Which product the article's offer points at (one per article). */
-  offer: "course" | "premium";
+  offer: "course" | "pinui" | "premium";
   /** One contextual sentence: why this article's reader wants that offer. */
   offerLine: string;
   faq?: ArticleFaq[];

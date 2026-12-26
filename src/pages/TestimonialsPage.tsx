@@ -50,7 +50,7 @@ const premiumReviews = premiumStories.map((t) => ({
 /* `cream` for cards sitting on the white (bg-card) section. */
 const StoryCard = ({ t, cream = false }: { t: Testimonial; cream?: boolean }) => (
   <figure
-    className={`h-full flex flex-col ${cream ? "bg-background" : "bg-card"} border border-border rounded-2xl p-6 md:p-7 shadow-depth-1`}
+    className={`h-full flex flex-col ${cream ? "bg-background" : "bg-secondary"} rounded-2xl p-6 md:p-7 `}
   >
     <div className="flex items-center justify-between gap-3 mb-4">
       <span className="text-label border border-border text-muted-foreground rounded-full px-3 py-1">
@@ -99,7 +99,6 @@ const TestimonialsPage = () => {
       <PageHero
         containerClassName="max-w-5xl"
         splitTitle
-        tag="סיפורי הצלחה"
         title="הם עמדו בדיוק איפה שאתם עומדים."
         accentWords={["איפה", "שאתם"]}
         subtitle="רוכשי דירה ראשונה, זוגות ומשקיעים. חלקם למדו לבד בקורס הדיגיטלי, חלקם עברו את הדרך איתנו בליווי אישי — וכל סיפור מסומן לפי המסלול, כדי שתדעו בדיוק על מה הוא מדבר."

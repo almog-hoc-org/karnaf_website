@@ -31,7 +31,7 @@ const TestimonialVideoCard = ({ testimonial, index = 0 }: TestimonialVideoCardPr
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: index * 0.08 }}
-        className="h-full bg-card border border-border rounded-2xl p-6 hover:border-accent/40 transition-colors duration-300 relative overflow-hidden flex flex-col"
+        className="h-full bg-secondary rounded-2xl p-6 hover:border-accent/40 transition-colors duration-300 relative overflow-hidden flex flex-col"
       >
         <Quote
           size={64}

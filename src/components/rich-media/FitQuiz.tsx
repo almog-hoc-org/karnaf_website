@@ -217,7 +217,7 @@ const FitQuiz = () => {
   const isLowFit = result?.fit === "low";
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 md:p-10 max-w-2xl mx-auto">
+    <div className="bg-card rounded-2xl p-6 md:p-10 max-w-2xl mx-auto">
       {/* Progress bar */}
       <div className="h-1.5 bg-border rounded-full mb-8 overflow-hidden">
         <motion.div
